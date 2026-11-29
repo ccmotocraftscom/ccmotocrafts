@@ -54,6 +54,8 @@ input { width: 100%; background: #0A101D; color: #fff; border: 1px solid rgba(25
       <div class="info-cell"><small>Vehicle Model</small><strong id="dModel">—</strong></div>
       <div class="info-cell"><small>Problem / Service</small><strong id="dService">—</strong></div>
       <div class="info-cell"><small>Area / PIN Code</small><strong id="dArea">—</strong></div>
+      <div class="info-cell"><small>Fuel Type / Mode</small><strong id="dFuelMode">—</strong></div>
+      <div class="info-cell"><small>Locked Pickup / Service Rate</small><strong id="dFee">—</strong></div>
     </div>
     <div id="contactActions" class="row hidden">
       <a id="callCustBtn" href="#" class="btn btn-outline">📞 Call Customer</a>
@@ -129,25 +131,33 @@ input { width: 100%; background: #0A101D; color: #fff; border: 1px solid rgba(25
       var waNum = digits.length === 10 ? ('91' + digits) : digits;
       document.getElementById('callCustBtn').href = 'tel:+91' + digits;
       var askMsg = 'Hello ' + (info.customer_name || '') + ', CC Motocrafts pickup executive here for Booking ' + (info.booking_number || '') + ' (' + (info.vehicle_model || 'Vehicle') + '). Please share your live pickup location.';
-      document.getElementById('waAskLocBtn').href = 'https://wa.me/' + waNum + '?text=' + encodeURIComponent(askMsg);
+      document.getElementById('waAskLocBtn').href = 'https://api.whatsapp.com/send?phone=' + waNum + '&text=' + encodeURIComponent(askMsg);
       document.getElementById('contactActions').classList.remove('hidden');
     }
     if (info.vehicle_model) document.getElementById('dModel').textContent = info.vehicle_model;
     if (info.service_selected) document.getElementById('dService').textContent = info.service_selected;
     var areaStr = [info.pickup_area || '', info.pincode || ''].filter(Boolean).join(' - ');
     if (areaStr) document.getElementById('dArea').textContent = areaStr;
+    var fm = [info.fuel_type || 'Petrol', info.vehicle_mode || ''].filter(Boolean).join(' • ');
+    if (fm) document.getElementById('dFuelMode').textContent = fm;
+    if (info.pickup_charge_summary) document.getElementById('dFee').textContent = info.pickup_charge_summary;
   }
 
   (async function initDispatch() {
     var q = new URLSearchParams(location.search);
-    var qId = (q.get('id') || '').trim().toUpperCase();
+    var qId = (q.get('dispatch') || q.get('id') || '').trim().toUpperCase();
+    var qOtp = (q.get('otp') || '').replace(/[^0-9]/g, '').slice(0, 4);
+    if (qOtp && document.getElementById('pOtp')) document.getElementById('pOtp').value = qOtp;
     var info = {
       booking_number: qId,
       customer_name: (q.get('name') || '').trim(),
       customer_phone: (q.get('phone') || '').replace(/[^0-9+]/g, ''),
       vehicle_model: (q.get('model') || '').trim(),
       service_selected: (q.get('problem') || q.get('service') || '').trim(),
-      pickup_area: (q.get('area') || '').trim()
+      pickup_area: (q.get('area') || '').trim(),
+      fuel_type: (q.get('fuel') || 'Petrol').trim(),
+      vehicle_mode: (q.get('mode') || '').trim(),
+      pickup_charge_summary: (q.get('fee') || '').trim()
     };
     populateHeader(info);
 
@@ -305,7 +315,7 @@ input { width: 100%; background: #0A101D; color: #fff; border: 1px solid rgba(25
     try {
       var urls = [];
       for (var i = 0; i < 4; i++) urls.push(await uploadPhoto(activeBooking.booking_number, stage, i, blobs[i]));
-      var newStatus = stage === 'pickup' ? 'Picked Up' : 'Delivered & Closed';
+      var newStatus = stage === 'pickup' ? 'Picked Up' : 'Delivered (30-Day Guarantee Active)';
       var rpcPayload = { p_booking_number: activeBooking.booking_number, p_otp: activeBooking.handover_otp, p_stage: stage, p_photos: urls, p_status: newStatus };
       if (stage === 'delivery' && totalAmt > 0) { rpcPayload.p_total_amount = totalAmt; rpcPayload.p_next_service_days = 60; }
       var rpc = await fetch(ACTIVE_PROJ.url + '/rest/v1/rpc/update_partner_proof', { method: 'POST', headers: sbHdrs(ACTIVE_PROJ.key, { 'Content-Type': 'application/json' }), body: JSON.stringify(rpcPayload) });
@@ -352,7 +362,7 @@ input { width: 100%; background: #0A101D; color: #fff; border: 1px solid rgba(25
 
       st.style.color = '#86EFAC';
       st.textContent = stage === 'pickup' ? '✓ Status updated to "Picked Up"! Opening Customer WhatsApp...' : '✓ Status updated to "Delivered & Closed"! Opening Customer WhatsApp...';
-      var waUrl = 'https://wa.me/' + custWa + '?text=' + encodeURIComponent(msg);
+      var waUrl = 'https://api.whatsapp.com/send?phone=' + custWa + '&text=' + encodeURIComponent(msg);
       var waBtn = document.getElementById(waBtnId);
       waBtn.href = waUrl;
       waBtn.classList.remove('hidden');

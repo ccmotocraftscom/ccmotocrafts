@@ -120,7 +120,7 @@ body { background: #090D16; color: #F3F6FB; font-family: system-ui, -apple-syste
 
   if (b) {
     document.getElementById('slipId').textContent = b.booking_number || qid || '—';
-    document.getElementById('slipOtp').textContent = b.handover_otp || '----';
+    document.getElementById('slipOtp').textContent = (b.handover_otp || '----') + (b.delivery_otp ? (' / ' + b.delivery_otp) : '');
     document.getElementById('slipMode').textContent = b.vehicle_mode || (is4w ? 'Car Service' : 'Bike Service');
     document.getElementById('slipCust').textContent = (b.customer_name || '') + ' (' + (b.customer_phone || '') + (b.customer_email ? ' • ' + b.customer_email : '') + ')';
     document.getElementById('slipVeh').textContent = (b.vehicle_model || '') + ' | ' + (b.vehicle_cc || '') + ' | ' + (b.fuel_type || 'Petrol');
@@ -137,7 +137,7 @@ body { background: #090D16; color: #F3F6FB; font-family: system-ui, -apple-syste
       'Area/PIN: ' + b.pickup_area + ' - ' + b.pincode + '\n' +
       'Service: ' + b.service_selected + '\n' +
       'Note: DigiLocker/mParivahan copies ready. Requesting 4 pickup photos at handover.';
-    document.getElementById('waBtn').href = 'https://wa.me/918333084261?text=' + encodeURIComponent(waText);
+    document.getElementById('waBtn').href = 'https://api.whatsapp.com/send?phone=918333084261&text=' + encodeURIComponent(waText);
 
     window.addEventListener('load', function () {
       if (vt && window.CC_ADS_CONFIG && typeof window.CC_ADS_CONFIG.fireVerifiedConversion === 'function') {
@@ -146,7 +146,7 @@ body { background: #090D16; color: #F3F6FB; font-family: system-ui, -apple-syste
     });
   } else {
     document.getElementById('slipId').textContent = qid || 'Not Found';
-    document.getElementById('waBtn').href = 'https://wa.me/918333084261';
+    document.getElementById('waBtn').href = 'https://api.whatsapp.com/send?phone=918333084261';
   }
 })();
 </script>

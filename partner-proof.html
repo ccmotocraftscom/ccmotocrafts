@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Partner Dispatch & OTP Proof | CC Motocrafts</title>
+<title>Partner Dispatch &amp; 8-Photo Proof | CC Motocrafts</title>
 <link rel="icon" href="icon-192.png" type="image/png">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -41,58 +41,53 @@ input { width: 100%; background: #0A101D; color: #fff; border: 1px solid rgba(25
 <body>
 <div class="wrap">
   <div class="card">
-    <h1>CC Motocrafts — Partner Dispatch Portal</h1>
-    <p style="font-size:12px;color:#9AA8BE;">Stage 1: Verify Pickup OTP &amp; upload 4 Pickup Photos (Camera or Gallery). Link stays open until Stage 2 Delivery is closed.</p>
+    <h1>CC Motocrafts — Partner Dispatch &amp; 8-Photo Portal</h1>
+    <p style="font-size:12px;color:#9AA8BE;">Stage 1 Pickup: Enter Booking ID &amp; upload 4 Pickup Photos (NO OTP needed at pickup). Stage 2 Delivery: Requires exact 4-Digit Delivery OTP + Final Bill + 4 Delivery Photos.</p>
   </div>
 
   <div class="card">
-    <h2>Job Details <span id="dBidBadge" style="font-size:12.5px;color:#00E5FF;"></span></h2>
+    <h2>1. Load Booking Details</h2>
+    <div style="display:flex;gap:8px;margin-bottom:10px;">
+      <input id="pId" type="text" placeholder="Enter Booking ID (CCM-2W-XXXX / CCS-4W-XXXX)" style="flex:1;">
+      <button type="button" id="loadBtn" class="btn btn-gold" style="width:auto;padding:10px 16px;">Load Job</button>
+    </div>
     <div class="info-grid">
       <div class="info-cell"><small>Booking ID</small><strong id="dBid">—</strong></div>
       <div class="info-cell"><small>Customer Name</small><strong id="dName">—</strong></div>
-      <div class="info-cell"><small>Phone (Click-to-Call)</small><strong id="dPhone">—</strong></div>
+      <div class="info-cell"><small>Phone</small><strong id="dPhone">—</strong></div>
       <div class="info-cell"><small>Vehicle Model</small><strong id="dModel">—</strong></div>
       <div class="info-cell"><small>Problem / Service</small><strong id="dService">—</strong></div>
-      <div class="info-cell"><small>Area / PIN Code</small><strong id="dArea">—</strong></div>
-      <div class="info-cell"><small>Fuel Type / Mode</small><strong id="dFuelMode">—</strong></div>
-      <div class="info-cell"><small>Locked Pickup / Service Rate</small><strong id="dFee">—</strong></div>
+      <div class="info-cell"><small>Area / PIN &amp; Locked Fee</small><strong id="dArea">—</strong></div>
     </div>
     <div id="contactActions" class="row hidden">
       <a id="callCustBtn" href="#" class="btn btn-outline">📞 Call Customer</a>
-      <a id="waAskLocBtn" href="#" target="_blank" rel="noopener" class="btn btn-green">📍 Ask Location on WhatsApp</a>
+      <a id="waAskLocBtn" href="#" target="_blank" rel="noopener" class="btn btn-green">📍 Ask Location on WA</a>
     </div>
     <div id="previewStatus" class="status"></div>
   </div>
 
-  <div class="card" id="otpGateCard">
-    <h2>Stage 1 — Enter Customer's 4-Digit Pickup OTP</h2>
-    <div class="row" style="margin-bottom:10px;">
-      <div><label for="pId">Booking ID</label><input id="pId" type="text" placeholder="CCM-2W-XXXX / CCS-4W-XXXX"></div>
-      <div><label for="pOtp">4-Digit Pickup OTP *</label><input id="pOtp" type="tel" inputmode="numeric" maxlength="4" placeholder="4-digit OTP" autocomplete="off"></div>
-    </div>
-    <button type="button" id="verifyBtn" class="btn btn-gold">Verify OTP &amp; Unlock Stage 1 Pickup Photos</button>
-    <div id="verifyStatus" class="status"></div>
-  </div>
-
   <div id="proofSections" class="hidden">
-    <div class="card" id="pickupCard">
-      <h2>Stage 1 — 4 Mandatory Pickup Photos (Camera or Gallery)</h2>
+    <div class="card">
+      <h2>Stage 1 — 4 Mandatory Pickup Photos (NO OTP at Pickup)</h2>
       <div class="cam-grid" id="pickupCamGrid"></div>
-      <button type="button" id="savePickupBtn" class="btn btn-gold" disabled>Submit Pickup &amp; Open Customer WhatsApp</button>
+      <button type="button" id="savePickupBtn" class="btn btn-gold" disabled>Submit 4 Pickup Photos ("Picked Up")</button>
       <div id="pickupStatus" class="status"></div>
-      <a id="waPickupNotify" href="#" target="_blank" rel="noopener" class="btn btn-green hidden" style="margin-top:9px;">📲 Send 4 Pickup Photos to Customer WhatsApp</a>
+      <div id="pickupWaBox" class="row hidden" style="margin-top:9px;">
+        <a id="waPickupCust" href="#" target="_blank" rel="noopener" class="btn btn-green">📲 Send 4 Photos + OTP to Customer</a>
+        <a id="waPickupCo" href="#" target="_blank" rel="noopener" class="btn btn-outline">📲 Send 4 Photos to Company</a>
+      </div>
     </div>
 
-    <div class="card" id="deliveryCard">
-      <h2>Stage 2 — 4 Delivery Photos, Bill Amount &amp; Delivery OTP</h2>
+    <div class="card">
+      <h2>Stage 2 — Final Delivery (4 Photos + Bill + Mandatory 4-Digit Delivery OTP)</h2>
       <div class="row" style="margin-bottom:10px;">
-        <div><label for="deliveryAmount">Total Approved Bill Amount (₹) *</label><input id="deliveryAmount" type="tel" inputmode="numeric" placeholder="e.g. 2499"></div>
-        <div><label for="deliveryOtp">4-Digit Delivery OTP *</label><input id="deliveryOtp" type="tel" inputmode="numeric" maxlength="4" placeholder="Confirm customer OTP"></div>
+        <div><label for="deliveryAmount">Final Approved Total Amount (₹) *</label><input id="deliveryAmount" type="tel" inputmode="numeric" placeholder="e.g. 2499"></div>
+        <div><label for="deliveryOtp">Customer's 4-Digit Delivery OTP *</label><input id="deliveryOtp" type="tel" inputmode="numeric" maxlength="4" placeholder="Required to close delivery"></div>
       </div>
       <div class="cam-grid" id="deliveryCamGrid"></div>
-      <button type="button" id="saveDeliveryBtn" class="btn btn-cyan" disabled>Submit Delivery &amp; Open Customer WhatsApp</button>
+      <button type="button" id="saveDeliveryBtn" class="btn btn-cyan" disabled>Verify Delivery OTP &amp; Close Job</button>
       <div id="deliveryStatus" class="status"></div>
-      <a id="waDeliveryNotify" href="#" target="_blank" rel="noopener" class="btn btn-green hidden" style="margin-top:9px;">📲 Send Delivery Bill, 4 Photos &amp; Review Link</a>
+      <a id="waDeliveryNotify" href="#" target="_blank" rel="noopener" class="btn btn-green hidden" style="margin-top:9px;">📲 Send 8-Photo Proof, Bill &amp; 5-Star Review Link to Customer</a>
     </div>
   </div>
 </div>
@@ -109,6 +104,7 @@ input { width: 100%; background: #0A101D; color: #fff; border: 1px solid rgba(25
   var activeBooking = null;
   var pickupBlobs = [null, null, null, null];
   var deliveryBlobs = [null, null, null, null];
+  var savedPickupUrls = [];
   var LABELS = ['1. Front', '2. Back', '3. Left', '4. Right / Odometer'];
 
   function sbHdrs(key, extra) {
@@ -117,263 +113,181 @@ input { width: 100%; background: #0A101D; color: #fff; border: 1px solid rgba(25
     return Object.assign(h, extra || {});
   }
 
-  function populateHeader(info) {
-    if (!info) return;
-    if (info.booking_number) {
-      document.getElementById('dBid').textContent = info.booking_number;
-      document.getElementById('dBidBadge').textContent = '(' + info.booking_number + ')';
-      if (!document.getElementById('pId').value) document.getElementById('pId').value = info.booking_number;
-    }
-    if (info.customer_name) document.getElementById('dName').textContent = info.customer_name;
-    if (info.customer_phone) {
-      document.getElementById('dPhone').textContent = info.customer_phone;
-      var digits = String(info.customer_phone).replace(/[^0-9]/g, '').slice(-10);
-      var waNum = digits.length === 10 ? ('91' + digits) : digits;
-      document.getElementById('callCustBtn').href = 'tel:+91' + digits;
-      var askMsg = 'Hello ' + (info.customer_name || '') + ', CC Motocrafts pickup executive here for Booking ' + (info.booking_number || '') + ' (' + (info.vehicle_model || 'Vehicle') + '). Please share your live pickup location.';
-      document.getElementById('waAskLocBtn').href = 'https://api.whatsapp.com/send?phone=' + waNum + '&text=' + encodeURIComponent(askMsg);
-      document.getElementById('contactActions').classList.remove('hidden');
-    }
-    if (info.vehicle_model) document.getElementById('dModel').textContent = info.vehicle_model;
-    if (info.service_selected) document.getElementById('dService').textContent = info.service_selected;
-    var areaStr = [info.pickup_area || '', info.pincode || ''].filter(Boolean).join(' - ');
-    if (areaStr) document.getElementById('dArea').textContent = areaStr;
-    var fm = [info.fuel_type || 'Petrol', info.vehicle_mode || ''].filter(Boolean).join(' • ');
-    if (fm) document.getElementById('dFuelMode').textContent = fm;
-    if (info.pickup_charge_summary) document.getElementById('dFee').textContent = info.pickup_charge_summary;
-  }
-
-  (async function initDispatch() {
-    var q = new URLSearchParams(location.search);
-    var qId = (q.get('dispatch') || q.get('id') || '').trim().toUpperCase();
-    var qOtp = (q.get('otp') || '').replace(/[^0-9]/g, '').slice(0, 4);
-    if (qOtp && document.getElementById('pOtp')) document.getElementById('pOtp').value = qOtp;
-    var info = {
-      booking_number: qId,
-      customer_name: (q.get('name') || '').trim(),
-      customer_phone: (q.get('phone') || '').replace(/[^0-9+]/g, ''),
-      vehicle_model: (q.get('model') || '').trim(),
-      service_selected: (q.get('problem') || q.get('service') || '').trim(),
-      pickup_area: (q.get('area') || '').trim(),
-      fuel_type: (q.get('fuel') || 'Petrol').trim(),
-      vehicle_mode: (q.get('mode') || '').trim(),
-      pickup_charge_summary: (q.get('fee') || '').trim()
-    };
-    populateHeader(info);
-
-    if (qId && (!info.customer_phone || !info.vehicle_model || !info.customer_name)) {
-      for (var i = 0; i < SB_PROJECTS.length; i++) {
-        try {
-          var r = await fetch(SB_PROJECTS[i].url + '/rest/v1/rpc/get_dispatch_preview', {
-            method: 'POST', headers: sbHdrs(SB_PROJECTS[i].key, { 'Content-Type': 'application/json' }),
-            body: JSON.stringify({ p_booking_number: qId })
-          });
-          if (r.ok) { var d = await r.json(); if (d && d.ok) { ACTIVE_PROJ = SB_PROJECTS[i]; populateHeader(d); break; } }
-        } catch (e) {}
-      }
-    }
-
-    try {
-      var raw = qId ? localStorage.getItem('cc_partner_job_' + qId) : localStorage.getItem('cc_partner_active_job');
-      if (raw) {
-        var saved = JSON.parse(raw);
-        if (saved && saved.job && (!qId || saved.job.booking_number.toUpperCase() === qId)) {
-          for (var k = 0; k < SB_PROJECTS.length; k++) if (SB_PROJECTS[k].url === saved.projUrl) ACTIVE_PROJ = SB_PROJECTS[k];
-          unlockStageUI(saved.job, saved.pickupDone);
-        }
-      }
-    } catch (e) {}
-  })();
-
-  function unlockStageUI(job, pickupDone) {
-    activeBooking = job;
-    populateHeader(activeBooking);
-    document.getElementById('otpGateCard').classList.add('hidden');
-    document.getElementById('proofSections').classList.remove('hidden');
-    buildCamSlots('pickupCamGrid', pickupBlobs, 'savePickupBtn', 'pu');
-    buildCamSlots('deliveryCamGrid', deliveryBlobs, 'saveDeliveryBtn', 'dl');
-    if (pickupDone || String(job.status || '').toLowerCase().indexOf('picked up') !== -1) {
-      document.getElementById('pickupStatus').style.color = '#86EFAC';
-      document.getElementById('pickupStatus').textContent = '✓ Stage 1 Picked Up complete. Proceed to Stage 2 Delivery below.';
-      document.getElementById('deliveryCard').scrollIntoView({ behavior: 'smooth' });
-    }
-  }
-
-  function updateBtnState(btnId, arr) {
-    var photosOk = arr.every(Boolean);
-    if (btnId === 'saveDeliveryBtn') {
-      var amt = Number((document.getElementById('deliveryAmount').value || '').replace(/[^0-9.]/g, ''));
-      var dOtp = (document.getElementById('deliveryOtp').value || '').replace(/[^0-9]/g, '');
-      document.getElementById(btnId).disabled = !(photosOk && amt > 0 && dOtp.length === 4);
-    } else {
-      document.getElementById(btnId).disabled = !photosOk;
-    }
-  }
-  document.getElementById('deliveryAmount').addEventListener('input', function () { updateBtnState('saveDeliveryBtn', deliveryBlobs); });
-  document.getElementById('deliveryOtp').addEventListener('input', function () { updateBtnState('saveDeliveryBtn', deliveryBlobs); });
-
-  async function compressImage(file) {
+  function compressImage(file) {
     return new Promise(function (resolve, reject) {
-      var reader = new FileReader();
-      reader.onload = function (ev) {
-        var img = new Image();
-        img.onload = function () {
-          var maxDim = 800, w = img.width, h = img.height;
-          if (w > h && w > maxDim) { h = Math.round(h * maxDim / w); w = maxDim; }
-          else if (h > maxDim) { w = Math.round(w * maxDim / h); h = maxDim; }
-          var canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h;
-          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-          canvas.toBlob(function (blob) { blob ? resolve(blob) : reject(new Error('Fail')); }, 'image/jpeg', 0.72);
-        };
-        img.onerror = reject; img.src = ev.target.result;
+      var img = new Image();
+      var url = URL.createObjectURL(file);
+      img.onload = function () {
+        URL.revokeObjectURL(url);
+        var maxW = 1000, w = img.width, h = img.height;
+        if (w > maxW) { h = Math.round(h * (maxW / w)); w = maxW; }
+        var c = document.createElement('canvas'); c.width = w; c.height = h;
+        c.getContext('2d').drawImage(img, 0, 0, w, h);
+        c.toBlob(function (b) { b ? resolve(b) : reject(new Error('Compress failed')); }, 'image/jpeg', 0.78);
       };
-      reader.onerror = reject; reader.readAsDataURL(file);
+      img.onerror = reject;
+      img.src = url;
     });
   }
 
-  function buildCamSlots(containerId, storeArr, btnId, prefix) {
-    var box = document.getElementById(containerId); box.innerHTML = '';
+  function buildGrid(containerId, blobsArr, btnId, prefix) {
+    var grid = document.getElementById(containerId);
+    grid.innerHTML = '';
     LABELS.forEach(function (lbl, idx) {
       var slot = document.createElement('div'); slot.className = 'cam-slot';
-      var title = document.createElement('div'); title.style.cssText = 'font-size:12px;font-weight:800;color:#CBD5E1;margin-bottom:5px;'; title.textContent = lbl;
       var img = document.createElement('img');
-
-      var camInp = document.createElement('input'); camInp.type = 'file'; camInp.accept = 'image/*'; camInp.setAttribute('capture', 'environment'); camInp.id = prefix + '_cam_' + idx;
-      var galInp = document.createElement('input'); galInp.type = 'file'; galInp.accept = 'image/*'; galInp.id = prefix + '_gal_' + idx;
-
-      var camLbl = document.createElement('label'); camLbl.className = 'cam-label'; camLbl.htmlFor = camInp.id; camLbl.textContent = '📷 Take Live Photo (Camera)';
-      var galLbl = document.createElement('label'); galLbl.className = 'cam-label gal'; galLbl.htmlFor = galInp.id; galLbl.textContent = '🖼️ Choose from Gallery';
-
-      async function handleFile(inp) {
-        if (!inp.files || !inp.files[0]) return;
-        camLbl.textContent = 'Compressing...';
+      var camIn = document.createElement('input'); camIn.type = 'file'; camIn.accept = 'image/*'; camIn.setAttribute('capture', 'environment'); camIn.id = prefix + '_c_' + idx;
+      var galIn = document.createElement('input'); galIn.type = 'file'; galIn.accept = 'image/*'; galIn.id = prefix + '_g_' + idx;
+      var handleFile = async function () {
+        if (!this.files || !this.files[0]) return;
         try {
-          var blob = await compressImage(inp.files[0]);
-          storeArr[idx] = blob; img.src = URL.createObjectURL(blob); img.style.display = 'block';
-          camLbl.textContent = '✓ Photo Ready (' + Math.round(blob.size / 1024) + ' KB)';
-          updateBtnState(btnId, storeArr);
-        } catch (err) { camLbl.textContent = '📷 Retry Live Photo'; }
-      }
-      camInp.addEventListener('change', function () { handleFile(camInp); });
-      galInp.addEventListener('change', function () { handleFile(galInp); });
-
-      var btns = document.createElement('div'); btns.className = 'slot-btns';
-      btns.appendChild(camLbl); btns.appendChild(galLbl);
-      slot.appendChild(title); slot.appendChild(img); slot.appendChild(camInp); slot.appendChild(galInp); slot.appendChild(btns);
-      box.appendChild(slot);
+          blobsArr[idx] = await compressImage(this.files[0]);
+          img.src = URL.createObjectURL(blobsArr[idx]);
+          img.style.display = 'block';
+          document.getElementById(btnId).disabled = blobsArr.some(function (x) { return !x; });
+        } catch (e) {}
+      };
+      camIn.addEventListener('change', handleFile);
+      galIn.addEventListener('change', handleFile);
+      var title = document.createElement('div'); title.style.cssText = 'font-size:11.5px;font-weight:800;color:#CBD5E1;margin-bottom:6px;'; title.textContent = lbl;
+      var bWrap = document.createElement('div'); bWrap.className = 'slot-btns';
+      var l1 = document.createElement('label'); l1.className = 'cam-label'; l1.htmlFor = camIn.id; l1.textContent = '📷 Take Live Photo';
+      var l2 = document.createElement('label'); l2.className = 'cam-label gal'; l2.htmlFor = galIn.id; l2.textContent = '🖼️ Choose Gallery';
+      bWrap.appendChild(l1); bWrap.appendChild(l2);
+      slot.appendChild(title); slot.appendChild(img); slot.appendChild(camIn); slot.appendChild(galIn); slot.appendChild(bWrap);
+      grid.appendChild(slot);
     });
   }
 
-  async function uploadPhoto(bookingId, stage, idx, blob) {
-    var path = bookingId + '/' + stage + '_' + (idx + 1) + '_' + Date.now() + '.jpg';
-    var res = await fetch(ACTIVE_PROJ.url + '/storage/v1/object/booking-proofs/' + path, {
+  async function uploadPhoto(bid, stage, idx, blob) {
+    var path = bid + '/' + stage + '-' + (idx + 1) + '-' + Date.now() + '.jpg';
+    var up = await fetch(ACTIVE_PROJ.url + '/storage/v1/object/booking-proofs/' + path, {
       method: 'POST', headers: sbHdrs(ACTIVE_PROJ.key, { 'Content-Type': 'image/jpeg', 'x-upsert': 'true' }), body: blob
     });
-    if (!res.ok) throw new Error('Storage upload failed');
+    if (!up.ok) throw new Error('Photo upload failed');
     return ACTIVE_PROJ.url + '/storage/v1/object/public/booking-proofs/' + path;
   }
 
-  document.getElementById('verifyBtn').addEventListener('click', async function () {
-    var bid = document.getElementById('pId').value.trim().toUpperCase().replace(/\s+/g, '');
-    var otp = document.getElementById('pOtp').value.replace(/[^0-9]/g, '').slice(0, 4);
-    var st = document.getElementById('verifyStatus');
-    if (!bid || otp.length !== 4) { st.style.color = '#FCA5A5'; st.textContent = 'Enter Booking ID & 4-Digit Pickup OTP.'; return; }
-    st.style.color = '#00E5FF'; st.textContent = 'Verifying OTP...';
-    var tbl = (bid.indexOf('CCS-4W-') === 0 || bid.indexOf('4W-') === 0) ? '4W_Bookings' : '2W_Bookings';
-    var found = null;
+  async function loadJob(bid) {
+    var st = document.getElementById('previewStatus');
+    bid = String(bid || '').trim().toUpperCase();
+    if (!bid) { st.style.color = '#FCA5A5'; st.textContent = 'Enter Booking ID.'; return; }
+    st.style.color = '#00E5FF'; st.textContent = 'Loading job details...';
     for (var i = 0; i < SB_PROJECTS.length; i++) {
-      var pr = SB_PROJECTS[i];
       try {
-        var r = await fetch(pr.url + '/rest/v1/rpc/get_verified_booking', { method: 'POST', headers: sbHdrs(pr.key, { 'Content-Type': 'application/json' }), body: JSON.stringify({ p_booking_number: bid, p_verify_value: otp }) });
-        if (r.ok) { var c = await r.json(); if (Array.isArray(c) && c[0] && String(c[0].handover_otp).trim() === otp) { ACTIVE_PROJ = pr; found = c[0]; break; } }
+        var r = await fetch(SB_PROJECTS[i].url + '/rest/v1/rpc/get_dispatch_preview', {
+          method: 'POST', headers: sbHdrs(SB_PROJECTS[i].key, { 'Content-Type': 'application/json' }),
+          body: JSON.stringify({ p_booking_number: bid })
+        });
+        if (r.ok) {
+          var arr = await r.json();
+          var rec = Array.isArray(arr) ? arr[0] : arr;
+          if (rec && rec.booking_number) {
+            ACTIVE_PROJ = SB_PROJECTS[i];
+            activeBooking = rec;
+            document.getElementById('pId').value = rec.booking_number;
+            document.getElementById('dBid').textContent = rec.booking_number;
+            document.getElementById('dName').textContent = rec.customer_name || 'Customer';
+            document.getElementById('dPhone').textContent = rec.customer_phone || '—';
+            document.getElementById('dModel').textContent = rec.vehicle_model || '—';
+            document.getElementById('dService').textContent = rec.service_selected || '—';
+            document.getElementById('dArea').textContent = [rec.pickup_area || '', rec.pincode || '', rec.pickup_charge_summary || ''].filter(Boolean).join(' • ');
+            var digits = String(rec.customer_phone || '').replace(/[^0-9]/g, '').slice(-10);
+            if (digits.length === 10) {
+              document.getElementById('callCustBtn').href = 'tel:+91' + digits;
+              document.getElementById('waAskLocBtn').href = 'https://api.whatsapp.com/send?phone=91' + digits + '&text=' + encodeURIComponent('Hello ' + (rec.customer_name || '') + ', CC Motocrafts pickup rider here for Booking ' + rec.booking_number + '. Please share your live location.');
+              document.getElementById('contactActions').classList.remove('hidden');
+            }
+            document.getElementById('proofSections').classList.remove('hidden');
+            buildGrid('pickupCamGrid', pickupBlobs, 'savePickupBtn', 'pu');
+            buildGrid('deliveryCamGrid', deliveryBlobs, 'saveDeliveryBtn', 'dl');
+            st.style.color = '#86EFAC'; st.textContent = '✓ Job loaded (' + (rec.status || 'Confirmed') + '). Stage 1 Pickup ready (NO OTP needed).';
+            return;
+          }
+        }
       } catch (e) {}
-      try {
-        var r2 = await fetch(pr.url + '/rest/v1/' + encodeURIComponent(tbl) + '?booking_number=eq.' + encodeURIComponent(bid) + '&handover_otp=eq.' + encodeURIComponent(otp) + '&limit=1', { method: 'GET', headers: sbHdrs(pr.key) });
-        if (r2.ok) { var c2 = await r2.json(); if (Array.isArray(c2) && c2[0]) { ACTIVE_PROJ = pr; found = c2[0]; break; } }
-      } catch (e2) {}
     }
-    if (!found) { st.style.color = '#FCA5A5'; st.textContent = 'Invalid Booking ID or 4-Digit OTP.'; return; }
-    try { localStorage.setItem('cc_partner_job_' + found.booking_number, JSON.stringify({ job: found, projUrl: ACTIVE_PROJ.url, pickupDone: false })); } catch (e) {}
-    unlockStageUI(found, false);
-  });
-
-  async function saveStage(stage, blobs, statusId, btnId, waBtnId) {
-    var st = document.getElementById(statusId);
-    var btn = document.getElementById(btnId);
-    if (!activeBooking || !blobs.every(Boolean)) return;
-
-    var totalAmt = null;
-    if (stage === 'delivery') {
-      totalAmt = Number((document.getElementById('deliveryAmount').value || '').replace(/[^0-9.]/g, ''));
-      var dOtp = (document.getElementById('deliveryOtp').value || '').replace(/[^0-9]/g, '');
-      if (dOtp !== String(activeBooking.handover_otp).trim()) {
-        st.style.color = '#FCA5A5'; st.textContent = 'Invalid 4-Digit Delivery OTP! Confirm OTP with customer.'; return;
-      }
-    }
-
-    btn.disabled = true; st.style.color = '#00E5FF'; st.textContent = 'Uploading 4 compressed photos...';
-    try {
-      var urls = [];
-      for (var i = 0; i < 4; i++) urls.push(await uploadPhoto(activeBooking.booking_number, stage, i, blobs[i]));
-      var newStatus = stage === 'pickup' ? 'Picked Up' : 'Delivered (30-Day Guarantee Active)';
-      var rpcPayload = { p_booking_number: activeBooking.booking_number, p_otp: activeBooking.handover_otp, p_stage: stage, p_photos: urls, p_status: newStatus };
-      if (stage === 'delivery' && totalAmt > 0) { rpcPayload.p_total_amount = totalAmt; rpcPayload.p_next_service_days = 60; }
-      var rpc = await fetch(ACTIVE_PROJ.url + '/rest/v1/rpc/update_partner_proof', { method: 'POST', headers: sbHdrs(ACTIVE_PROJ.key, { 'Content-Type': 'application/json' }), body: JSON.stringify(rpcPayload) });
-      var out = rpc.ok ? await rpc.json() : { ok: false };
-      if (!out.ok) throw new Error('Update failed');
-
-      try {
-        fetch(SHEET_HOOK, {
-          method: 'POST', mode: 'no-cors', keepalive: true,
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: stage === 'pickup' ? 'pickup_proof' : 'delivery_proof',
-            booking_number: activeBooking.booking_number,
-            vehicle_mode: activeBooking.vehicle_mode,
-            customer_name: activeBooking.customer_name,
-            vehicle_model: activeBooking.vehicle_model,
-            total_amount: totalAmt || '',
-            status: newStatus,
-            photos: urls
-          })
-        }).catch(function () {});
-      } catch (e) {}
-
-      if (stage === 'pickup') {
-        activeBooking.status = 'Picked Up';
-        try { localStorage.setItem('cc_partner_job_' + activeBooking.booking_number, JSON.stringify({ job: activeBooking, projUrl: ACTIVE_PROJ.url, pickupDone: true })); } catch (e) {}
-      } else {
-        try { localStorage.removeItem('cc_partner_job_' + activeBooking.booking_number); } catch (e) {}
-      }
-
-      var digits = String(activeBooking.customer_phone || '').replace(/[^0-9]/g, '').slice(-10);
-      var custWa = digits.length === 10 ? ('91' + digits) : digits;
-      var nl = String.fromCharCode(10);
-      var photoLinks = urls.map(function (u, idx) { return (idx + 1) + '. ' + u; }).join(nl);
-      var msg = stage === 'pickup'
-        ? [
-            'Hello ' + activeBooking.customer_name + ', your vehicle (' + activeBooking.vehicle_model + ') pickup is verified (Booking ID: ' + activeBooking.booking_number + '). Please check the 4 pickup-time condition photos attached. Our team is taking your vehicle safely to our authorized service bay. Our Digital Floor Manager actively monitors every repair step and sends you live WhatsApp updates & prior parts approval—backed by our 1-Year Engine Warranty & 30-Day Workmanship Guarantee.',
-            photoLinks
-          ].join(nl)
-        : [
-            'Hello ' + activeBooking.customer_name + ', your vehicle (' + activeBooking.vehicle_model + ' | Booking ID: ' + activeBooking.booking_number + ') service is 100% completed, Floor Manager quality-checked, and ready for handover! Total Approved Bill: ₹' + totalAmt + '. Please inspect the 4 delivery condition photos attached. Your feedback helps our mechanics grow—please tap the link below to rate us 5 Stars and share how the work felt: https://www.ccmotocrafts.in/#reviews',
-            photoLinks
-          ].join(nl);
-
-      st.style.color = '#86EFAC';
-      st.textContent = stage === 'pickup' ? '✓ Status updated to "Picked Up"! Opening Customer WhatsApp...' : '✓ Status updated to "Delivered & Closed"! Opening Customer WhatsApp...';
-      var waUrl = 'https://api.whatsapp.com/send?phone=' + custWa + '&text=' + encodeURIComponent(msg);
-      var waBtn = document.getElementById(waBtnId);
-      waBtn.href = waUrl;
-      waBtn.classList.remove('hidden');
-      if (custWa) window.open(waUrl, '_blank', 'noopener');
-    } catch (err) {
-      st.style.color = '#FCA5A5'; st.textContent = 'Upload failed — check connection & retry.'; btn.disabled = false;
-    }
+    st.style.color = '#FCA5A5'; st.textContent = 'Booking ID not found.';
   }
 
-  document.getElementById('savePickupBtn').addEventListener('click', function () { saveStage('pickup', pickupBlobs, 'pickupStatus', 'savePickupBtn', 'waPickupNotify'); });
-  document.getElementById('saveDeliveryBtn').addEventListener('click', function () { saveStage('delivery', deliveryBlobs, 'deliveryStatus', 'saveDeliveryBtn', 'waDeliveryNotify'); });
+  document.getElementById('loadBtn').addEventListener('click', function () { loadJob(document.getElementById('pId').value); });
+
+  document.getElementById('savePickupBtn').addEventListener('click', async function () {
+    if (!activeBooking) return;
+    var btn = this, st = document.getElementById('pickupStatus');
+    btn.disabled = true; st.style.color = '#00E5FF'; st.textContent = 'Uploading 4 Pickup Photos...';
+    try {
+      var urls = [];
+      for (var i = 0; i < 4; i++) urls.push(await uploadPhoto(activeBooking.booking_number, 'pickup', i, pickupBlobs[i]));
+      savedPickupUrls = urls;
+      var r = await fetch(ACTIVE_PROJ.url + '/rest/v1/rpc/update_partner_proof', {
+        method: 'POST', headers: sbHdrs(ACTIVE_PROJ.key, { 'Content-Type': 'application/json' }),
+        body: JSON.stringify({ p_booking_number: activeBooking.booking_number, p_otp: 'PICKUP_NO_OTP', p_stage: 'pickup', p_photos: urls, p_status: 'Picked Up', p_total_amount: null, p_next_service_days: 60 })
+      });
+      var d = r.ok ? await r.json() : null;
+      if (!d || !d.ok) throw new Error((d && d.error) || 'Failed to save pickup proof');
+      var delOtp = d.delivery_otp || activeBooking.delivery_otp || activeBooking.handover_otp || '';
+      fetch(SHEET_HOOK, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'pickup_proof', booking_number: activeBooking.booking_number, photos: urls }) }).catch(function(){});
+
+      var nl = String.fromCharCode(10);
+      var custMsg = [
+        'Hello ' + (activeBooking.customer_name || 'Customer') + ',',
+        'Your vehicle (' + (activeBooking.vehicle_model || '') + ') has been PICKED UP for Booking ' + activeBooking.booking_number + '.',
+        '4 Pickup Condition Photos:',
+        urls.join(nl),
+        'Your Confidential 4-Digit Delivery OTP: ' + delOtp + ' (Share ONLY at final delivery handover).',
+        'Our Floor Manager will share inspection findings & WhatsApp estimate for approval before any part replacement.'
+      ].join(nl);
+      var digits = String(activeBooking.customer_phone || '').replace(/[^0-9]/g, '').slice(-10);
+      document.getElementById('waPickupCust').href = 'https://api.whatsapp.com/send?phone=91' + digits + '&text=' + encodeURIComponent(custMsg);
+      document.getElementById('waPickupCo').href = 'https://api.whatsapp.com/send?phone=918333084261&text=' + encodeURIComponent('PICKUP DONE: ' + activeBooking.booking_number + nl + urls.join(nl));
+      document.getElementById('pickupWaBox').classList.remove('hidden');
+      st.style.color = '#86EFAC'; st.textContent = '✓ 4 Pickup Photos saved! Status updated to "Picked Up".';
+    } catch (e) { st.style.color = '#FCA5A5'; st.textContent = e.message; btn.disabled = false; }
+  });
+
+  document.getElementById('saveDeliveryBtn').addEventListener('click', async function () {
+    if (!activeBooking) return;
+    var amt = Number(document.getElementById('deliveryAmount').value.replace(/[^0-9.]/g, ''));
+    var otp = document.getElementById('deliveryOtp').value.replace(/[^0-9]/g, '').slice(0, 4);
+    var st = document.getElementById('deliveryStatus'), btn = this;
+    if (!amt || amt <= 0) { st.style.color = '#FCA5A5'; st.textContent = 'Enter Final Approved Total Amount (₹).'; return; }
+    if (otp.length !== 4) { st.style.color = '#FCA5A5'; st.textContent = 'Enter exact 4-Digit Delivery OTP from customer.'; return; }
+    btn.disabled = true; st.style.color = '#00E5FF'; st.textContent = 'Verifying Delivery OTP & uploading 4 Delivery Photos...';
+    try {
+      var urls = [];
+      for (var i = 0; i < 4; i++) urls.push(await uploadPhoto(activeBooking.booking_number, 'delivery', i, deliveryBlobs[i]));
+      var r = await fetch(ACTIVE_PROJ.url + '/rest/v1/rpc/update_partner_proof', {
+        method: 'POST', headers: sbHdrs(ACTIVE_PROJ.key, { 'Content-Type': 'application/json' }),
+        body: JSON.stringify({ p_booking_number: activeBooking.booking_number, p_otp: otp, p_stage: 'delivery', p_photos: urls, p_status: 'Delivered (30-Day Guarantee Active)', p_total_amount: amt, p_next_service_days: 60 })
+      });
+      var d = r.ok ? await r.json() : null;
+      if (!d || !d.ok) throw new Error((d && d.error) || 'Invalid Delivery OTP');
+      var all8 = savedPickupUrls.concat(urls);
+      fetch(SHEET_HOOK, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'delivery_proof', booking_number: activeBooking.booking_number, total_amount: amt, photos: all8 }) }).catch(function(){});
+
+      var is4w = String(activeBooking.booking_number || '').indexOf('4W') !== -1;
+      var revLink = 'https://www.ccmotocrafts.in/reviews.html?id=' + encodeURIComponent(activeBooking.booking_number) + '&mode=' + (is4w ? '4w' : '2w') + '&name=' + encodeURIComponent(activeBooking.customer_name || '') + '&model=' + encodeURIComponent(activeBooking.vehicle_model || '');
+      var nl = String.fromCharCode(10);
+      var msg = [
+        'Hello ' + (activeBooking.customer_name || 'Customer') + ',',
+        'Your vehicle (' + (activeBooking.vehicle_model || '') + ') is DELIVERED & CLOSED for Booking ' + activeBooking.booking_number + '!',
+        'Final Approved Bill: ₹' + amt + ' • 30-Day Workmanship Guarantee Active.',
+        'Final Delivery Photos:',
+        urls.join(nl),
+        'Tap to leave a 1-Click 5-Star Review: ' + revLink
+      ].join(nl);
+      var digits = String(activeBooking.customer_phone || '').replace(/[^0-9]/g, '').slice(-10);
+      var waBtn = document.getElementById('waDeliveryNotify');
+      waBtn.href = 'https://api.whatsapp.com/send?phone=91' + digits + '&text=' + encodeURIComponent(msg);
+      waBtn.classList.remove('hidden');
+      st.style.color = '#86EFAC'; st.textContent = '✓ Delivery OTP verified, 8 Photos & Bill ₹' + amt + ' saved!';
+    } catch (e) { st.style.color = '#FCA5A5'; st.textContent = e.message; btn.disabled = false; }
+  });
+
+  var q = new URLSearchParams(location.search);
+  var initId = (q.get('id') || q.get('dispatch') || '').trim().toUpperCase();
+  if (initId) loadJob(initId);
 })();
 </script>
 </body>

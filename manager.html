@@ -4,154 +4,143 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Manager &amp; Supervisor Fast Lookup Desk | CC Motocrafts</title>
+<title>Supervisor Dispatch Desk | CC Motocrafts</title>
 <link rel="icon" href="icon-192.png" type="image/png">
-<style>
+<style>:root {
+  --bg: #090D16; --surface: #111827; --surface2: #172033;
+  --border: rgba(255,255,255,0.10); --text: #F3F6FB; --muted: #9AA8BE;
+  --cyan: #00E5FF; --gold: #FFB300; --green: #22C55E; --radius: 12px;
+}
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { background: #090D16; color: #F3F6FB; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; padding: 16px 12px 44px; line-height: 1.45; }
-.wrap { max-width: 1180px; margin: 0 auto; }
-.card { background: #111827; border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 15px; margin-bottom: 14px; }
-h1 { font-size: 19px; font-weight: 900; color: #00E5FF; margin-bottom: 4px; }
-h2 { font-size: 15.5px; font-weight: 800; color: #FFB300; margin-bottom: 8px; }
-input { background: #0A101D; color: #fff; border: 1px solid rgba(255,255,255,0.18); border-radius: 9px; padding: 10px; font-size: 14px; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; border-radius: 9px; padding: 10px 14px; font-size: 13px; font-weight: 800; cursor: pointer; text-decoration: none; }
-.btn-cyan { background: #00E5FF; color: #04101B; }
-.btn-outline { background: transparent; border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 5px 9px; font-size: 11.5px; }
-.tabs { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
-.tab { border: 1px solid rgba(0,229,255,0.35); background: #0A101D; color: #CBD5E1; border-radius: 9px; padding: 8px 14px; font-weight: 800; font-size: 13px; cursor: pointer; }
-.tab.active { background: #00E5FF; color: #04101B; }
-.table-wrap { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; min-width: 820px; font-size: 12.5px; }
-th, td { padding: 9px; border-bottom: 1px solid rgba(255,255,255,0.1); text-align: left; vertical-align: top; }
-th { background: #172033; color: #00E5FF; font-size: 11px; text-transform: uppercase; }
-.pill { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; background: rgba(0,229,255,0.14); color: #00E5FF; }
-.thumbs { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
-.thumbs img { width: 40px; height: 30px; object-fit: cover; border-radius: 4px; border: 1px solid rgba(255,255,255,0.2); }
-.hidden { display: none; }
-.status { font-size: 12.5px; font-weight: 700; color: #00E5FF; margin-top: 7px; min-height: 18px; }
-</style>
+html { scroll-behavior: smooth; overflow-x: hidden; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+body { overflow-x: hidden; line-height: 1.45; background: var(--bg); color: var(--text); width: 100%; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--cyan); text-decoration: none; }
+.container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 14px; }
+.topbar { position: sticky; top: 0; z-index: 120; background: rgba(9,13,22,0.97); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+.topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 0; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1 1 190px; }
+.brand img { width: 36px; height: 36px; border-radius: 8px; border: 1px solid rgba(0,229,255,0.35); object-fit: cover; flex-shrink: 0; }
+.brand-text { min-width: 0; }
+.brand-title { font-size: 13px; font-weight: 800; color: #fff; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand-sub { font-size: 10px; color: var(--cyan); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.topbar-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; position: relative; }
+.mode-switch { display: grid; grid-template-columns: 1fr 1fr; background: #0D1424; border: 1px solid rgba(0,229,255,0.4); border-radius: 999px; padding: 2px; gap: 2px; }
+.mode-btn { border: 0; background: transparent; color: var(--muted); font-size: 11.5px; font-weight: 800; padding: 5px 10px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+html[data-mode="2w"] .mode-btn[data-set-mode="2w"],
+html[data-mode="4w"] .mode-btn[data-set-mode="4w"] { background: linear-gradient(135deg, var(--cyan), #00B8D4); color: #06101B; }
+.hdr-cta { padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; border: 0; cursor: pointer; white-space: nowrap; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+.menu-btn { width: 34px; height: 34px; border-radius: 9px; background: var(--surface2); border: 1px solid rgba(0,229,255,0.4); color: #fff; font-size: 18px; font-weight: 900; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.menu-drawer { display: none; position: absolute; right: 0; top: 44px; width: 290px; background: #0F172A; border: 1px solid rgba(0,229,255,0.45); border-radius: 12px; padding: 8px; box-shadow: 0 18px 40px rgba(0,0,0,0.65); z-index: 200; }
+.menu-drawer.open { display: flex; flex-direction: column; gap: 4px; }
+.menu-drawer a { padding: 9px 11px; border-radius: 8px; color: #E2E8F0; font-size: 13px; font-weight: 700; display: block; }
+.menu-drawer a:hover { background: rgba(0,229,255,0.12); color: var(--cyan); }
+section { padding: 20px 0; border-top: 1px solid rgba(255,255,255,0.06); }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; border-radius: 9px; padding: 10px 14px; font-size: 13.5px; font-weight: 800; cursor: pointer; text-decoration: none; }
+.btn-cyan { background: linear-gradient(135deg, var(--cyan), #00B8D4); color: #04101B; width: 100%; }
+.btn-gold { background: linear-gradient(135deg, var(--gold), #F59E0B); color: #161002; }
+.btn-green { background: var(--green); color: #052E16; }
+.btn-outline { background: transparent; border: 1px solid var(--border); color: #fff; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+label { font-size: 11.5px; font-weight: 700; color: #CBD5E1; display: block; margin-bottom: 3px; }
+input, select, textarea { width: 100%; background: #0A101D; color: #fff; border: 1px solid rgba(255,255,255,0.16); border-radius: 8px; padding: 9px 10px; font-size: 13.5px; font-family: inherit; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--cyan); }
+.status-msg { font-size: 12px; margin-top: 6px; min-height: 16px; color: var(--cyan); font-weight: 700; }
+.pill { font-size: 11.5px; font-weight: 700; padding: 5px 8px; border-radius: 7px; background: var(--surface2); border: 1px solid var(--border); color: #E2E8F0; display: inline-block; }
+.pill.no-ev { border-color: rgba(239,68,68,0.45); color: #FCA5A5; }
+.sec-head { margin-bottom: 12px; }
+.sec-head h1, .sec-head h2 { font-size: clamp(18px, 2.3vw, 25px); font-weight: 900; }
+.sec-head p { color: var(--muted); font-size: 13px; margin-top: 3px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { border: 1px solid var(--border); padding: 9px 10px; text-align: left; vertical-align: top; }
+th { background: #0D1424; color: var(--gold); font-weight: 800; }
+footer { background: #060910; border-top: 1px solid var(--border); padding: 18px 0 26px; font-size: 12.5px; color: var(--muted); }
+.mobile-dock { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 95; background: rgba(9,13,22,0.97); border-top: 1px solid rgba(0,229,255,0.3); padding: 7px 10px; gap: 7px; grid-template-columns: 1.1fr 1fr 1fr; }
+.mobile-dock a { text-align: center; padding: 9px 6px; border-radius: 9px; font-size: 12.5px; font-weight: 800; text-decoration: none; }
+body.kb-open .mobile-dock { display: none !important; }
+@media (max-width: 900px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .grid-4 { grid-template-columns: 1fr; } .mobile-dock { display: grid; } footer { padding-bottom: 76px; } }</style>
 </head>
 <body>
-<div class="wrap">
-  <div class="card">
-    <h1>CC Motocrafts — Manager &amp; Supervisor Fast Lookup Desk</h1>
-    <p style="font-size:12.5px;color:#9AA8BE;">Instant search across 2W &amp; 4W bookings by Booking ID, Customer Name, Phone, Vehicle Model, or Vehicle Number — with privacy phone masking (+91 XXXXXX1234) and 4+4 proof photo viewer.</p>
+<div class="container" style="padding-top:18px;padding-bottom:40px;">
+  <div class="card" style="margin-bottom:12px;">
+    <h1 style="font-size:19px;color:var(--cyan);">CC Motocrafts — Supervisor Dispatch Desk</h1>
+    <p style="font-size:12.5px;color:var(--muted);">PIN-Protected Live Bookings Console (No Raw Database Credentials Required)</p>
   </div>
-
-  <div class="card" id="pinCard">
-    <h2>Manager / Supervisor PIN</h2>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <input id="mgrPin" type="password" inputmode="numeric" maxlength="6" placeholder="Enter PIN (default 8333)" style="flex:1;min-width:200px;">
-      <button type="button" id="unlockBtn" class="btn btn-cyan">🔓 Open Desk</button>
-    </div>
-    <div id="pinStatus" class="status"></div>
+  <div id="pinGate" class="card" style="max-width:420px;margin:0 auto;">
+    <label for="pinInput">Enter Supervisor PIN *</label>
+    <input id="pinInput" type="password" inputmode="numeric" maxlength="6" placeholder="4-digit PIN" style="margin-bottom:10px;">
+    <button type="button" id="unlockBtn" class="btn btn-cyan">Unlock Live Dispatch Desk</button>
+    <div id="pinMsg" class="status-msg"></div>
   </div>
-
-  <div id="desk" class="hidden">
-    <div class="card">
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-        <input id="searchBox" type="text" placeholder="Search Booking ID, Name, Phone, Vehicle Model or Reg No..." style="flex:1;min-width:240px;">
-        <button type="button" id="searchBtn" class="btn btn-cyan">🔍 Search</button>
-      </div>
-      <div class="tabs">
-        <button type="button" class="tab active" data-t="all">All Bookings (<span id="cAll">0</span>)</button>
-        <button type="button" class="tab" data-t="2w">🏍️ 2W Bike (<span id="c2w">0</span>)</button>
-        <button type="button" class="tab" data-t="4w">🚗 4W Car (<span id="c4w">0</span>)</button>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Booking ID / OTP</th><th>Customer (Masked)</th><th>Vehicle &amp; Reg No</th><th>Area / PIN</th><th>Service / Status</th><th>Total (₹)</th><th>4+4 Photos</th></tr></thead>
-          <tbody id="rowsBody"></tbody>
-        </table>
-      </div>
+  <div id="deskWrap" style="display:none;">
+    <div class="card" style="margin-bottom:12px;display:flex;gap:8px;flex-wrap:wrap;">
+      <input id="qSearch" type="text" placeholder="Search Booking ID, Name, Mobile, or Model..." style="flex:1;min-width:200px;">
+      <button type="button" id="refreshBtn" class="btn btn-gold" style="padding:9px 16px;">🔄 Refresh Live Bookings</button>
     </div>
+    <div id="deskList" style="display:flex;flex-direction:column;gap:10px;"></div>
   </div>
 </div>
-
 <script>
-(function () {
+(function(){
   'use strict';
-  var SB_PROJECTS = [
+  var SB = [
     { url: 'https://mnwrebfyappibbnrkjct.supabase.co', key: 'sb_publishable__tSqrIUKNrSttvdG0PLk3g_4CnXeKw0' },
     { url: 'https://xrrlbqxbgxmetrwgiwvk.supabase.co', key: 'sb_publishable_4s_UdA1rJTrF5aeCh__wCg_XZCyh1_I' }
   ];
-  var activePin = '', activeTab = 'all', data2w = [], data4w = [];
-
-  function sbHdrs(key) {
-    var h = { 'apikey': key, 'Content-Type': 'application/json' };
-    if (String(key).indexOf('eyJ') === 0) h['Authorization'] = 'Bearer ' + key;
-    return h;
-  }
-  function esc(s) { return String(s || '').replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
-  function maskPhone(p) {
-    var d = String(p || '').replace(/[^0-9]/g, '').slice(-10);
-    return d.length === 10 ? ('+91 XXXXXX' + d.slice(-4)) : '+91 XXXXXXXX';
-  }
-
-  async function runSearch() {
-    var st = document.getElementById('pinStatus');
-    var q = (document.getElementById('searchBox') && document.getElementById('searchBox').value.trim()) || '';
-    st.textContent = 'Fetching live 2W & 4W records...';
-    var res = null;
-    for (var i = 0; i < SB_PROJECTS.length; i++) {
+  var activePin = '';
+  function esc(s){ return String(s||'').replace(/[&<>"']/g,function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+  async function loadBookings() {
+    var q = document.getElementById('qSearch').value.trim();
+    var list = document.getElementById('deskList');
+    list.innerHTML = '<div class="card">Loading live bookings...</div>';
+    for (var i = 0; i < SB.length; i++) {
       try {
-        var r = await fetch(SB_PROJECTS[i].url + '/rest/v1/rpc/manager_search_bookings', {
-          method: 'POST', headers: sbHdrs(SB_PROJECTS[i].key), body: JSON.stringify({ p_pin: activePin, p_query: q })
+        var r = await fetch(SB[i].url + '/rest/v1/rpc/manager_search_bookings', {
+          method: 'POST', headers: { 'apikey': SB[i].key, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_pin: activePin, p_query: q })
         });
-        if (r.ok) { res = await r.json(); if (res && res.ok) break; }
-      } catch (e) {}
+        if (r.ok) {
+          var rows = await r.json();
+          if (!Array.isArray(rows) || !rows.length) { list.innerHTML = '<div class="card">No bookings found.</div>'; return; }
+          list.innerHTML = rows.map(function(b){
+            var digits = String(b.customer_phone || '').replace(/[^0-9]/g, '').slice(-10);
+            var pLink = 'https://www.ccmotocrafts.in/partner-proof.html?id=' + encodeURIComponent(b.booking_number || '');
+            var otp = b.delivery_otp || b.handover_otp || '----';
+            var shareTxt = 'CC Motocrafts Dispatch\nBooking ID: ' + b.booking_number + '\nCustomer: ' + b.customer_name + ' (+91 ' + digits + ')\nVehicle: ' + b.vehicle_model + '\nArea: ' + (b.pickup_area || '') + ' - ' + (b.pincode || '') + '\nPartner Proof Link: ' + pLink;
+            return '<div class="card">' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">' +
+              '<strong>' + esc(b.booking_number) + ' • ' + esc(b.vehicle_mode) + ' • ' + esc(b.vehicle_model) + '</strong>' +
+              '<span class="pill" style="color:var(--cyan);">' + esc(b.status || 'Confirmed') + '</span></div>' +
+              '<p style="font-size:12.5px;color:#CBD5E1;margin-bottom:8px;"><strong>Customer:</strong> ' + esc(b.customer_name) + ' (+91 ' + esc(digits) + ') • <strong>Delivery OTP:</strong> <span style="color:#FFD54F;font-weight:900;">' + esc(otp) + '</span> • <strong>Area:</strong> ' + esc(b.pickup_area || '') + ' (' + esc(b.pincode || '') + ')</p>' +
+              '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+              '<a href="tel:+91' + esc(digits) + '" class="btn btn-outline" style="padding:7px 12px;font-size:12.5px;">📞 Call Customer</a>' +
+              '<button type="button" class="btn btn-cyan copy-link-btn" data-link="' + esc(pLink) + '" style="width:auto;padding:7px 12px;font-size:12.5px;">📋 Copy Partner Link</button>' +
+              '<a href="https://api.whatsapp.com/send?text=' + encodeURIComponent(shareTxt) + '" target="_blank" rel="noopener" class="btn btn-green" style="padding:7px 12px;font-size:12.5px;">📲 Share Partner Link on WA</a></div></div>';
+          }).join('');
+          list.querySelectorAll('.copy-link-btn').forEach(function(btn){
+            btn.addEventListener('click', function(){
+              navigator.clipboard && navigator.clipboard.writeText(btn.dataset.link);
+              btn.textContent = '✓ Link Copied!';
+            });
+          });
+          return;
+        }
+      } catch(e){}
     }
-    if (!res || !res.ok) { st.style.color = '#FCA5A5'; st.textContent = (res && res.error) ? res.error : 'Invalid PIN or SQL RPC not run yet.'; return; }
-    document.getElementById('pinCard').classList.add('hidden');
-    document.getElementById('desk').classList.remove('hidden');
-    data2w = Array.isArray(res.bookings_2w) ? res.bookings_2w : [];
-    data4w = Array.isArray(res.bookings_4w) ? res.bookings_4w : [];
-    document.getElementById('c2w').textContent = data2w.length;
-    document.getElementById('c4w').textContent = data4w.length;
-    document.getElementById('cAll').textContent = data2w.length + data4w.length;
-    renderRows();
   }
-
-  function renderRows() {
-    var list = activeTab === '2w' ? data2w : (activeTab === '4w' ? data4w : data2w.concat(data4w));
-    list.sort(function (a, b) { return String(b.created_at || '').localeCompare(String(a.created_at || '')); });
-    var tb = document.getElementById('rowsBody');
-    tb.innerHTML = list.length ? '' : '<tr><td colspan="7" style="color:#9AA8BE;">No matching bookings found.</td></tr>';
-    list.forEach(function (b) {
-      var pu = Array.isArray(b.pickup_photos) ? b.pickup_photos : [];
-      var dl = Array.isArray(b.delivery_photos) ? b.delivery_photos : [];
-      var photosHtml = '<div style="font-size:11px;color:#9AA8BE;">PU:' + pu.length + '/4 • DL:' + dl.length + '/4</div><div class="thumbs">' +
-        pu.concat(dl).slice(0, 8).map(function (u) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener"><img src="' + esc(u) + '" loading="lazy"></a>'; }).join('') + '</div>';
-      var tr = document.createElement('tr');
-      tr.innerHTML =
-        '<td><strong>' + esc(b.booking_number) + '</strong><br><span style="color:#FFB300;font-weight:800;">OTP: ' + esc(b.handover_otp) + '</span></td>' +
-        '<td><strong>' + esc(b.customer_name) + '</strong><br><span class="ph-mask" data-full="' + esc(b.customer_phone) + '">' + maskPhone(b.customer_phone) + '</span> <button type="button" class="btn btn-outline rev-btn">Show</button></td>' +
-        '<td>' + esc(b.vehicle_model) + '<br><small style="color:#9AA8BE;">' + esc(b.vehicle_reg || 'No Reg') + ' • ' + esc(b.vehicle_mode) + '</small></td>' +
-        '<td>' + esc(b.pickup_area || '') + '<br><small style="color:#9AA8BE;">' + esc(b.pincode || '') + '</small></td>' +
-        '<td>' + esc(b.service_selected || '') + '<br><span class="pill">' + esc(b.status || 'Confirmed') + '</span></td>' +
-        '<td><strong style="color:#86EFAC;">' + (b.total_amount ? ('₹' + b.total_amount) : '—') + '</strong></td>' +
-        '<td>' + photosHtml + '</td>';
-      tb.appendChild(tr);
-    });
-    tb.querySelectorAll('.rev-btn').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var sp = btn.previousElementSibling;
-        sp.textContent = sp.dataset.full;
-        btn.remove();
-      });
-    });
-  }
-
-  document.getElementById('unlockBtn').addEventListener('click', function () { activePin = document.getElementById('mgrPin').value.trim(); runSearch(); });
-  document.getElementById('searchBtn').addEventListener('click', runSearch);
-  document.getElementById('searchBox').addEventListener('keydown', function (e) { if (e.key === 'Enter') runSearch(); });
-  document.querySelectorAll('.tab').forEach(function (t) {
-    t.addEventListener('click', function () {
-      activeTab = t.dataset.t;
-      document.querySelectorAll('.tab').forEach(function (x) { x.classList.toggle('active', x.dataset.t === activeTab); });
-      renderRows();
-    });
+  document.getElementById('unlockBtn').addEventListener('click', function(){
+    var p = document.getElementById('pinInput').value.trim();
+    if (p !== '8333') { document.getElementById('pinMsg').style.color = '#FCA5A5'; document.getElementById('pinMsg').textContent = 'Invalid Supervisor PIN.'; return; }
+    activePin = p;
+    document.getElementById('pinGate').style.display = 'none';
+    document.getElementById('deskWrap').style.display = 'block';
+    loadBookings();
   });
+  document.getElementById('refreshBtn').addEventListener('click', loadBookings);
 })();
 </script>
 </body>

@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /partner-proof.html
+Disallow: /supervisor.html
 Disallow: /manager.html
 Sitemap: https://www.ccmotocrafts.in/sitemap.xml

@@ -1,11 +1,20 @@
 // CC Motocrafts Ai Engine Labs Service (2W) & CarS CareS Motocrafts Ai Engine Labs Service (4W)
 // Google Ads Account: 344-054-3047 | Base Tag: AW-18345537681 | GTM: GTM-57JRWFN3
 // LIVE CONVERSION TARGET: AW-18345537681/5Aa6CO-tyr8dEJHh6qtE (Book appointment)
+(function () {
+  try {
+    var g = new URLSearchParams(location.search).get('gclid');
+    if (g) localStorage.setItem('cc_gclid', g);
+  } catch (e) {}
+})();
 window.CC_ADS_CONFIG = {
   ADS_ID: 'AW-18345537681',
   GTM_ID: 'GTM-57JRWFN3',
   CONVERSION_LABEL: '5Aa6CO-tyr8dEJHh6qtE',
   USE_GTM_ONLY: false,
+  getGclid: function () {
+    try { return localStorage.getItem('cc_gclid') || ''; } catch (e) { return ''; }
+  },
   fireVerifiedConversion: function (bookingId, mode, valueInr, urlToken, phone) {
     try {
       if (!bookingId || !urlToken) return false;
@@ -25,6 +34,7 @@ window.CC_ADS_CONFIG = {
       var modeUpper = String(mode || '').toLowerCase() === '4w' ? '4W' : '2W';
       var val = Number(valueInr || (modeUpper === '4W' ? 1499 : 499));
       var label = String(this.CONVERSION_LABEL || '').trim();
+      var gclid = this.getGclid();
 
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({
@@ -33,17 +43,20 @@ window.CC_ADS_CONFIG = {
         service_mode: modeUpper,
         value: val,
         currency: 'INR',
-        transaction_id: bookingId
+        transaction_id: bookingId,
+        gclid: gclid
       });
 
       if (!this.USE_GTM_ONLY && typeof window.gtag === 'function' && label && label.indexOf('PASTE_') !== 0) {
-        window.gtag('event', 'conversion', {
+        var payload = {
           send_to: this.ADS_ID + '/' + label,
           value: val,
           currency: 'INR',
           transaction_id: bookingId,
           service_mode: modeUpper
-        });
+        };
+        if (gclid) payload.gclid = gclid;
+        window.gtag('event', 'conversion', payload);
       }
 
       sessionStorage.setItem(dedupeKey, '1');

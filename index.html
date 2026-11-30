@@ -155,6 +155,25 @@ body.kb-open .mobile-dock { display: none !important; }
 .modal-card { width: 100%; max-width: 480px; max-height: 92vh; overflow-y: auto; background: #111827; border: 1.5px solid var(--cyan); border-radius: 14px; padding: 18px; }
 @media (max-width: 900px) { .hero-grid, .explainer-grid { grid-template-columns: 1fr; } .bay-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 520px) { .brand-grid { grid-template-columns: repeat(3, 1fr); } }
+
+html[data-mode="2w"] .only-4w { display: none !important; }
+html[data-mode="4w"] .only-2w { display: none !important; }
+.topbar-inner { gap: 6px; padding: 6px 0; }
+.brand { flex: 1 1 150px; }
+.topbar-right { gap: 5px; flex-wrap: nowrap; }
+@media (max-width: 720px) {
+  .topbar-inner { flex-direction: column; align-items: stretch; gap: 6px; }
+  .topbar-right { justify-content: space-between; width: 100%; overflow-x: auto; }
+  .mode-btn { padding: 5px 8px; font-size: 11px; }
+  .hdr-cta { padding: 5px 8px; font-size: 11px; }
+  .resp-table thead { display: none; }
+  .resp-table, .resp-table tbody, .resp-table tr, .resp-table td { display: block; width: 100%; }
+  .resp-table tr { background: #0A101D; border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-bottom: 10px; }
+  .resp-table td { border: 0; padding: 4px 0; font-size: 13px; }
+  .resp-table td:last-child { padding-top: 8px; }
+  .resp-table td:last-child a { width: 100%; }
+}
+
 </style>
 </head>
 <body>
@@ -326,8 +345,8 @@ body.kb-open .mobile-dock { display: none !important; }
             <p style="font-size:13px;color:var(--muted);">Govt-registered Hyderabad Multi-Brand Bike Service (100cc–2500cc Petrol) &amp; Car Service (800cc–6500cc Petrol/Diesel/CNG/Hybrid). Fixed Labour from <strong>₹499 (2W)</strong> &amp; <strong>₹1,499 (4W)</strong>.</p>
             <div class="trust-strip">30-Day Workmanship Guarantee • 1-Year Engine Overhaul Warranty • Mandatory 4+4 Photo Proof • Confidential 4-Digit Delivery OTP • ₹1 Extra-Charge Guarantee</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <a href="bike-service.html" class="btn btn-outline" style="flex:1;font-size:12.5px;">🏍️ 2W Rate Card</a>
-              <a href="car-service.html" class="btn btn-outline" style="flex:1;font-size:12.5px;">🚗 4W Rate Card</a>
+              <a href="bike-service.html" class="btn btn-outline only-2w" style="flex:1;font-size:12.5px;">🏍️ 2W Rate Card &amp; Checklist</a>
+              <a href="car-service.html" class="btn btn-outline only-4w" style="flex:1;font-size:12.5px;">🚗 4W Rate Card &amp; Checklist</a>
               <a href="orders.html" class="btn btn-gold" style="flex:1;font-size:12.5px;">🎁 Referrals (Up to 35%)</a>
             </div>
           </div>
@@ -355,11 +374,17 @@ body.kb-open .mobile-dock { display: none !important; }
         </div>
         <a href="portfolio.html" class="btn btn-outline" style="padding:7px 12px;font-size:12.5px;">View Full 12-Bay Gallery →</a>
       </div>
-      <div class="bay-grid">
-        <div class="bay-card"><img src="https://www.ccmotocrafts.in/bay-2w-1.webp" alt="Bike ECU Diagnostic Bay" width="400" height="300" loading="lazy"><div class="bay-cap">🏍️ 2W ECU &amp; Engine Lab</div></div>
-        <div class="bay-card"><img src="https://www.ccmotocrafts.in/bay-2w-4.webp" alt="Superbike Service Bay" width="400" height="300" loading="lazy"><div class="bay-cap">🏍️ Superbike 600–2500cc</div></div>
+      <div class="bay-grid only-2w">
+        <div class="bay-card"><img src="https://www.ccmotocrafts.in/real-proof-1.webp" alt="Real 2W Customer Front Condition Photo" width="400" height="300" loading="lazy"><div class="bay-cap">📸 Real Pickup Proof (Front)</div></div>
+        <div class="bay-card"><img src="https://www.ccmotocrafts.in/real-proof-2.webp" alt="Real 2W Customer Side Condition Photo" width="400" height="300" loading="lazy"><div class="bay-cap">📸 Real Pickup Proof (Side)</div></div>
+        <div class="bay-card"><img src="https://www.ccmotocrafts.in/real-proof-3.webp" alt="Real 2W Customer Rear Condition Photo" width="400" height="300" loading="lazy"><div class="bay-cap">📸 Real Pickup Proof (Rear)</div></div>
+        <div class="bay-card"><img src="https://www.ccmotocrafts.in/real-proof-4.webp" alt="Real 2W Customer Delivery Condition Photo" width="400" height="300" loading="lazy"><div class="bay-cap">📸 Real QC &amp; Delivery Proof</div></div>
+      </div>
+      <div class="bay-grid only-4w">
         <div class="bay-card"><img src="https://www.ccmotocrafts.in/bay-4w-1.webp" alt="Car 2-Post Lift Bay" width="400" height="300" loading="lazy"><div class="bay-cap">🚗 4W Car Lift &amp; Service</div></div>
+        <div class="bay-card"><img src="https://www.ccmotocrafts.in/bay-4w-2.webp" alt="Car OBD-II Scan Bay" width="400" height="300" loading="lazy"><div class="bay-cap">🚗 4W OBD-II Diagnostics</div></div>
         <div class="bay-card"><img src="https://www.ccmotocrafts.in/bay-4w-3.webp" alt="Car Engine Overhaul Bay" width="400" height="300" loading="lazy"><div class="bay-cap">🚗 4W Engine Overhaul Lab</div></div>
+        <div class="bay-card"><img src="https://www.ccmotocrafts.in/bay-4w-4.webp" alt="Car AC &amp; Gearbox Bay" width="400" height="300" loading="lazy"><div class="bay-cap">🚗 4W AC &amp; Gearbox Care</div></div>
       </div>
 
       <div class="card">
@@ -458,7 +483,7 @@ body.kb-open .mobile-dock { display: none !important; }
     { url: 'https://mnwrebfyappibbnrkjct.supabase.co', key: 'sb_publishable__tSqrIUKNrSttvdG0PLk3g_4CnXeKw0' },
     { url: 'https://xrrlbqxbgxmetrwgiwvk.supabase.co', key: 'sb_publishable_4s_UdA1rJTrF5aeCh__wCg_XZCyh1_I' }
   ];
-  var SHEET_HOOK = atob('aHR0cHM6Ly9zY3JpcHQuZ29vZ2xlLmNvbS9tYWNyb3Mvcy9BS2Z5Y2J6UUplTkRKRlVpSTM3NFM3LTRVb0pheERwMnJySWVIZzBjbkR4TDRRTTBOR0llQ3NKaS15aGJDS3E4SlFtUDRlTkUtdy9leGVj');
+  var SHEET_HOOK = atob('aHR0cHM6Ly9zY3JpcHQuZ29vZ2xlLmNvbS9tYWNyb3Mvcy9BS2Z5Y2J4OS13NC1CSVhBV0hTUDhlMVNySnV0V2tFeTRHd254VnUtZkdreXpXMGQ5d1A5a092eXVtcXNhanlKazFyMmNSSFVDL2V4ZWM=');
   var WA_NUMBER = '918333084261';
   var VIP_FREE_PINS = ['500028','500089','500008','500032','500081','500084','500075','500033','500034'];
   var MID_ZONE_PINS = ['500048','500019','500004','500016','500018','500029','500038','500045','500057','500067','500082'];

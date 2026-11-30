@@ -120,6 +120,25 @@ body.kb-open .mobile-dock { display: none !important; }
 .tier-card { background: #0A101D; border: 1px solid var(--border); border-radius: 10px; padding: 11px; text-align: center; }
 .tier-card.unlocked { border-color: var(--green); background: rgba(34,197,94,0.12); }
 @media (max-width: 600px) { .photo-grid { grid-template-columns: repeat(2, 1fr); } }
+
+html[data-mode="2w"] .only-4w { display: none !important; }
+html[data-mode="4w"] .only-2w { display: none !important; }
+.topbar-inner { gap: 6px; padding: 6px 0; }
+.brand { flex: 1 1 150px; }
+.topbar-right { gap: 5px; flex-wrap: nowrap; }
+@media (max-width: 720px) {
+  .topbar-inner { flex-direction: column; align-items: stretch; gap: 6px; }
+  .topbar-right { justify-content: space-between; width: 100%; overflow-x: auto; }
+  .mode-btn { padding: 5px 8px; font-size: 11px; }
+  .hdr-cta { padding: 5px 8px; font-size: 11px; }
+  .resp-table thead { display: none; }
+  .resp-table, .resp-table tbody, .resp-table tr, .resp-table td { display: block; width: 100%; }
+  .resp-table tr { background: #0A101D; border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-bottom: 10px; }
+  .resp-table td { border: 0; padding: 4px 0; font-size: 13px; }
+  .resp-table td:last-child { padding-top: 8px; }
+  .resp-table td:last-child a { width: 100%; }
+}
+
 </style>
 </head>
 <body>

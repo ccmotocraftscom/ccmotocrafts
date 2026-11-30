@@ -112,7 +112,26 @@ footer { background: #060910; border-top: 1px solid var(--border); padding: 18px
 .mobile-dock a { text-align: center; padding: 9px 6px; border-radius: 9px; font-size: 12.5px; font-weight: 800; text-decoration: none; }
 body.kb-open .mobile-dock { display: none !important; }
 @media (max-width: 900px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } .grid-4 { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 600px) { .grid-4 { grid-template-columns: 1fr; } .mobile-dock { display: grid; } footer { padding-bottom: 76px; } }</style>
+@media (max-width: 600px) { .grid-4 { grid-template-columns: 1fr; } .mobile-dock { display: grid; } footer { padding-bottom: 76px; } }
+html[data-mode="2w"] .only-4w { display: none !important; }
+html[data-mode="4w"] .only-2w { display: none !important; }
+.topbar-inner { gap: 6px; padding: 6px 0; }
+.brand { flex: 1 1 150px; }
+.topbar-right { gap: 5px; flex-wrap: nowrap; }
+@media (max-width: 720px) {
+  .topbar-inner { flex-direction: column; align-items: stretch; gap: 6px; }
+  .topbar-right { justify-content: space-between; width: 100%; overflow-x: auto; }
+  .mode-btn { padding: 5px 8px; font-size: 11px; }
+  .hdr-cta { padding: 5px 8px; font-size: 11px; }
+  .resp-table thead { display: none; }
+  .resp-table, .resp-table tbody, .resp-table tr, .resp-table td { display: block; width: 100%; }
+  .resp-table tr { background: #0A101D; border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-bottom: 10px; }
+  .resp-table td { border: 0; padding: 4px 0; font-size: 13px; }
+  .resp-table td:last-child { padding-top: 8px; }
+  .resp-table td:last-child a { width: 100%; }
+}
+
+</style>
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-57JRWFN3" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -155,7 +174,7 @@ body.kb-open .mobile-dock { display: none !important; }
         <p>800cc to 6500cc Petrol, Diesel, CNG &amp; Hybrid Cars — Maruti Suzuki, Hyundai, Tata, Mahindra, Toyota, Honda, Kia, Skoda, VW, MG, Ford, BMW, Mercedes-Benz &amp; Audi (Strictly No EVs).</p>
       </div>
       <div class="card" style="margin-bottom:14px;overflow-x:auto;">
-        <table>
+        <table class="resp-table">
           <thead><tr><th>Car Category / Service</th><th>Fixed Base Labour</th><th>Key Scope &amp; Warranty</th><th>Action</th></tr></thead>
           <tbody>
             <tr><td><strong>Hatchback Periodic Service</strong></td><td><strong>₹1,499</strong></td><td>Full 4W base labour checklist + OBD-II scan + 30-Day Guarantee</td><td><a href="index.html?mode=4w#book" class="btn btn-cyan" style="padding:6px 10px;font-size:12px;">Book ₹1,499</a></td></tr>

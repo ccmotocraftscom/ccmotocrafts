@@ -4,143 +4,146 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Supervisor Dispatch Desk | CC Motocrafts</title>
+<title>Manager Dispatch &amp; Percentage-Based Partner Allocation | CC Motocrafts</title>
 <link rel="icon" href="icon-192.png" type="image/png">
-<style>:root {
-  --bg: #090D16; --surface: #111827; --surface2: #172033;
-  --border: rgba(255,255,255,0.10); --text: #F3F6FB; --muted: #9AA8BE;
-  --cyan: #00E5FF; --gold: #FFB300; --green: #22C55E; --radius: 12px;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; overflow-x: hidden; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
-body { overflow-x: hidden; line-height: 1.45; background: var(--bg); color: var(--text); width: 100%; }
-img { max-width: 100%; height: auto; display: block; }
-a { color: var(--cyan); text-decoration: none; }
-.container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 14px; }
-.topbar { position: sticky; top: 0; z-index: 120; background: rgba(9,13,22,0.97); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
-.topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 0; flex-wrap: wrap; }
-.brand { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1 1 190px; }
-.brand img { width: 36px; height: 36px; border-radius: 8px; border: 1px solid rgba(0,229,255,0.35); object-fit: cover; flex-shrink: 0; }
-.brand-text { min-width: 0; }
-.brand-title { font-size: 13px; font-weight: 800; color: #fff; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.brand-sub { font-size: 10px; color: var(--cyan); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.topbar-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; position: relative; }
-.mode-switch { display: grid; grid-template-columns: 1fr 1fr; background: #0D1424; border: 1px solid rgba(0,229,255,0.4); border-radius: 999px; padding: 2px; gap: 2px; }
-.mode-btn { border: 0; background: transparent; color: var(--muted); font-size: 11.5px; font-weight: 800; padding: 5px 10px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
-html[data-mode="2w"] .mode-btn[data-set-mode="2w"],
-html[data-mode="4w"] .mode-btn[data-set-mode="4w"] { background: linear-gradient(135deg, var(--cyan), #00B8D4); color: #06101B; }
-.hdr-cta { padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; border: 0; cursor: pointer; white-space: nowrap; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
-.menu-btn { width: 34px; height: 34px; border-radius: 9px; background: var(--surface2); border: 1px solid rgba(0,229,255,0.4); color: #fff; font-size: 18px; font-weight: 900; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
-.menu-drawer { display: none; position: absolute; right: 0; top: 44px; width: 290px; background: #0F172A; border: 1px solid rgba(0,229,255,0.45); border-radius: 12px; padding: 8px; box-shadow: 0 18px 40px rgba(0,0,0,0.65); z-index: 200; }
-.menu-drawer.open { display: flex; flex-direction: column; gap: 4px; }
-.menu-drawer a { padding: 9px 11px; border-radius: 8px; color: #E2E8F0; font-size: 13px; font-weight: 700; display: block; }
-.menu-drawer a:hover { background: rgba(0,229,255,0.12); color: var(--cyan); }
-section { padding: 20px 0; border-top: 1px solid rgba(255,255,255,0.06); }
-.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; border-radius: 9px; padding: 10px 14px; font-size: 13.5px; font-weight: 800; cursor: pointer; text-decoration: none; }
-.btn-cyan { background: linear-gradient(135deg, var(--cyan), #00B8D4); color: #04101B; width: 100%; }
-.btn-gold { background: linear-gradient(135deg, var(--gold), #F59E0B); color: #161002; }
-.btn-green { background: var(--green); color: #052E16; }
-.btn-outline { background: transparent; border: 1px solid var(--border); color: #fff; }
-.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-label { font-size: 11.5px; font-weight: 700; color: #CBD5E1; display: block; margin-bottom: 3px; }
-input, select, textarea { width: 100%; background: #0A101D; color: #fff; border: 1px solid rgba(255,255,255,0.16); border-radius: 8px; padding: 9px 10px; font-size: 13.5px; font-family: inherit; }
-input:focus, select:focus, textarea:focus { outline: none; border-color: var(--cyan); }
-.status-msg { font-size: 12px; margin-top: 6px; min-height: 16px; color: var(--cyan); font-weight: 700; }
-.pill { font-size: 11.5px; font-weight: 700; padding: 5px 8px; border-radius: 7px; background: var(--surface2); border: 1px solid var(--border); color: #E2E8F0; display: inline-block; }
-.pill.no-ev { border-color: rgba(239,68,68,0.45); color: #FCA5A5; }
-.sec-head { margin-bottom: 12px; }
-.sec-head h1, .sec-head h2 { font-size: clamp(18px, 2.3vw, 25px); font-weight: 900; }
-.sec-head p { color: var(--muted); font-size: 13px; margin-top: 3px; }
-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-th, td { border: 1px solid var(--border); padding: 9px 10px; text-align: left; vertical-align: top; }
-th { background: #0D1424; color: var(--gold); font-weight: 800; }
-footer { background: #060910; border-top: 1px solid var(--border); padding: 18px 0 26px; font-size: 12.5px; color: var(--muted); }
-.mobile-dock { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 95; background: rgba(9,13,22,0.97); border-top: 1px solid rgba(0,229,255,0.3); padding: 7px 10px; gap: 7px; grid-template-columns: 1.1fr 1fr 1fr; }
-.mobile-dock a { text-align: center; padding: 9px 6px; border-radius: 9px; font-size: 12.5px; font-weight: 800; text-decoration: none; }
-body.kb-open .mobile-dock { display: none !important; }
-@media (max-width: 900px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } .grid-4 { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 600px) { .grid-4 { grid-template-columns: 1fr; } .mobile-dock { display: grid; } footer { padding-bottom: 76px; } }</style>
+<style>
+:root { --bg:#090D16; --surface:#111827; --border:rgba(255,255,255,0.12); --text:#F3F6FB; --muted:#9AA8BE; --cyan:#00E5FF; --gold:#FFB300; --green:#22C55E; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; padding:16px 14px 48px; line-height:1.45; }
+.wrap { max-width:980px; margin:0 auto; }
+.card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:14px; margin-bottom:12px; }
+input, select { width:100%; background:#0A101D; color:#fff; border:1px solid rgba(255,255,255,0.18); border-radius:8px; padding:9px 10px; font-size:13.5px; }
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; border:0; border-radius:8px; padding:9px 13px; font-size:13px; font-weight:800; cursor:pointer; text-decoration:none; }
+.btn-cyan { background:var(--cyan); color:#04101B; }
+.btn-gold { background:var(--gold); color:#161002; }
+.btn-green { background:var(--green); color:#052E16; }
+.btn-outline { background:transparent; border:1px solid var(--border); color:#fff; }
+.pill { display:inline-block; padding:4px 8px; border-radius:6px; font-size:11px; font-weight:800; background:#172033; color:var(--cyan); }
+.grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.status { font-size:12.5px; font-weight:700; margin-top:6px; min-height:16px; color:var(--cyan); }
+@media (max-width:720px) { .grid-2 { grid-template-columns:1fr; } }
+</style>
 </head>
 <body>
-<div class="container" style="padding-top:18px;padding-bottom:40px;">
-  <div class="card" style="margin-bottom:12px;">
-    <h1 style="font-size:19px;color:var(--cyan);">CC Motocrafts — Supervisor Dispatch Desk</h1>
-    <p style="font-size:12.5px;color:var(--muted);">PIN-Protected Live Bookings Console (No Raw Database Credentials Required)</p>
+<div class="wrap">
+  <div class="card">
+    <h1 style="font-size:19px;color:var(--cyan);">CC Motocrafts — Manager Lead Division &amp; Dispatch Desk (2W + 4W)</h1>
+    <p style="font-size:12.5px;color:var(--muted);">Review incoming 2W &amp; 4W leads, allocate fairly across verified partner garages by percentage quota, and share the internal Partner Dispatch Link on WhatsApp. (Delivery OTPs are never displayed here.)</p>
   </div>
+
   <div id="pinGate" class="card" style="max-width:420px;margin:0 auto;">
-    <label for="pinInput">Enter Supervisor PIN *</label>
-    <input id="pinInput" type="password" inputmode="numeric" maxlength="6" placeholder="4-digit PIN" style="margin-bottom:10px;">
-    <button type="button" id="unlockBtn" class="btn btn-cyan">Unlock Live Dispatch Desk</button>
-    <div id="pinMsg" class="status-msg"></div>
+    <label for="pinInput" style="font-size:12px;font-weight:700;display:block;margin-bottom:5px;">Enter Authorised Manager/Owner PIN *</label>
+    <input id="pinInput" type="password" inputmode="numeric" maxlength="10" placeholder="Server-verified PIN" style="margin-bottom:10px;">
+    <button type="button" id="unlockBtn" class="btn btn-cyan" style="width:100%;">Verify &amp; Open Dispatch Desk</button>
+    <div id="pinMsg" class="status"></div>
   </div>
+
   <div id="deskWrap" style="display:none;">
-    <div class="card" style="margin-bottom:12px;display:flex;gap:8px;flex-wrap:wrap;">
-      <input id="qSearch" type="text" placeholder="Search Booking ID, Name, Mobile, or Model..." style="flex:1;min-width:200px;">
-      <button type="button" id="refreshBtn" class="btn btn-gold" style="padding:9px 16px;">🔄 Refresh Live Bookings</button>
+    <div class="card">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <select id="divFilter" style="width:auto;min-width:140px;">
+          <option value="ALL">All Divisions (2W + 4W)</option>
+          <option value="2W">Two-Wheeler (2W)</option>
+          <option value="4W">Four-Wheeler (4W)</option>
+        </select>
+        <input id="qSearch" type="text" placeholder="Search Booking ID, Name, Mobile, PIN..." style="flex:1;min-width:180px;">
+        <button type="button" id="refreshBtn" class="btn btn-gold">🔄 Refresh</button>
+      </div>
     </div>
-    <div id="deskList" style="display:flex;flex-direction:column;gap:10px;"></div>
+
+    <div class="card">
+      <h2 style="font-size:15px;color:var(--gold);margin-bottom:8px;">Partner Percentage Share &amp; Recommended Next Allocation</h2>
+      <div id="partnerQuotaBox" class="grid-2"></div>
+    </div>
+
+    <div id="deskList"></div>
   </div>
 </div>
+
 <script>
 (function(){
   'use strict';
-  var SB = [
-    { url: 'https://mnwrebfyappibbnrkjct.supabase.co', key: 'sb_publishable__tSqrIUKNrSttvdG0PLk3g_4CnXeKw0' },
-    { url: 'https://xrrlbqxbgxmetrwgiwvk.supabase.co', key: 'sb_publishable_4s_UdA1rJTrF5aeCh__wCg_XZCyh1_I' }
-  ];
+  var SB_URL = 'https://xrrlbqxbgxmetrwgiwvk.supabase.co';
+  var SB_KEY = 'sb_publishable_4s_UdA1rJTrF5aeCh__wCg_XZCyh1_I';
   var activePin = '';
+  var partnerCache = [];
+
   function esc(s){ return String(s||'').replace(/[&<>"']/g,function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
-  async function loadBookings() {
-    var q = document.getElementById('qSearch').value.trim();
-    var list = document.getElementById('deskList');
-    list.innerHTML = '<div class="card">Loading live bookings...</div>';
-    for (var i = 0; i < SB.length; i++) {
-      try {
-        var r = await fetch(SB[i].url + '/rest/v1/rpc/manager_search_bookings', {
-          method: 'POST', headers: { 'apikey': SB[i].key, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ p_pin: activePin, p_query: q })
-        });
-        if (r.ok) {
-          var rows = await r.json();
-          if (!Array.isArray(rows) || !rows.length) { list.innerHTML = '<div class="card">No bookings found.</div>'; return; }
-          list.innerHTML = rows.map(function(b){
-            var digits = String(b.customer_phone || '').replace(/[^0-9]/g, '').slice(-10);
-            var pLink = 'https://www.ccmotocrafts.in/partner-proof.html?id=' + encodeURIComponent(b.booking_number || '');
-            var otp = b.delivery_otp || b.handover_otp || '----';
-            var shareTxt = 'CC Motocrafts Dispatch\nBooking ID: ' + b.booking_number + '\nCustomer: ' + b.customer_name + ' (+91 ' + digits + ')\nVehicle: ' + b.vehicle_model + '\nArea: ' + (b.pickup_area || '') + ' - ' + (b.pincode || '') + '\nPartner Proof Link: ' + pLink;
-            return '<div class="card">' +
-              '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">' +
-              '<strong>' + esc(b.booking_number) + ' • ' + esc(b.vehicle_mode) + ' • ' + esc(b.vehicle_model) + '</strong>' +
-              '<span class="pill" style="color:var(--cyan);">' + esc(b.status || 'Confirmed') + '</span></div>' +
-              '<p style="font-size:12.5px;color:#CBD5E1;margin-bottom:8px;"><strong>Customer:</strong> ' + esc(b.customer_name) + ' (+91 ' + esc(digits) + ') • <strong>Delivery OTP:</strong> <span style="color:#FFD54F;font-weight:900;">' + esc(otp) + '</span> • <strong>Area:</strong> ' + esc(b.pickup_area || '') + ' (' + esc(b.pincode || '') + ')</p>' +
-              '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
-              '<a href="tel:+91' + esc(digits) + '" class="btn btn-outline" style="padding:7px 12px;font-size:12.5px;">📞 Call Customer</a>' +
-              '<button type="button" class="btn btn-cyan copy-link-btn" data-link="' + esc(pLink) + '" style="width:auto;padding:7px 12px;font-size:12.5px;">📋 Copy Partner Link</button>' +
-              '<a href="https://api.whatsapp.com/send?text=' + encodeURIComponent(shareTxt) + '" target="_blank" rel="noopener" class="btn btn-green" style="padding:7px 12px;font-size:12.5px;">📲 Share Partner Link on WA</a></div></div>';
-          }).join('');
-          list.querySelectorAll('.copy-link-btn').forEach(function(btn){
-            btn.addEventListener('click', function(){
-              navigator.clipboard && navigator.clipboard.writeText(btn.dataset.link);
-              btn.textContent = '✓ Link Copied!';
-            });
-          });
-          return;
-        }
-      } catch(e){}
-    }
+  async function rpc(name, body){
+    var r = await fetch(SB_URL + '/rest/v1/rpc/' + name, {
+      method: 'POST', headers: { 'apikey': SB_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+    return r.ok ? await r.json() : null;
   }
-  document.getElementById('unlockBtn').addEventListener('click', function(){
+
+  async function loadAll(){
+    var div = document.getElementById('divFilter').value;
+    var q = document.getElementById('qSearch').value.trim();
+    var pBox = document.getElementById('partnerQuotaBox');
+    var list = document.getElementById('deskList');
+    list.innerHTML = '<div class="card">Loading live 2W &amp; 4W bookings...</div>';
+
+    var partners = await rpc('manager_get_partner_allocation', { p_pin: activePin, p_division: div });
+    partnerCache = Array.isArray(partners) ? partners : [];
+    pBox.innerHTML = partnerCache.length ? partnerCache.map(function(p){
+      return '<div style="background:#0A101D;border:1px solid ' + (p.is_recommended ? '#22C55E' : 'rgba(255,255,255,0.12)') + ';border-radius:9px;padding:9px;font-size:12px;">' +
+        '<strong>' + esc(p.garage_name) + '</strong> <span class="pill">' + esc(p.division) + '</span>' +
+        (p.is_recommended ? ' <span class="pill" style="background:rgba(34,197,94,0.2);color:#86EFAC;">Recommended Next</span>' : '') +
+        '<div style="color:#9AA8BE;margin-top:4px;">PIN: ' + esc(p.area_pincode) + ' • Target Share: <strong>' + esc(p.target_share_pct) + '%</strong> • Assigned: <strong>' + esc(p.assigned_count) + '</strong> (' + esc(p.actual_share_pct) + '%)</div></div>';
+    }).join('') : '<div style="font-size:12.5px;color:#9AA8BE;">Add your 2W &amp; 4W partner garages in public.partner_garages to see live percentage quotas.</div>';
+
+    var rows = await rpc('manager_search_bookings', { p_pin: activePin, p_query: q });
+    if (!Array.isArray(rows) || !rows.length) { list.innerHTML = '<div class="card">No bookings found.</div>'; return; }
+    if (div !== 'ALL') rows = rows.filter(function(b){ return String(b.vehicle_mode || '').toUpperCase().indexOf(div) === 0; });
+
+    list.innerHTML = rows.map(function(b){
+      var digits = String(b.customer_phone || '').replace(/[^0-9]/g, '').slice(-10);
+      var bDiv = String(b.vehicle_mode || '').toUpperCase().indexOf('4W') === 0 ? '4W' : '2W';
+      var matchingPartners = partnerCache.filter(function(p){ return p.division === bDiv; });
+      var opts = matchingPartners.map(function(p){
+        return '<option value="' + esc(p.partner_code) + '"' + (b.assigned_partner_code === p.partner_code ? ' selected' : '') + '>' + esc(p.garage_name) + ' (' + esc(p.target_share_pct) + '% quota — ' + esc(p.assigned_count) + ' jobs)</option>';
+      }).join('');
+      var pLink = 'https://www.ccmotocrafts.in/partner-proof.html?id=' + encodeURIComponent(b.booking_number) + '&token=' + encodeURIComponent(b.dispatch_token || '');
+      var shareTxt = 'CC Motocrafts Internal Dispatch (' + bDiv + ')\nBooking ID: ' + b.booking_number + '\nCustomer: ' + b.customer_name + ' (+91 ' + digits + ')\nVehicle: ' + b.vehicle_model + '\nArea: ' + (b.pickup_area || '') + ' (' + (b.pincode || '') + ')\nPartner Proof Link: ' + pLink;
+      return '<div class="card">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">' +
+        '<strong>' + esc(b.booking_number) + ' • ' + esc(bDiv) + ' • ' + esc(b.vehicle_model) + '</strong>' +
+        '<span class="pill">' + esc(b.status || 'Pending Verification') + '</span></div>' +
+        '<p style="font-size:12.5px;color:#CBD5E1;margin-bottom:8px;"><strong>Customer:</strong> ' + esc(b.customer_name) + ' (+91 ' + esc(digits) + ') • <strong>Area:</strong> ' + esc(b.pickup_area || '') + ' (' + esc(b.pincode || '') + ')' + (b.assigned_partner_code ? (' • <strong>Assigned:</strong> ' + esc(b.assigned_partner_code)) : '') + '</p>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">' +
+        (opts ? ('<select class="p-sel" data-bid="' + esc(b.booking_number) + '" style="width:auto;min-width:210px;">' + opts + '</select><button type="button" class="btn btn-gold assign-btn" data-bid="' + esc(b.booking_number) + '">Assign &amp; Confirm</button>') : '') +
+        '<a href="tel:+91' + esc(digits) + '" class="btn btn-outline">📞 Call Customer</a>' +
+        '<a href="https://api.whatsapp.com/send?text=' + encodeURIComponent(shareTxt) + '" target="_blank" rel="noopener" class="btn btn-green">📲 Share Dispatch Link to Partner</a></div></div>';
+    }).join('');
+
+    list.querySelectorAll('.assign-btn').forEach(function(btn){
+      btn.addEventListener('click', async function(){
+        var bid = btn.dataset.bid;
+        var sel = list.querySelector('.p-sel[data-bid="' + bid + '"]');
+        if (!sel) return;
+        btn.disabled = true; btn.textContent = 'Assigning...';
+        var res = await rpc('manager_assign_partner', { p_pin: activePin, p_booking_number: bid, p_partner_code: sel.value });
+        if (res && res.ok) loadAll();
+        else { btn.disabled = false; btn.textContent = 'Retry Assign'; }
+      });
+    });
+  }
+
+  document.getElementById('unlockBtn').addEventListener('click', async function(){
     var p = document.getElementById('pinInput').value.trim();
-    if (p !== '8333') { document.getElementById('pinMsg').style.color = '#FCA5A5'; document.getElementById('pinMsg').textContent = 'Invalid Supervisor PIN.'; return; }
+    var msg = document.getElementById('pinMsg');
+    if (!p) { msg.style.color = '#FCA5A5'; msg.textContent = 'Enter PIN.'; return; }
+    msg.style.color = '#00E5FF'; msg.textContent = 'Verifying PIN securely...';
+    var vd = await rpc('verify_owner_pin', { p_pin: p });
+    if (!vd || vd.ok !== true) { msg.style.color = '#FCA5A5'; msg.textContent = (vd && vd.error) || 'Invalid PIN.'; return; }
     activePin = p;
     document.getElementById('pinGate').style.display = 'none';
     document.getElementById('deskWrap').style.display = 'block';
-    loadBookings();
+    loadAll();
   });
-  document.getElementById('refreshBtn').addEventListener('click', loadBookings);
+  document.getElementById('refreshBtn').addEventListener('click', loadAll);
+  document.getElementById('divFilter').addEventListener('change', loadAll);
 })();
 </script>
 </body>

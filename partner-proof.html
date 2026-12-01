@@ -111,44 +111,19 @@ input { width: 100%; background: #0A101D; color: #fff; border: 1px solid rgba(25
 (function () {
   'use strict';
   var SB_PROJECTS = [
-    { url: 'https://mnwrebfyappibbnrkjct.supabase.co', key: 'sb_publishable__tSqrIUKNrSttvdG0PLk3g_4CnXeKw0' },
     { url: 'https://xrrlbqxbgxmetrwgiwvk.supabase.co', key: 'sb_publishable_4s_UdA1rJTrF5aeCh__wCg_XZCyh1_I' }
   ];
   var ACTIVE_PROJ = SB_PROJECTS[0];
-  var SHEET_HOOK = atob('aHR0cHM6Ly9zY3JpcHQuZ29vZ2xlLmNvbS9tYWNyb3Mvcy9BS2Z5Y2J4OS13NC1CSVhBV0hTUDhlMVNySnV0V2tFeTRHd254VnUtZkdreXpXMGQ5d1A5a092eXVtcXNhanlKazFyMmNSSFVDL2V4ZWM=');
-  var GBP_REVIEW_LINK = 'https://www.google.com/search?q=CC+Motocrafts+Hyderabad+Reviews';
+    var GBP_REVIEW_LINK = 'https://www.google.com/search?q=CC+Motocrafts+Hyderabad+Reviews';
   var activeBooking = null;
+  var activeToken = (new URLSearchParams(location.search).get('token') || '').trim();
   var verifiedDeliveryOtp = '';
   var pickupBlobs = [null, null, null, null];
   var deliveryBlobs = [null, null, null, null];
   var savedPickupUrls = [];
   var LABELS = ['1. Front', '2. Back', '3. Left', '4. Right / Odometer'];
 
-  // 16-Template Anti-Bot Rotating Natural Hyderabad Customer Review Engine
-  function getUniqueReviewSuggestion(model, area) {
-    var m = model || 'vehicle';
-    var a = area || 'Hyderabad';
-    var pool = [
-      'Booked doorstep pickup for my ' + m + ' from ' + a + ' — rider arrived fast, took 4 condition photos, and delivered smoothly with 8-photo proof and OTP handover.',
-      'Super transparent experience with CC Motocrafts for my ' + m + '. Zero hidden charges, genuine MRP parts approved on WhatsApp before fitting.',
-      'Best doorstep service in ' + a + '! My ' + m + ' feels brand new after their OBD scan, careful workmanship, and final QC check.',
-      'Loved the 4 pickup + 4 delivery photo proof for my ' + m + '. Honest pricing and confidential OTP delivery gave complete peace of mind.',
-      'Got my ' + m + ' serviced from ' + a + ' without visiting a garage. Fast pickup, clear WhatsApp estimate, and spotless delivery.',
-      'Genuine spare parts billed at actual MRP with photo proof. My ' + m + ' runs way smoother now — highly recommended in Hyderabad!',
-      'Zero overcharging! Every part for my ' + m + ' was approved on WhatsApp first, and the 30-day workmanship guarantee is reassuring.',
-      'Quick 40-minute doorstep pickup in ' + a + ' for my ' + m + '. Clean wash, crisp brakes, and all 8 before/after photos shared on WhatsApp.',
-      'Professional mechanics and real transparency. My ' + m + ' issue was diagnosed properly and delivered back on time in ' + a + '.',
-      'First workshop in Hyderabad that takes 4 pickup photos and requires my Delivery OTP before handover. Great job on my ' + m + '!',
-      'Smooth engine tuning and thorough inspection for my ' + m + '. Paid exact approved bill — not a single rupee extra.',
-      'Reliable doorstep service near ' + a + '. They kept me updated on WhatsApp with photos and delivered my ' + m + ' after proper QC.',
-      'Impressed by the professionalism for my ' + m + '. Transparent labour rate, genuine parts, and polite pickup/delivery team.',
-      'No tension of fake billing — my ' + m + ' received full 8-photo documentation and timely doorstep delivery in ' + a + '.',
-      'Top-notch multi-brand care for my ' + m + '. Accurate fault finding, clean finish, and easy WhatsApp tracking from start to delivery.',
-      'Booked online in seconds from ' + a + '. My ' + m + ' was picked up, serviced with genuine parts, and handed over securely with Delivery OTP.'
-    ];
-    var idx = Math.floor((Date.now() + Math.random() * 1000) % pool.length);
-    return pool[idx];
-  }
+  
 
   function sbHdrs(key, extra) {
     var h = { 'apikey': key };
@@ -220,7 +195,7 @@ input { width: 100%; background: #0A101D; color: #fff; border: 1px solid rgba(25
       try {
         var r = await fetch(SB_PROJECTS[i].url + '/rest/v1/rpc/get_dispatch_preview', {
           method: 'POST', headers: sbHdrs(SB_PROJECTS[i].key, { 'Content-Type': 'application/json' }),
-          body: JSON.stringify({ p_booking_number: bid })
+          body: JSON.stringify({ p_booking_number: bid, p_dispatch_token: activeToken })
         });
         if (r.ok) {
           var arr = await r.json();
@@ -271,16 +246,15 @@ input { width: 100%; background: #0A101D; color: #fff; border: 1px solid rgba(25
       });
       var d = r.ok ? await r.json() : null;
       if (!d || !d.ok) throw new Error((d && d.error) || 'Failed to save pickup proof');
-      var delOtp = d.delivery_otp || '';
-      fetch(SHEET_HOOK, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'pickup_proof', booking_number: activeBooking.booking_number, photos: urls }) }).catch(function(){});
-
+      
+      
       var nl = String.fromCharCode(10);
       var custMsg = [
         'Hello ' + (activeBooking.customer_name || 'Customer') + ',',
         'Your ' + (activeBooking.vehicle_model || 'vehicle') + ' has been PICKED UP in recorded condition by our CC Motocrafts team (Booking ' + activeBooking.booking_number + ').',
         '4 Pickup Condition Photos:',
         urls.join(nl),
-        'Your Confidential 4-Digit Delivery OTP: ' + delOtp + ' (Share ONLY at final delivery after test drive & payment).',
+        'Your confidential 4-Digit Delivery OTP has been generated securely by CC Motocrafts Head Office (share ONLY at final delivery handover).',
         'After garage inspection, our team will update you with photo/video estimate on WhatsApp before replacing any part.'
       ].join(nl);
       var digits = String(activeBooking.customer_phone || '').replace(/[^0-9]/g, '').slice(-10);
@@ -334,11 +308,9 @@ input { width: 100%; background: #0A101D; color: #fff; border: 1px solid rgba(25
       var d = r.ok ? await r.json() : null;
       if (!d || !d.ok) throw new Error((d && d.error) || 'Failed to finalize delivery');
       var all8 = savedPickupUrls.concat(urls);
-      fetch(SHEET_HOOK, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'delivery_proof', booking_number: activeBooking.booking_number, total_amount: amt, photos: all8 }) }).catch(function(){});
-
+      
       var is4w = String(activeBooking.booking_number || '').indexOf('4W') !== -1;
       var revLink = 'https://www.ccmotocrafts.in/reviews.html?id=' + encodeURIComponent(activeBooking.booking_number) + '&mode=' + (is4w ? '4w' : '2w') + '&name=' + encodeURIComponent(activeBooking.customer_name || '') + '&model=' + encodeURIComponent(activeBooking.vehicle_model || '');
-      var suggestion = getUniqueReviewSuggestion(activeBooking.vehicle_model, activeBooking.pickup_area);
       var nl = String.fromCharCode(10);
       var msg = [
         'Hello ' + (activeBooking.customer_name || 'Customer') + ',',
@@ -351,12 +323,9 @@ input { width: 100%; background: #0A101D; color: #fff; border: 1px solid rgba(25
         '--- 4 DELIVERY PHOTOS (AFTER) ---',
         urls.join(nl),
         '',
-        '⭐ Loved our transparent service? Please share a quick 5-Star review using your Gmail/Google account:',
-        'Google 5-Star Review: ' + GBP_REVIEW_LINK,
-        'Website Review: ' + revLink,
-        '',
-        'Optional fresh wording you can edit & post:',
-        '"' + suggestion + '"'
+        'We value your honest feedback on your service experience:',
+        'CC Motocrafts Head Office Google Reviews: ' + GBP_REVIEW_LINK,
+        'Direct Website Verified Review: ' + revLink
       ].join(nl);
       var digits = String(activeBooking.customer_phone || '').replace(/[^0-9]/g, '').slice(-10);
       var waBtn = document.getElementById('waDeliveryNotify');

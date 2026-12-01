@@ -38,7 +38,7 @@
   "description": "Govt-registered (MSME UDYAM-TS-02-0387659) Hyderabad multi-brand doorstep Bike Service (100cc-2500cc Petrol) & Car Service (800cc-6500cc Petrol/Diesel/CNG/Hybrid; EVs excluded) with 4-photo pickup proof, WhatsApp estimate approval, final QC inspection, 4-digit Delivery OTP, 30-Day Workmanship Guarantee, and 1-Year Engine Overhaul Warranty.",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "2nd Floor, Shama Manzil, Opposite Asif Nagar Police Station, Mehdipatnam",
+    "streetAddress": "4,000 sq ft Master Head Office &amp; AI Engine Lab, Alkapur Township, Hyderabad - 500089",
     "addressLocality": "Hyderabad",
     "addressRegion": "Telangana",
     "postalCode": "500028",
@@ -187,7 +187,7 @@ html[data-mode="4w"] .only-2w { display: none !important; }
   <section style="border-top:0;">
     <div class="container">
       <div class="sec-head">
-        <h1>My Orders, Permanent OTP Recovery &amp; Referral Rewards</h1>
+        <h1>Track Your Service Status &amp; Orders</h1>
         <p>Even if you clear Chrome data or reinstall the app, enter your 10-digit Mobile Number, Booking ID, or Vehicle Number to recover your Booking ID, 4-Digit Delivery OTP, Live Status &amp; 8 Photos.</p>
       </div>
       <div class="card" style="margin-bottom:14px;">
@@ -215,7 +215,7 @@ html[data-mode="4w"] .only-2w { display: none !important; }
 </main>
 <footer>
   <div class="container">
-    <strong>CC Motocrafts AI Engine Labs &amp; CarS CareS</strong> • Head Office: 2nd Floor, Shama Manzil, Opposite Asif Nagar Police Station, Mehdipatnam, Hyderabad - 500028 • MSME: UDYAM-TS-02-0387659 • Helpline: <a href="tel:+918333084261">+91 8333084261</a> • <a href="mailto:info@ccmotocrafts.in">info@ccmotocrafts.in</a> • <a href="policy.html">Legal &amp; Warranty Policy</a>
+    <strong>CC Motocrafts AI Engine Labs &amp; CarS CareS</strong> • Head Office: 4,000 sq ft Master Head Office &amp; AI Engine Lab, Alkapur Township, Hyderabad - 500089 • MSME: UDYAM-TS-02-0387659 • Helpline: <a href="tel:+918333084261">+91 8333084261</a> • <a href="mailto:info@ccmotocrafts.in">info@ccmotocrafts.in</a> • <a href="policy.html">Legal &amp; Warranty Policy</a>
   </div>
 </footer>
 <div class="mobile-dock" aria-label="Quick Actions">
@@ -258,7 +258,6 @@ html[data-mode="4w"] .only-2w { display: none !important; }
 (function(){
   'use strict';
   var SB_PROJECTS = [
-    { url: 'https://mnwrebfyappibbnrkjct.supabase.co', key: 'sb_publishable__tSqrIUKNrSttvdG0PLk3g_4CnXeKw0' },
     { url: 'https://xrrlbqxbgxmetrwgiwvk.supabase.co', key: 'sb_publishable_4s_UdA1rJTrF5aeCh__wCg_XZCyh1_I' }
   ];
   function esc(s){ return String(s||'').replace(/[&<>"']/g,function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
@@ -269,7 +268,7 @@ html[data-mode="4w"] .only-2w { display: none !important; }
     var orders = [], refCount = 0;
     for (var i = 0; i < SB_PROJECTS.length; i++) {
       try {
-        var r = await fetch(SB_PROJECTS[i].url + '/rest/v1/rpc/get_customer_orders_and_referrals', {
+        var r = await fetch(SB_PROJECTS[i].url + '/rest/v1/rpc/get_public_booking_status', {
           method: 'POST', headers: { 'apikey': SB_PROJECTS[i].key, 'Content-Type': 'application/json' },
           body: JSON.stringify({ p_lookup: q })
         });
@@ -320,7 +319,7 @@ html[data-mode="4w"] .only-2w { display: none !important; }
         '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">' +
         '<strong style="font-size:15px;color:#fff;">' + esc(b.booking_number) + ' — ' + esc(b.vehicle_model) + '</strong>' +
         '<span class="pill" style="border-color:var(--cyan);color:var(--cyan);">' + esc(b.status || 'Booking Confirmed') + '</span></div>' +
-        '<p style="font-size:12.5px;color:#CBD5E1;margin-bottom:6px;"><strong>4-Digit Delivery OTP (Confidential):</strong> <span style="color:#FFD54F;font-weight:900;font-size:15px;">' + esc(otp) + '</span> • <strong>Area:</strong> ' + esc(b.pickup_area || '') + ' (' + esc(b.pincode || '') + ')' + (b.total_amount ? (' • <strong>Final Bill:</strong> ₹' + esc(b.total_amount)) : '') + '</p>' +
+        '<p style="font-size:12.5px;color:#CBD5E1;margin-bottom:6px;"><strong>Security Notice:</strong> Confidential Delivery OTP is never shown on public lookup — it is delivered directly via authorized customer verification.</p>' +
         '<div style="font-size:11.5px;color:var(--cyan);font-weight:700;">4 Pickup Condition Photos</div><div class="photo-grid">' + renderGrid(pPhotos) + '</div>' +
         '<div style="font-size:11.5px;color:var(--green);font-weight:700;margin-top:8px;">4 Final Delivery Photos</div><div class="photo-grid">' + renderGrid(dPhotos) + '</div></div>';
     }).join('');

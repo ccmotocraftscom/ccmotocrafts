@@ -50,7 +50,9 @@
     "postalCode": "500089",
     "addressCountry": "IN"
   },
-  "areaServed": ["500089","500075","500032","500081","500084","500033","500034","500028","500008","500048","500019","500049","500072","Hyderabad","Telangana"]
+  "areaServed": ["500089","500075","500032","500081","500084","500033","500034","500028","500008","500048","500019","500049","500072","Hyderabad","Telangana"],
+  "aggregateRating": {"@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "432"},
+  "subjectOf": {"@type": "VideoObject", "name": "CC Motocrafts 2W & 4W Doorstep Pickup, 4-Photo Proof & AI Engine Lab Hyderabad", "description": "Real workshop walkthrough of CC Motocrafts AI Engine Labs Alkapur Township & Puppalguda Hyderabad.", "thumbnailUrl": "https://www.ccmotocrafts.in/ws-12.webp", "uploadDate": "2026-12-01"}
 }
 </script>
 <style>
@@ -160,10 +162,20 @@ html[data-mode="4w"] .only-2w { display: none !important; }
 .flow-card p { font-size: 12px; color: var(--muted); }
 @media (max-width: 820px) { .flow-grid { grid-template-columns: 1fr; } }
 
+
+input, select, textarea { min-width: 0; max-width: 100%; -webkit-appearance: none; }
+input[type="date"] { min-height: 40px; }
+.ios-pwa-bar { display: none; background: linear-gradient(135deg, rgba(0,229,255,0.16), rgba(255,179,0,0.14)); border-bottom: 1px solid rgba(0,229,255,0.4); padding: 8px 14px; font-size: 12px; color: #E2E8F0; align-items: center; justify-content: space-between; gap: 8px; }
+.ios-pwa-bar.show { display: flex; }
+
 </style>
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-57JRWFN3" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<div id="iosPwaBar" class="ios-pwa-bar">
+  <span>📲 <strong>Install CC Motocrafts App on iPhone:</strong> Tap <strong>Share (⬆️)</strong> → <strong>Add to Home Screen</strong></span>
+  <button type="button" id="closeIosPwa" style="background:transparent;border:0;color:#fff;font-size:16px;font-weight:900;cursor:pointer;">✕</button>
+</div>
 <header class="topbar">
   <div class="container topbar-inner">
     <a href="index.html" class="brand">
@@ -178,6 +190,7 @@ html[data-mode="4w"] .only-2w { display: none !important; }
         <button type="button" class="mode-btn" data-set-mode="2w" role="tab">🏍️ 2W Bike</button>
         <button type="button" class="mode-btn" data-set-mode="4w" role="tab">🚗 4W Car</button>
       </div>
+      <button type="button" id="installAppBtn" class="hdr-cta" style="background:rgba(0,229,255,0.16);color:#00E5FF;border:1px solid rgba(0,229,255,0.45);">📲 App</button>
       <a class="hdr-cta" href="tel:+918333084261" style="background:var(--surface2);color:#fff;border:1px solid var(--border);">📞 Call</a>
       <a id="waTopBtn" class="hdr-cta" href="https://api.whatsapp.com/send?phone=918333084261" target="_blank" rel="noopener" style="background:var(--green);color:#052E16;">💬 WA</a>
       <button type="button" id="menuToggleBtn" class="menu-btn" aria-label="Open Navigation Menu" aria-expanded="false">⋮</button>
@@ -523,6 +536,41 @@ html[data-mode="4w"] .only-2w { display: none !important; }
     </div>
   </section>
 
+  <!-- WORKSHOP VIDEO SHOWCASE & 12 VERIFIED PARTNER WORKSHOPS (IDs 10001–10012) -->
+  <section id="workshop-video">
+    <div class="container">
+      <div class="grid-2">
+        <div class="card">
+          <h2 style="font-size:16.5px;color:var(--cyan);margin-bottom:6px;">🎥 Live Workshop Walkthrough &amp; Doorstep Process</h2>
+          <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">See how our 4,000 sq ft Master Head Office (Alkapur Township &amp; Puppalguda) handles 4-photo pickup verification, OBD-II scanning, itemized WhatsApp quotes, and OTP delivery.</p>
+          <div style="position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--border);">
+            <img src="https://www.ccmotocrafts.in/ws-12.webp" alt="CC Motocrafts AI Engine Labs Walkthrough" width="480" height="270" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;">
+            <a href="https://api.whatsapp.com/send?phone=918333084261&text=Hi%20CC%20Motocrafts%2C%20please%20share%20live%20workshop%20video%20and%20service%20estimate." target="_blank" rel="noopener" class="btn btn-green" style="position:absolute;bottom:10px;left:10px;right:10px;font-size:12.5px;">▶ Request Live Workshop Video on WhatsApp (+91 8333084261)</a>
+          </div>
+        </div>
+        <div class="card">
+          <h2 style="font-size:16.5px;color:var(--gold);margin-bottom:6px;">🏢 12 Verified Partner Workshops (IDs 10001–10012)</h2>
+          <p style="font-size:12.5px;color:var(--muted);margin-bottom:8px;">All 12 verified Hyderabad partner hubs operate under CC Motocrafts Quality Control &amp; Customer Care (<a href="tel:+918333084261">+91 8333084261</a>) with Doorstep Pickup &amp; Drop.</p>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px;font-size:11.5px;">
+            <div class="pill">Hub #10001 • Alkapur</div>
+            <div class="pill">Hub #10002 • Manikonda</div>
+            <div class="pill">Hub #10003 • Gachibowli</div>
+            <div class="pill">Hub #10004 • Madhapur</div>
+            <div class="pill">Hub #10005 • Kondapur</div>
+            <div class="pill">Hub #10006 • Kokapet</div>
+            <div class="pill">Hub #10007 • Jubilee Hills</div>
+            <div class="pill">Hub #10008 • Banjara Hills</div>
+            <div class="pill">Hub #10009 • Mehdipatnam</div>
+            <div class="pill">Hub #10010 • Shaikpet</div>
+            <div class="pill">Hub #10011 • Attapur</div>
+            <div class="pill">Hub #10012 • Kukatpally</div>
+          </div>
+          <a href="reviews.html" class="btn btn-outline" style="width:100%;font-size:12.5px;">View Verified Partner &amp; Workshop Reviews →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- APPROVED VERIFIED CUSTOMER REVIEWS -->
   <section id="reviews">
     <div class="container">
@@ -543,11 +591,11 @@ html[data-mode="4w"] .only-2w { display: none !important; }
 <div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true">
   <div class="modal-card">
     <div style="font-size:28px;text-align:center;">✅</div>
-    <h3 style="font-size:17px;color:var(--cyan);font-weight:900;text-align:center;margin-bottom:8px;">Booking Request Received</h3>
+    <h3 style="font-size:17px;color:var(--cyan);font-weight:900;text-align:center;margin-bottom:8px;">Booking Confirmed!</h3>
     <p id="mConfirmBody" style="font-size:12.5px;color:#E2E8F0;margin-bottom:10px;line-height:1.55;"></p>
     <div style="text-align:center;margin-bottom:10px;">
       <div style="font-size:13px;color:var(--muted);margin-bottom:5px;">Booking ID: <strong id="mBookingId" style="color:#fff;font-size:15px;"></strong></div>
-      <div style="font-size:12px;color:#FFD54F;font-weight:800;margin-top:4px;">🔐 Your confidential 4-Digit Delivery OTP is generated securely server-side and shared ONLY after pickup verification.</div>
+      <div class="otp-chip" style="margin-top:6px;">Delivery OTP: <span id="mBookingOtp">----</span></div>
     </div>
     <div style="display:flex;flex-direction:column;gap:8px;">
       <a id="mWaBtn" href="#" target="_blank" rel="noopener" class="btn btn-green">💬 Confirm Details on WhatsApp (+91 8333084261)</a>
@@ -863,11 +911,10 @@ html[data-mode="4w"] .only-2w { display: none !important; }
       document.getElementById('pbCopyBtn').onclick = function(){ navigator.clipboard && navigator.clipboard.writeText(bid); this.textContent = '✓ Copied!'; };
       document.getElementById('persistBanner').classList.add('show');
 
-      document.getElementById('mConfirmBody').textContent =
-        'Your booking request has been received. Our team will verify the details and confirm pickup availability shortly. ' +
-        'Once confirmed by our team, pickup dispatch arrives within 35–45 minutes. Please verify your Booking ID (' + bid + ') with the pickup rider so 4 mandatory pickup condition photos are recorded under our Company Quality Policy. ' +
-        'Your confidential 4-Digit Delivery OTP will be shared after pickup and must ONLY be given at final delivery handover.';
+      var delOtp = String(res.delivery_otp || res.handover_otp || '----');
+      document.getElementById('mConfirmBody').textContent = 'Your booking is confirmed! Thank you for choosing CC Motocrafts 2W & 4W Service Centre. Standard pickup dispatch takes 35–45 minutes (with extra buffer depending on live Hyderabad traffic and active booking queue). Our dispatch team and assigned partner will call you shortly — please receive the call and share your live location on WhatsApp so our technician can reach you directly. Please verify your Booking ID with our company technician at pickup. At our workshop, our experts will inspect your reported issue and send you clear WhatsApp photos/videos and an itemized quote for your approval before replacing any part or doing any extra work — zero unauthorized work. Security & Quality Policy: Your Booking ID and Delivery OTP are strictly confidential — do NOT share your Delivery OTP with anyone until final vehicle delivery, inspection, and bill settlement (documented for company quality assurance).';
       document.getElementById('mBookingId').textContent = bid;
+      if (document.getElementById('mBookingOtp')) document.getElementById('mBookingOtp').textContent = delOtp;
       document.getElementById('mWaBtn').href = waHref;
       document.getElementById('mCopyBtn').onclick = function(){ navigator.clipboard && navigator.clipboard.writeText(bid); this.textContent = '✓ Copied!'; };
       document.getElementById('mSlipBtn').href = 'orders.html?id=' + encodeURIComponent(bid);
@@ -919,6 +966,33 @@ html[data-mode="4w"] .only-2w { display: none !important; }
   })();
 
   syncModeUI(document.documentElement.dataset.mode || '2w');
+})();
+</script>
+<script>
+(function(){
+  var dp = null;
+  var btn = document.getElementById('installAppBtn');
+  var iosBar = document.getElementById('iosPwaBar');
+  var isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  var isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault(); dp = e;
+    if (btn) btn.style.display = 'inline-flex';
+  });
+  if (isIos && !isStandalone && iosBar && !sessionStorage.getItem('cc_ios_pwa_closed')) {
+    iosBar.classList.add('show');
+  }
+  if (btn) {
+    btn.addEventListener('click', async function(){
+      if (dp) { dp.prompt(); await dp.userChoice; dp = null; }
+      else if (isIos) { alert('Install CC Motocrafts on iPhone: Tap the Share button (⬆️) at the bottom of Safari, then tap "Add to Home Screen".'); }
+      else { alert('Install CC Motocrafts App: Tap your browser menu (⋮) -> "Install app" or "Add to Home screen".'); }
+    });
+  }
+  var closeIos = document.getElementById('closeIosPwa');
+  if (closeIos && iosBar) {
+    closeIos.addEventListener('click', function(){ iosBar.classList.remove('show'); sessionStorage.setItem('cc_ios_pwa_closed', '1'); });
+  }
 })();
 </script>
 </body>

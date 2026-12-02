@@ -140,11 +140,21 @@ html[data-mode="4w"] .only-2w { display: none !important; }
 .hero-urgent-cta a { padding: 12px 10px; border-radius: 11px; font-size: 13.5px; font-weight: 900; text-align: center; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; }
 @media (max-width: 480px) { .hero-urgent-cta { grid-template-columns: 1fr; } }
 
+
+input, select, textarea { min-width: 0; max-width: 100%; -webkit-appearance: none; }
+input[type="date"] { min-height: 40px; }
+.ios-pwa-bar { display: none; background: linear-gradient(135deg, rgba(0,229,255,0.16), rgba(255,179,0,0.14)); border-bottom: 1px solid rgba(0,229,255,0.4); padding: 8px 14px; font-size: 12px; color: #E2E8F0; align-items: center; justify-content: space-between; gap: 8px; }
+.ios-pwa-bar.show { display: flex; }
+
 </style>
 <link rel="canonical" href="https://www.ccmotocrafts.in/bike-service.html">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-57JRWFN3" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<div id="iosPwaBar" class="ios-pwa-bar">
+  <span>📲 <strong>Install CC Motocrafts App on iPhone:</strong> Tap <strong>Share (⬆️)</strong> → <strong>Add to Home Screen</strong></span>
+  <button type="button" id="closeIosPwa" style="background:transparent;border:0;color:#fff;font-size:16px;font-weight:900;cursor:pointer;">✕</button>
+</div>
 <header class="topbar">
   <div class="container topbar-inner">
     <a href="index.html" class="brand">
@@ -159,6 +169,7 @@ html[data-mode="4w"] .only-2w { display: none !important; }
         <button type="button" class="mode-btn" data-set-mode="2w" role="tab">🏍️ 2W Bike</button>
         <button type="button" class="mode-btn" data-set-mode="4w" role="tab">🚗 4W Car</button>
       </div>
+      <button type="button" id="installAppBtn" class="hdr-cta" style="background:rgba(0,229,255,0.16);color:#00E5FF;border:1px solid rgba(0,229,255,0.45);">📲 App</button>
       <a class="hdr-cta" href="tel:+918333084261" style="background:var(--surface2);color:#fff;border:1px solid var(--border);">📞 Call</a>
       <a id="waTopBtn" class="hdr-cta" href="https://api.whatsapp.com/send?phone=918333084261" target="_blank" rel="noopener" style="background:var(--green);color:#052E16;">💬 WA</a>
       <button type="button" id="menuToggleBtn" class="menu-btn" aria-label="Open Navigation Menu" aria-expanded="false">⋮</button>
@@ -267,6 +278,33 @@ html[data-mode="4w"] .only-2w { display: none !important; }
   });
   document.addEventListener('focusin', function(ev){ if (ev.target && /^(INPUT|SELECT|TEXTAREA)$/.test(ev.target.tagName)) document.body.classList.add('kb-open'); });
   document.addEventListener('focusout', function(){ setTimeout(function(){ if (!document.activeElement || !/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)) document.body.classList.remove('kb-open'); }, 120); });
+})();
+</script>
+<script>
+(function(){
+  var dp = null;
+  var btn = document.getElementById('installAppBtn');
+  var iosBar = document.getElementById('iosPwaBar');
+  var isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  var isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault(); dp = e;
+    if (btn) btn.style.display = 'inline-flex';
+  });
+  if (isIos && !isStandalone && iosBar && !sessionStorage.getItem('cc_ios_pwa_closed')) {
+    iosBar.classList.add('show');
+  }
+  if (btn) {
+    btn.addEventListener('click', async function(){
+      if (dp) { dp.prompt(); await dp.userChoice; dp = null; }
+      else if (isIos) { alert('Install CC Motocrafts on iPhone: Tap the Share button (⬆️) at the bottom of Safari, then tap "Add to Home Screen".'); }
+      else { alert('Install CC Motocrafts App: Tap your browser menu (⋮) -> "Install app" or "Add to Home screen".'); }
+    });
+  }
+  var closeIos = document.getElementById('closeIosPwa');
+  if (closeIos && iosBar) {
+    closeIos.addEventListener('click', function(){ iosBar.classList.remove('show'); sessionStorage.setItem('cc_ios_pwa_closed', '1'); });
+  }
 })();
 </script>
 </body>

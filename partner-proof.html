@@ -72,7 +72,7 @@ input { width: 100%; background: #0A101D; color: #fff; border: 1px solid rgba(25
     <div class="card">
       <h2>Stage 1 — 4 Mandatory Pickup Photos (NO OTP at Pickup)</h2>
       <div class="cam-grid" id="pickupCamGrid"></div>
-      <button type="button" id="savePickupBtn" class="btn btn-gold" disabled>Submit 4 Pickup Photos ("Picked Up (4 Photos)")</button>
+      <button type="button" id="savePickupBtn" class="btn btn-gold" disabled>Mark "Vehicle Received" (4 Pickup Photos)</button>
       <div id="pickupStatus" class="status"></div>
       <div id="pickupWaBox" class="row hidden" style="margin-top:9px;">
         <a id="waPickupCust" href="#" target="_blank" rel="noopener" class="btn btn-green">📲 Send 4 Pickup Photos to Customer</a>
@@ -99,7 +99,7 @@ input { width: 100%; background: #0A101D; color: #fff; border: 1px solid rgba(25
           <input id="deliveryAmount" type="tel" inputmode="numeric" placeholder="e.g. 2499">
         </div>
         <div class="cam-grid" id="deliveryCamGrid"></div>
-        <button type="button" id="saveDeliveryBtn" class="btn btn-cyan" disabled>Complete Delivery ("Delivered (8 Photos Verified)")</button>
+        <button type="button" id="saveDeliveryBtn" class="btn btn-cyan" disabled>Confirm Delivery (Sync Supabase, Sheet &amp; Customer)</button>
         <div id="deliveryStatus" class="status"></div>
         <a id="waDeliveryNotify" href="#" target="_blank" rel="noopener" class="btn btn-green hidden" style="margin-top:9px;">📲 Send All 8 Photos + 5-Star Review Prompt to Customer</a>
       </div>
@@ -242,7 +242,7 @@ input { width: 100%; background: #0A101D; color: #fff; border: 1px solid rgba(25
       savedPickupUrls = urls;
       var r = await fetch(ACTIVE_PROJ.url + '/rest/v1/rpc/update_partner_proof', {
         method: 'POST', headers: sbHdrs(ACTIVE_PROJ.key, { 'Content-Type': 'application/json' }),
-        body: JSON.stringify({ p_booking_number: activeBooking.booking_number, p_otp: 'PICKUP_NO_OTP', p_stage: 'pickup', p_photos: urls, p_status: 'Picked Up (4 Photos)', p_total_amount: null, p_next_service_days: 60 })
+        body: JSON.stringify({ p_booking_number: activeBooking.booking_number, p_otp: 'PICKUP_NO_OTP', p_stage: 'pickup', p_photos: urls, p_status: 'Vehicle Received', p_total_amount: null, p_next_service_days: 60 })
       });
       var d = r.ok ? await r.json() : null;
       if (!d || !d.ok) throw new Error((d && d.error) || 'Failed to save pickup proof');
@@ -303,11 +303,12 @@ input { width: 100%; background: #0A101D; color: #fff; border: 1px solid rgba(25
       for (var i = 0; i < 4; i++) urls.push(await uploadPhoto(activeBooking.booking_number, 'delivery', i, deliveryBlobs[i]));
       var r = await fetch(ACTIVE_PROJ.url + '/rest/v1/rpc/update_partner_proof', {
         method: 'POST', headers: sbHdrs(ACTIVE_PROJ.key, { 'Content-Type': 'application/json' }),
-        body: JSON.stringify({ p_booking_number: activeBooking.booking_number, p_otp: verifiedDeliveryOtp, p_stage: 'delivery', p_photos: urls, p_status: 'Delivered (8 Photos Verified)', p_total_amount: amt, p_next_service_days: 60 })
+        body: JSON.stringify({ p_booking_number: activeBooking.booking_number, p_otp: verifiedDeliveryOtp, p_stage: 'delivery', p_photos: urls, p_status: 'Delivered', p_total_amount: amt, p_next_service_days: 60 })
       });
       var d = r.ok ? await r.json() : null;
       if (!d || !d.ok) throw new Error((d && d.error) || 'Failed to finalize delivery');
       var all8 = savedPickupUrls.concat(urls);
+      fetch('https://ccmotocrafts.aisupport-on.workers.dev', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'delivery_proof', booking_number: activeBooking.booking_number, total_amount: amt, status: 'Delivered', photos: all8 }) }).catch(function(){});
       
       var is4w = String(activeBooking.booking_number || '').indexOf('4W') !== -1;
       var revLink = 'https://www.ccmotocrafts.in/reviews.html?id=' + encodeURIComponent(activeBooking.booking_number) + '&mode=' + (is4w ? '4w' : '2w') + '&name=' + encodeURIComponent(activeBooking.customer_name || '') + '&model=' + encodeURIComponent(activeBooking.vehicle_model || '');
@@ -323,9 +324,9 @@ input { width: 100%; background: #0A101D; color: #fff; border: 1px solid rgba(25
         '--- 4 DELIVERY PHOTOS (AFTER) ---',
         urls.join(nl),
         '',
-        'We value your honest feedback on your service experience:',
-        'CC Motocrafts Head Office Google Reviews: ' + GBP_REVIEW_LINK,
-        'Direct Website Verified Review: ' + revLink
+        'Your vehicle has been completely delivered! Thank you for trusting CC Motocrafts. Please share your genuine feedback and 5-star rating on our website using your verified email.',
+        'Website Verified Review: ' + revLink,
+        'Google Reviews (Head Office): ' + GBP_REVIEW_LINK
       ].join(nl);
       var digits = String(activeBooking.customer_phone || '').replace(/[^0-9]/g, '').slice(-10);
       var waBtn = document.getElementById('waDeliveryNotify');

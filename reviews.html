@@ -144,11 +144,21 @@ html[data-mode="4w"] .only-2w { display: none !important; }
 .hero-urgent-cta a { padding: 12px 10px; border-radius: 11px; font-size: 13.5px; font-weight: 900; text-align: center; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; }
 @media (max-width: 480px) { .hero-urgent-cta { grid-template-columns: 1fr; } }
 
+
+input, select, textarea { min-width: 0; max-width: 100%; -webkit-appearance: none; }
+input[type="date"] { min-height: 40px; }
+.ios-pwa-bar { display: none; background: linear-gradient(135deg, rgba(0,229,255,0.16), rgba(255,179,0,0.14)); border-bottom: 1px solid rgba(0,229,255,0.4); padding: 8px 14px; font-size: 12px; color: #E2E8F0; align-items: center; justify-content: space-between; gap: 8px; }
+.ios-pwa-bar.show { display: flex; }
+
 </style>
 <link rel="canonical" href="https://www.ccmotocrafts.in/reviews.html">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-57JRWFN3" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<div id="iosPwaBar" class="ios-pwa-bar">
+  <span>📲 <strong>Install CC Motocrafts App on iPhone:</strong> Tap <strong>Share (⬆️)</strong> → <strong>Add to Home Screen</strong></span>
+  <button type="button" id="closeIosPwa" style="background:transparent;border:0;color:#fff;font-size:16px;font-weight:900;cursor:pointer;">✕</button>
+</div>
 <header class="topbar">
   <div class="container topbar-inner">
     <a href="index.html" class="brand">
@@ -163,6 +173,7 @@ html[data-mode="4w"] .only-2w { display: none !important; }
         <button type="button" class="mode-btn" data-set-mode="2w" role="tab">🏍️ 2W Bike</button>
         <button type="button" class="mode-btn" data-set-mode="4w" role="tab">🚗 4W Car</button>
       </div>
+      <button type="button" id="installAppBtn" class="hdr-cta" style="background:rgba(0,229,255,0.16);color:#00E5FF;border:1px solid rgba(0,229,255,0.45);">📲 App</button>
       <a class="hdr-cta" href="tel:+918333084261" style="background:var(--surface2);color:#fff;border:1px solid var(--border);">📞 Call</a>
       <a id="waTopBtn" class="hdr-cta" href="https://api.whatsapp.com/send?phone=918333084261" target="_blank" rel="noopener" style="background:var(--green);color:#052E16;">💬 WA</a>
       <button type="button" id="menuToggleBtn" class="menu-btn" aria-label="Open Navigation Menu" aria-expanded="false">⋮</button>
@@ -207,7 +218,8 @@ html[data-mode="4w"] .only-2w { display: none !important; }
             <div class="grid-2">
               <div><label for="rArea">Area / PIN</label><input id="rArea" type="text" placeholder="e.g. Mehdipatnam 500028"></div>
               <div><label for="rBid">Completed Booking ID *</label><input id="rBid" type="text" required placeholder="e.g. CCM-2W-4821"></div>
-              <div><label for="rOtp">Delivery OTP (Verification) *</label><input id="rOtp" type="tel" inputmode="numeric" maxlength="4" required placeholder="4-digit Delivery OTP"></div>
+              <div><label for="rEmail">Verified Email ID *</label><input id="rEmail" type="email" required placeholder="Your verified email"></div>
+              <div><label for="rPartnerId">Workshop Hub ID (Optional)</label><select id="rPartnerId"><option value="">Master Head Office (Alkapur)</option><option value="10001">Partner Hub #10001</option><option value="10002">Partner Hub #10002</option><option value="10003">Partner Hub #10003</option><option value="10004">Partner Hub #10004</option><option value="10005">Partner Hub #10005</option><option value="10006">Partner Hub #10006</option><option value="10007">Partner Hub #10007</option><option value="10008">Partner Hub #10008</option><option value="10009">Partner Hub #10009</option><option value="10010">Partner Hub #10010</option><option value="10011">Partner Hub #10011</option><option value="10012">Partner Hub #10012</option></select></div>
             </div>
             <div><label for="rText">Experience *</label><textarea id="rText" rows="3" required placeholder="Share your experience..."></textarea></div>
             <button type="submit" class="btn btn-cyan">Submit Verified Review</button>
@@ -318,20 +330,47 @@ html[data-mode="4w"] .only-2w { display: none !important; }
     var text = document.getElementById('rText').value.trim();
     var msg = document.getElementById('rMsg');
     if (!name || !model || !text) { msg.style.color = '#FCA5A5'; msg.textContent = 'Please fill Name, Vehicle Model & Review.'; return; }
-    var otpVal = (document.getElementById('rOtp') || {}).value ? document.getElementById('rOtp').value.trim() : '';
+    var emailVal = (document.getElementById('rEmail') || {}).value ? document.getElementById('rEmail').value.trim().toLowerCase() : '';
     var bidVal = document.getElementById('rBid').value.trim().toUpperCase();
-    if (!bidVal || otpVal.length !== 4) { msg.style.color = '#FCA5A5'; msg.textContent = 'Please enter your completed Booking ID and 4-Digit Delivery OTP.'; return; }
+    if (!bidVal || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) { msg.style.color = '#FCA5A5'; msg.textContent = 'Please enter your completed Booking ID and a valid verified email address.'; return; }
     for (var i = 0; i < SB.length; i++) {
       try {
         var r = await fetch(SB[i].url + '/rest/v1/rpc/submit_verified_review', {
           method: 'POST', headers: { 'apikey': SB[i].key, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ p_vehicle_mode: document.getElementById('rCat').value, p_rating: rating, p_customer_name: name, p_vehicle_model: model, p_area_pincode: document.getElementById('rArea').value.trim() || 'Hyderabad', p_booking_number: document.getElementById('rBid').value.trim().toUpperCase(), p_review_text: text, p_delivery_otp: otpVal })
+          body: JSON.stringify({ p_vehicle_mode: document.getElementById('rCat').value, p_rating: rating, p_customer_name: name, p_vehicle_model: model, p_area_pincode: document.getElementById('rArea').value.trim() || 'Hyderabad', p_booking_number: document.getElementById('rBid').value.trim().toUpperCase(), p_review_text: text, p_verified_email: emailVal, p_partner_code: (document.getElementById('rPartnerId')||{}).value || '' })
         });
         if (r.ok) { msg.style.color = '#86EFAC'; msg.textContent = '✓ Thank you! Your verified review has been submitted for Head Office approval.'; document.getElementById('revForm').reset(); loadAll(); return; }
       } catch(e){}
     }
   });
   loadAll();
+})();
+</script>
+<script>
+(function(){
+  var dp = null;
+  var btn = document.getElementById('installAppBtn');
+  var iosBar = document.getElementById('iosPwaBar');
+  var isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  var isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault(); dp = e;
+    if (btn) btn.style.display = 'inline-flex';
+  });
+  if (isIos && !isStandalone && iosBar && !sessionStorage.getItem('cc_ios_pwa_closed')) {
+    iosBar.classList.add('show');
+  }
+  if (btn) {
+    btn.addEventListener('click', async function(){
+      if (dp) { dp.prompt(); await dp.userChoice; dp = null; }
+      else if (isIos) { alert('Install CC Motocrafts on iPhone: Tap the Share button (⬆️) at the bottom of Safari, then tap "Add to Home Screen".'); }
+      else { alert('Install CC Motocrafts App: Tap your browser menu (⋮) -> "Install app" or "Add to Home screen".'); }
+    });
+  }
+  var closeIos = document.getElementById('closeIosPwa');
+  if (closeIos && iosBar) {
+    closeIos.addEventListener('click', function(){ iosBar.classList.remove('show'); sessionStorage.setItem('cc_ios_pwa_closed', '1'); });
+  }
 })();
 </script>
 </body>

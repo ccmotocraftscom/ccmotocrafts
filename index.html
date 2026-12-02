@@ -41,10 +41,10 @@
   "telephone": "+91-8333084261",
   "email": "info@ccmotocrafts.in",
   "priceRange": "₹499 - ₹4499",
-  "description": "4,000 sq ft Master Head Office & AI Engine Lab in Alkapur Township, Hyderabad + 12 Verified Two-Wheeler Partner Hubs with Doorstep Pickup & Drop. Multi-brand 2W (100cc-2500cc Petrol) & 4W Petrol service (No EVs). 4-photo pickup proof, WhatsApp estimate approval, 4-digit Delivery OTP, 30-Day Workmanship Guarantee & 1-Year Engine Warranty.",
+  "description": "4,000 sq ft Master Head Office & AI Engine Lab in Alkapur Township, Hyderabad + 12 Verified Two-Wheeler Partner Hubs with Doorstep Pickup & Drop. Multi-brand Two-Wheeler (2W: 100cc-2500cc Petrol) & Four-Wheeler (4W: 800cc-6500cc Petrol/Diesel/CNG/Hybrid) service in Hyderabad — Strictly No EVs. 4-photo pickup proof, WhatsApp estimate approval, 4-digit Delivery OTP, 30-Day Workmanship Guarantee & 1-Year Engine Warranty.",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "4,000 sq ft Master Head Office & AI Engine Lab, Alkapur Township",
+    "streetAddress": "4,000 sq ft Master Head Office & AI Engine Lab, Alkapur Township & Puppalguda",
     "addressLocality": "Hyderabad",
     "addressRegion": "Telangana",
     "postalCode": "500089",
@@ -150,6 +150,16 @@ body.kb-open .mobile-dock { display: none !important; }
 .modal-card { width: 100%; max-width: 480px; max-height: 92vh; overflow-y: auto; background: #111827; border: 1.5px solid var(--cyan); border-radius: 14px; padding: 18px; }
 @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { .hero-urgent-cta { grid-template-columns: 1fr; } .brand-grid { grid-template-columns: repeat(3, 1fr); } }
+
+html[data-mode="2w"] .only-4w { display: none !important; }
+html[data-mode="4w"] .only-2w { display: none !important; }
+.flow-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+.flow-card { background: #0A101D; border: 1px solid rgba(0,229,255,0.28); border-radius: 11px; padding: 12px; }
+.flow-card .tag { font-size: 10.5px; font-weight: 900; color: var(--gold); text-transform: uppercase; letter-spacing: 0.4px; }
+.flow-card h3 { font-size: 13.5px; font-weight: 800; color: #fff; margin: 4px 0; }
+.flow-card p { font-size: 12px; color: var(--muted); }
+@media (max-width: 820px) { .flow-grid { grid-template-columns: 1fr; } }
+
 </style>
 </head>
 <body>
@@ -160,7 +170,7 @@ body.kb-open .mobile-dock { display: none !important; }
       <img src="https://www.ccmotocrafts.in/logo-2w.webp" alt="CC Motocrafts Logo" width="36" height="36">
       <div class="brand-text">
         <div class="brand-title">CC Motocrafts AI Engine Labs</div>
-        <div class="brand-sub">Unified 2W Bike & 4W Car Service • Hyderabad</div>
+        <div class="brand-sub">Unified 2W Bike &amp; 4W Car Service • Hyderabad</div>
       </div>
     </a>
     <div class="topbar-right">
@@ -178,7 +188,7 @@ body.kb-open .mobile-dock { display: none !important; }
   <a href="index.html">1. Home &amp; Express Booking</a>
   <a href="orders.html">2. My Orders &amp; Tracking</a>
   <a href="bike-service.html">3. Two-Wheeler (2W) Service &amp; Rates</a>
-  <a href="car-service.html">4. Four-Wheeler (4W) Petrol Car Service</a>
+  <a href="car-service.html">4. Four-Wheeler (4W) Car Service &amp; Rates</a>
   <a href="portfolio.html">5. Real Workshop Gallery</a>
   <a href="reviews.html">6. Verified Reviews &amp; Feedback</a>
   <a href="policy.html">7. Legal Terms, Warranty &amp; ₹1 Guarantee</a>
@@ -213,7 +223,7 @@ body.kb-open .mobile-dock { display: none !important; }
         <div class="card" style="border-color:rgba(0,229,255,0.45);">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
             <h1 style="font-size:18px;margin:0;color:var(--cyan);">A-to-Z Doorstep Service Booking</h1>
-            <span class="pill no-ev" style="font-size:10.5px;">Petrol Only • Strictly No EVs</span>
+            <span class="pill no-ev" style="font-size:10.5px;">2W: 100–2500cc Petrol | 4W: 800–6500cc ICE/Hybrid • Strictly No EVs</span>
           </div>
           <div class="step-pills">
             <button type="button" class="step-pill active" data-goto-step="1">1. Vehicle &amp; Issue</button>
@@ -228,8 +238,8 @@ body.kb-open .mobile-dock { display: none !important; }
                 <div>
                   <label for="vehCat">Vehicle Type *</label>
                   <select id="vehCat">
-                    <option value="2w">Two-Wheeler (2W: 100cc–2500cc Petrol)</option>
-                    <option value="4w">Four-Wheeler (4W: 100cc–2500cc Petrol Cars)</option>
+                    <option value="2w">Two-Wheeler (2W: 100cc–2500cc Petrol — Bikes &amp; Scooters)</option>
+                    <option value="4w">Four-Wheeler (4W: 800cc–6500cc Petrol / Diesel / CNG / Hybrid)</option>
                   </select>
                 </div>
                 <div>
@@ -267,6 +277,7 @@ body.kb-open .mobile-dock { display: none !important; }
               <div class="grid-2" style="gap:8px;">
                 <div><label for="custName">Customer Name *</label><input id="custName" name="name" type="text" required placeholder="Full name" autocomplete="name"></div>
                 <div><label for="custPhone">10-Digit Mobile (WhatsApp) *</label><input id="custPhone" name="tel" type="tel" inputmode="numeric" maxlength="10" required placeholder="10-digit Indian mobile" autocomplete="tel-national"></div>
+              <div style="grid-column:1/-1;"><label for="custEmail">Email ID (Optional — for receipt)</label><input id="custEmail" name="email" type="email" placeholder="Optional email" autocomplete="email"><input id="hpWebsite" name="website" type="text" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;" aria-hidden="true"></div>
               </div>
               <div class="grid-2" style="gap:8px;">
                 <div><label for="custPin">Hyderabad 6-Digit PIN *</label><input id="custPin" type="tel" inputmode="numeric" maxlength="6" value="500089" required></div>
@@ -349,24 +360,27 @@ body.kb-open .mobile-dock { display: none !important; }
     </div>
   </section>
 
-  <!-- REAL WORKSHOP PHOTO CARDS WITH EXACT ENGLISH WORK DESCRIPTIONS + 2 BUTTONS EACH -->
+  <!-- STRICTLY SEPARATED 2W-ONLY & 4W-ONLY HOME STEP FLOW + REAL WORKSHOP PHOTOS -->
   <section id="workshop-gallery">
     <div class="container">
-      <div class="sec-head" style="display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:8px;">
-        <div>
-          <h2>Real Workshop Photos — Live Technician Work &amp; Services</h2>
-          <p>100% genuine 2W Bike &amp; 4W Car workshop photos from our Alkapur Township Master Lab &amp; verified partner garages. Tap any service to book instantly.</p>
+      <div class="only-2w">
+        <div class="sec-head">
+          <h2>🏍️ Two-Wheeler (2W: 100cc–2500cc Petrol) — Pickup, Inspection &amp; Key Handover Flow</h2>
+          <p>Commuter bikes, gearless scooters &amp; superbikes (Strictly No EVs). Zero 4W photos mixed here.</p>
         </div>
-        <a href="portfolio.html" class="btn btn-outline" style="padding:7px 12px;font-size:12px;">View Workshop Gallery →</a>
-      </div>
-      <div class="grid-3"><div class="ws-card">
+        <div class="flow-grid">
+          <div class="flow-card"><div class="tag">Step 1 • 2W Pickup &amp; Dispatch</div><h3>🚚 Doorstep Bike Pickup &amp; 4-Photo Record</h3><p>Verified pickup rider arrives in 35–45 mins, verifies your Booking ID, and captures 4 mandatory bike condition photos before dispatch.</p></div>
+          <div class="flow-card"><div class="tag">Step 2 • 2W Inspection &amp; OBD Lab</div><h3>🔍 Engine, Wiring &amp; OBD-II Checkup</h3><p>Computerized ECU/OBD scan, engine &amp; electrical inspection, and exact WhatsApp photo/MRP estimate approval before any part replacement.</p></div>
+          <div class="flow-card"><div class="tag">Step 3 • 2W Delivery &amp; Key Handover</div><h3>🔑 Final QC, 4 Delivery Photos &amp; OTP Handover</h3><p>Road-test QC complete → delivery boy shares 4 final photos → bike keys handed over ONLY after your confidential 4-Digit Delivery OTP.</p></div>
+        </div>
+        <div class="grid-3"><div class="ws-card">
           <img src="https://www.ccmotocrafts.in/ws-01.webp" alt="2W Master Technician Engine Overhaul" width="420" height="315" loading="lazy">
           <div class="ws-body">
             <h3>2W Master Technician Engine Overhaul</h3>
-            <p>Complete single and multi-cylinder bike engine teardown, cylinder head machining, and precision assembly backed by our 1-Year Engine Overhaul Warranty.</p>
+            <p>Complete single and multi-cylinder petrol bike engine teardown, cylinder head machining, and precision assembly backed by our 1-Year Engine Overhaul Warranty.</p>
             <div class="ws-actions">
               <button type="button" class="btn btn-cyan book-svc-btn" data-mode="2w" data-svc="Engine Overhaul" data-title="2W Master Technician Engine Overhaul">Book This Service</button>
-              <a href="https://api.whatsapp.com/send?phone=918333084261&text=Hi%20CC%20Motocrafts%20%28%2B91%208333084261%29%2C%20I%20want%20to%20book%20%272W%20Master%20Technician%20Engine%20Overhaul%27%20%282W%20Petrol%20Service%29%20with%20Doorstep%20Pickup%20%26%20Drop%20in%20Hyderabad." target="_blank" rel="noopener" class="btn btn-green">Book on WhatsApp</a>
+              <a href="https://api.whatsapp.com/send?phone=918333084261&text=Hi%20CC%20Motocrafts%20%28%2B91%208333084261%29%2C%20I%20want%20to%20book%20%272W%20Master%20Technician%20Engine%20Overhaul%27%20%282W%20Service%29%20with%20Doorstep%20Pickup%20%26%20Drop%20in%20Hyderabad." target="_blank" rel="noopener" class="btn btn-green">Book on WhatsApp</a>
             </div>
           </div>
         </div>
@@ -374,10 +388,10 @@ body.kb-open .mobile-dock { display: none !important; }
           <img src="https://www.ccmotocrafts.in/ws-02.webp" alt="2W Advanced OBD-II / ECU Fault Diagnostics" width="420" height="315" loading="lazy">
           <div class="ws-body">
             <h3>2W Advanced OBD-II / ECU Fault Diagnostics</h3>
-            <p>Computerized OBD-II and ECU fault-code scanning for petrol bikes and scooters to pinpoint FI throttle, sensor, and ignition issues accurately.</p>
+            <p>Computerized OBD-II and ECU fault-code scanning for petrol bikes & gearless scooters to pinpoint FI throttle, sensor, and starting faults accurately.</p>
             <div class="ws-actions">
               <button type="button" class="btn btn-cyan book-svc-btn" data-mode="2w" data-svc="Diagnostics" data-title="2W Advanced OBD-II / ECU Fault Diagnostics">Book This Service</button>
-              <a href="https://api.whatsapp.com/send?phone=918333084261&text=Hi%20CC%20Motocrafts%20%28%2B91%208333084261%29%2C%20I%20want%20to%20book%20%272W%20Advanced%20OBD-II%20%2F%20ECU%20Fault%20Diagnostics%27%20%282W%20Petrol%20Service%29%20with%20Doorstep%20Pickup%20%26%20Drop%20in%20Hyderabad." target="_blank" rel="noopener" class="btn btn-green">Book on WhatsApp</a>
+              <a href="https://api.whatsapp.com/send?phone=918333084261&text=Hi%20CC%20Motocrafts%20%28%2B91%208333084261%29%2C%20I%20want%20to%20book%20%272W%20Advanced%20OBD-II%20%2F%20ECU%20Fault%20Diagnostics%27%20%282W%20Service%29%20with%20Doorstep%20Pickup%20%26%20Drop%20in%20Hyderabad." target="_blank" rel="noopener" class="btn btn-green">Book on WhatsApp</a>
             </div>
           </div>
         </div>
@@ -385,10 +399,10 @@ body.kb-open .mobile-dock { display: none !important; }
           <img src="https://www.ccmotocrafts.in/ws-03.webp" alt="2W Multi-Brand Periodic Service & Oil Change" width="420" height="315" loading="lazy">
           <div class="ws-body">
             <h3>2W Multi-Brand Periodic Service & Oil Change</h3>
-            <p>Scheduled bike & scooter maintenance with genuine synthetic engine oil, air/oil filter cleaning, chain lubrication, and 12-point safety inspection.</p>
+            <p>Scheduled bike & scooter maintenance using genuine synthetic engine oil, air/oil filter cleaning, chain lubrication, and 12-point safety inspection.</p>
             <div class="ws-actions">
               <button type="button" class="btn btn-cyan book-svc-btn" data-mode="2w" data-svc="General Service" data-title="2W Multi-Brand Periodic Service & Oil Change">Book This Service</button>
-              <a href="https://api.whatsapp.com/send?phone=918333084261&text=Hi%20CC%20Motocrafts%20%28%2B91%208333084261%29%2C%20I%20want%20to%20book%20%272W%20Multi-Brand%20Periodic%20Service%20%26%20Oil%20Change%27%20%282W%20Petrol%20Service%29%20with%20Doorstep%20Pickup%20%26%20Drop%20in%20Hyderabad." target="_blank" rel="noopener" class="btn btn-green">Book on WhatsApp</a>
+              <a href="https://api.whatsapp.com/send?phone=918333084261&text=Hi%20CC%20Motocrafts%20%28%2B91%208333084261%29%2C%20I%20want%20to%20book%20%272W%20Multi-Brand%20Periodic%20Service%20%26%20Oil%20Change%27%20%282W%20Service%29%20with%20Doorstep%20Pickup%20%26%20Drop%20in%20Hyderabad." target="_blank" rel="noopener" class="btn btn-green">Book on WhatsApp</a>
             </div>
           </div>
         </div>
@@ -399,29 +413,62 @@ body.kb-open .mobile-dock { display: none !important; }
             <p>Dedicated indoor superbike care for Kawasaki, Ducati, Triumph, KTM, and Benelli — throttle-body sync, DOHC shim tuning, and performance service.</p>
             <div class="ws-actions">
               <button type="button" class="btn btn-cyan book-svc-btn" data-mode="2w" data-svc="Superbike Tuning" data-title="2W Superbike Precision Tuning (300cc–2500cc)">Book This Service</button>
-              <a href="https://api.whatsapp.com/send?phone=918333084261&text=Hi%20CC%20Motocrafts%20%28%2B91%208333084261%29%2C%20I%20want%20to%20book%20%272W%20Superbike%20Precision%20Tuning%20%28300cc%20132500cc%29%27%20%282W%20Petrol%20Service%29%20with%20Doorstep%20Pickup%20%26%20Drop%20in%20Hyderabad." target="_blank" rel="noopener" class="btn btn-green">Book on WhatsApp</a>
+              <a href="https://api.whatsapp.com/send?phone=918333084261&text=Hi%20CC%20Motocrafts%20%28%2B91%208333084261%29%2C%20I%20want%20to%20book%20%272W%20Superbike%20Precision%20Tuning%20%28300cc%20132500cc%29%27%20%282W%20Service%29%20with%20Doorstep%20Pickup%20%26%20Drop%20in%20Hyderabad." target="_blank" rel="noopener" class="btn btn-green">Book on WhatsApp</a>
             </div>
           </div>
         </div>
 <div class="ws-card">
-          <img src="https://www.ccmotocrafts.in/ws-09.webp" alt="4W Multi-Brand Petrol Car Periodic Service" width="420" height="315" loading="lazy">
+          <img src="https://www.ccmotocrafts.in/ws-06.webp" alt="2W Frame, Cooling & Suspension Repair" width="420" height="315" loading="lazy">
           <div class="ws-body">
-            <h3>4W Multi-Brand Petrol Car Periodic Service</h3>
-            <p>Complete petrol car periodic maintenance, oil & filter replacement, fluid top-up, and 40-point inspection at our 4,000 sq ft Master Lab & verified 4W partner hubs.</p>
+            <h3>2W Frame, Cooling & Suspension Repair</h3>
+            <p>Fork oil seal replacement, mono-shock tuning, radiator coolant flush, and heavy-duty brake/clutch overhaul for commuter and performance bikes.</p>
             <div class="ws-actions">
-              <button type="button" class="btn btn-cyan book-svc-btn" data-mode="4w" data-svc="General Service" data-title="4W Multi-Brand Petrol Car Periodic Service">Book This Service</button>
-              <a href="https://api.whatsapp.com/send?phone=918333084261&text=Hi%20CC%20Motocrafts%20%28%2B91%208333084261%29%2C%20I%20want%20to%20book%20%274W%20Multi-Brand%20Petrol%20Car%20Periodic%20Service%27%20%284W%20Petrol%20Service%29%20with%20Doorstep%20Pickup%20%26%20Drop%20in%20Hyderabad." target="_blank" rel="noopener" class="btn btn-green">Book on WhatsApp</a>
+              <button type="button" class="btn btn-cyan book-svc-btn" data-mode="2w" data-svc="Brake/Clutch/Suspension" data-title="2W Frame, Cooling & Suspension Repair">Book This Service</button>
+              <a href="https://api.whatsapp.com/send?phone=918333084261&text=Hi%20CC%20Motocrafts%20%28%2B91%208333084261%29%2C%20I%20want%20to%20book%20%272W%20Frame%2C%20Cooling%20%26%20Suspension%20Repair%27%20%282W%20Service%29%20with%20Doorstep%20Pickup%20%26%20Drop%20in%20Hyderabad." target="_blank" rel="noopener" class="btn btn-green">Book on WhatsApp</a>
             </div>
           </div>
         </div>
 <div class="ws-card">
-          <img src="https://www.ccmotocrafts.in/ws-10.webp" alt="4W Hydraulic Lift Suspension, Brake & Clutch Repair" width="420" height="315" loading="lazy">
+          <img src="https://www.ccmotocrafts.in/ws-07.webp" alt="2W Scooter CVT Clutch & Brake Overhaul" width="420" height="315" loading="lazy">
           <div class="ws-body">
-            <h3>4W Hydraulic Lift Suspension, Brake & Clutch Repair</h3>
-            <p>2-post hydraulic lift underbody inspection, suspension arm/bush overhaul, brake pad & disc renewal, and clutch assembly repair for petrol cars.</p>
+            <h3>2W Scooter CVT Clutch & Brake Overhaul</h3>
+            <p>Complete gearless scooter servicing including CVT belt/roller inspection, drum & disc brake renewal, and smooth pickup calibration.</p>
             <div class="ws-actions">
-              <button type="button" class="btn btn-cyan book-svc-btn" data-mode="4w" data-svc="Brake/Clutch/Suspension" data-title="4W Hydraulic Lift Suspension, Brake & Clutch Repair">Book This Service</button>
-              <a href="https://api.whatsapp.com/send?phone=918333084261&text=Hi%20CC%20Motocrafts%20%28%2B91%208333084261%29%2C%20I%20want%20to%20book%20%274W%20Hydraulic%20Lift%20Suspension%2C%20Brake%20%26%20Clutch%20Repair%27%20%284W%20Petrol%20Service%29%20with%20Doorstep%20Pickup%20%26%20Drop%20in%20Hyderabad." target="_blank" rel="noopener" class="btn btn-green">Book on WhatsApp</a>
+              <button type="button" class="btn btn-cyan book-svc-btn" data-mode="2w" data-svc="Brake/Clutch/Suspension" data-title="2W Scooter CVT Clutch & Brake Overhaul">Book This Service</button>
+              <a href="https://api.whatsapp.com/send?phone=918333084261&text=Hi%20CC%20Motocrafts%20%28%2B91%208333084261%29%2C%20I%20want%20to%20book%20%272W%20Scooter%20CVT%20Clutch%20%26%20Brake%20Overhaul%27%20%282W%20Service%29%20with%20Doorstep%20Pickup%20%26%20Drop%20in%20Hyderabad." target="_blank" rel="noopener" class="btn btn-green">Book on WhatsApp</a>
+            </div>
+          </div>
+        </div></div>
+      </div>
+      <div class="only-4w">
+        <div class="sec-head">
+          <h2>🚗 Four-Wheeler (4W: 800cc–6500cc Petrol / Diesel / CNG / Hybrid) — Pickup, Inspection &amp; Key Handover Flow</h2>
+          <p>Hatchbacks, Sedans, SUVs &amp; Luxury Cars (Strictly No EVs). Zero 2W bike photos mixed here.</p>
+        </div>
+        <div class="flow-grid">
+          <div class="flow-card"><div class="tag">Step 1 • 4W Pickup / Towing &amp; Dispatch</div><h3>🚚 Doorstep Car Pickup / Flatbed &amp; 4-Photo Record</h3><p>Verified 4W driver/tow team arrives in 35–45 mins, verifies Booking ID, and records 4 mandatory car exterior &amp; odometer photos.</p></div>
+          <div class="flow-card"><div class="tag">Step 2 • 4W Bay Inspection &amp; OBD Lab</div><h3>🔍 2-Post Lift, Engine, AC &amp; OBD-II Checkup</h3><p>Full car OBD-II scan, hydraulic lift suspension/brake check, AC cooling test, and written WhatsApp MRP estimate approval before work.</p></div>
+          <div class="flow-card"><div class="tag">Step 3 • 4W Delivery &amp; Key Handover</div><h3>🔑 Final QC, 4 Delivery Photos &amp; OTP Handover</h3><p>Final road-test QC &amp; wash complete → 4 delivery photos shared → car keys handed over ONLY after your confidential 4-Digit Delivery OTP.</p></div>
+        </div>
+        <div class="grid-3"><div class="ws-card">
+          <img src="https://www.ccmotocrafts.in/ws-09.webp" alt="4W Multi-Brand Car Periodic Service (800cc–6500cc)" width="420" height="315" loading="lazy">
+          <div class="ws-body">
+            <h3>4W Multi-Brand Car Periodic Service (800cc–6500cc)</h3>
+            <p>Complete Petrol, Diesel, CNG & Hybrid car periodic maintenance, oil & filter replacement, fluid top-up, and 40-point safety check.</p>
+            <div class="ws-actions">
+              <button type="button" class="btn btn-cyan book-svc-btn" data-mode="4w" data-svc="General Service" data-title="4W Multi-Brand Car Periodic Service (800cc–6500cc)">Book This Service</button>
+              <a href="https://api.whatsapp.com/send?phone=918333084261&text=Hi%20CC%20Motocrafts%20%28%2B91%208333084261%29%2C%20I%20want%20to%20book%20%274W%20Multi-Brand%20Car%20Periodic%20Service%20%28800cc%20136500cc%29%27%20%284W%20Service%29%20with%20Doorstep%20Pickup%20%26%20Drop%20in%20Hyderabad." target="_blank" rel="noopener" class="btn btn-green">Book on WhatsApp</a>
+            </div>
+          </div>
+        </div>
+<div class="ws-card">
+          <img src="https://www.ccmotocrafts.in/ws-10.webp" alt="4W Hydraulic Lift Suspension, Brake & Clutch Overhaul" width="420" height="315" loading="lazy">
+          <div class="ws-body">
+            <h3>4W Hydraulic Lift Suspension, Brake & Clutch Overhaul</h3>
+            <p>2-post hydraulic lift underbody inspection, suspension arm/bush overhaul, brake pad & disc renewal, and clutch assembly repair.</p>
+            <div class="ws-actions">
+              <button type="button" class="btn btn-cyan book-svc-btn" data-mode="4w" data-svc="Brake/Clutch/Suspension" data-title="4W Hydraulic Lift Suspension, Brake & Clutch Overhaul">Book This Service</button>
+              <a href="https://api.whatsapp.com/send?phone=918333084261&text=Hi%20CC%20Motocrafts%20%28%2B91%208333084261%29%2C%20I%20want%20to%20book%20%274W%20Hydraulic%20Lift%20Suspension%2C%20Brake%20%26%20Clutch%20Overhaul%27%20%284W%20Service%29%20with%20Doorstep%20Pickup%20%26%20Drop%20in%20Hyderabad." target="_blank" rel="noopener" class="btn btn-green">Book on WhatsApp</a>
             </div>
           </div>
         </div>
@@ -432,21 +479,47 @@ body.kb-open .mobile-dock { display: none !important; }
             <p>Computerized car OBD-II fault scanning, AC gas refill, compressor pressure testing, and cooling coil service across Hyderabad.</p>
             <div class="ws-actions">
               <button type="button" class="btn btn-cyan book-svc-btn" data-mode="4w" data-svc="AC Service" data-title="4W Car OBD-II Diagnostics & AC Cooling Repair">Book This Service</button>
-              <a href="https://api.whatsapp.com/send?phone=918333084261&text=Hi%20CC%20Motocrafts%20%28%2B91%208333084261%29%2C%20I%20want%20to%20book%20%274W%20Car%20OBD-II%20Diagnostics%20%26%20AC%20Cooling%20Repair%27%20%284W%20Petrol%20Service%29%20with%20Doorstep%20Pickup%20%26%20Drop%20in%20Hyderabad." target="_blank" rel="noopener" class="btn btn-green">Book on WhatsApp</a>
+              <a href="https://api.whatsapp.com/send?phone=918333084261&text=Hi%20CC%20Motocrafts%20%28%2B91%208333084261%29%2C%20I%20want%20to%20book%20%274W%20Car%20OBD-II%20Diagnostics%20%26%20AC%20Cooling%20Repair%27%20%284W%20Service%29%20with%20Doorstep%20Pickup%20%26%20Drop%20in%20Hyderabad." target="_blank" rel="noopener" class="btn btn-green">Book on WhatsApp</a>
             </div>
           </div>
         </div>
 <div class="ws-card">
-          <img src="https://www.ccmotocrafts.in/ws-12.webp" alt="4,000 sq ft Master Head Office — Alkapur Township" width="420" height="315" loading="lazy">
+          <img src="https://www.ccmotocrafts.in/ws-4w-bay4.webp" alt="4W Car Engine, Mechanical & Breakdown Bay" width="420" height="315" loading="lazy">
           <div class="ws-body">
-            <h3>4,000 sq ft Master Head Office — Alkapur Township</h3>
-            <p>Central AI Engine Lab in Alkapur Township, Hyderabad overseeing our verified 2W and 4W partner garages with Doorstep Pickup & Drop.</p>
+            <h3>4W Car Engine, Mechanical & Breakdown Bay</h3>
+            <p>Full car engine diagnostics, timing/gasket repair, cooling system overhaul, and road-breakdown recovery with 1-Year Engine Warranty.</p>
             <div class="ws-actions">
-              <button type="button" class="btn btn-cyan book-svc-btn" data-mode="2w" data-svc="Doorstep Inspection" data-title="4,000 sq ft Master Head Office — Alkapur Township">Book This Service</button>
-              <a href="https://api.whatsapp.com/send?phone=918333084261&text=Hi%20CC%20Motocrafts%20%28%2B91%208333084261%29%2C%20I%20want%20to%20book%20%274%2C000%20sq%20ft%20Master%20Head%20Office%20%2014%20Alkapur%20Township%27%20%282W%20Petrol%20Service%29%20with%20Doorstep%20Pickup%20%26%20Drop%20in%20Hyderabad." target="_blank" rel="noopener" class="btn btn-green">Book on WhatsApp</a>
+              <button type="button" class="btn btn-cyan book-svc-btn" data-mode="4w" data-svc="Engine Overhaul" data-title="4W Car Engine, Mechanical & Breakdown Bay">Book This Service</button>
+              <a href="https://api.whatsapp.com/send?phone=918333084261&text=Hi%20CC%20Motocrafts%20%28%2B91%208333084261%29%2C%20I%20want%20to%20book%20%274W%20Car%20Engine%2C%20Mechanical%20%26%20Breakdown%20Bay%27%20%284W%20Service%29%20with%20Doorstep%20Pickup%20%26%20Drop%20in%20Hyderabad." target="_blank" rel="noopener" class="btn btn-green">Book on WhatsApp</a>
+            </div>
+          </div>
+        </div>
+<div class="ws-card">
+          <img src="https://www.ccmotocrafts.in/ws-4w-bay5.webp" alt="4W Car Electrical, AC & Denting/Painting Section" width="420" height="315" loading="lazy">
+          <div class="ws-body">
+            <h3>4W Car Electrical, AC & Denting/Painting Section</h3>
+            <p>Dedicated multi-car mechanical, electrical/AC, and bodywork bays for hatchbacks, sedans, SUVs, and luxury cars.</p>
+            <div class="ws-actions">
+              <button type="button" class="btn btn-cyan book-svc-btn" data-mode="4w" data-svc="Brake/Clutch/Suspension" data-title="4W Car Electrical, AC & Denting/Painting Section">Book This Service</button>
+              <a href="https://api.whatsapp.com/send?phone=918333084261&text=Hi%20CC%20Motocrafts%20%28%2B91%208333084261%29%2C%20I%20want%20to%20book%20%274W%20Car%20Electrical%2C%20AC%20%26%20Denting%2FPainting%20Section%27%20%284W%20Service%29%20with%20Doorstep%20Pickup%20%26%20Drop%20in%20Hyderabad." target="_blank" rel="noopener" class="btn btn-green">Book on WhatsApp</a>
+            </div>
+          </div>
+        </div>
+<div class="ws-card">
+          <img src="https://www.ccmotocrafts.in/ws-12.webp" alt="4W Doorstep Pickup, Inspection & Key Handover" width="420" height="315" loading="lazy">
+          <div class="ws-body">
+            <h3>4W Doorstep Pickup, Inspection & Key Handover</h3>
+            <p>4,000 sq ft Master Head Office in Alkapur Township overseeing 4W doorstep pickup/towing, 4-photo proof, and OTP key handover.</p>
+            <div class="ws-actions">
+              <button type="button" class="btn btn-cyan book-svc-btn" data-mode="4w" data-svc="Doorstep Inspection" data-title="4W Doorstep Pickup, Inspection & Key Handover">Book This Service</button>
+              <a href="https://api.whatsapp.com/send?phone=918333084261&text=Hi%20CC%20Motocrafts%20%28%2B91%208333084261%29%2C%20I%20want%20to%20book%20%274W%20Doorstep%20Pickup%2C%20Inspection%20%26%20Key%20Handover%27%20%284W%20Service%29%20with%20Doorstep%20Pickup%20%26%20Drop%20in%20Hyderabad." target="_blank" rel="noopener" class="btn btn-green">Book on WhatsApp</a>
             </div>
           </div>
         </div></div>
+      </div>
+      <div style="text-align:center;margin-top:14px;">
+        <a href="portfolio.html" class="btn btn-outline">View Complete Real Workshop Gallery →</a>
+      </div>
     </div>
   </section>
 
@@ -487,7 +560,7 @@ body.kb-open .mobile-dock { display: none !important; }
 
 <footer>
   <div class="container">
-    <strong>CC Motocrafts AI Engine Labs</strong> • 4,000 sq ft Master Head Office &amp; AI Engine Lab, Alkapur Township, Hyderabad - 500089 + Verified 2W &amp; 4W Partner Garages Across Hyderabad with Doorstep Pickup &amp; Drop • MSME: UDYAM-TS-02-0387659 • WhatsApp/Call: <a href="tel:+918333084261">+91 8333084261</a> • B2B/Official Support Email: <a href="mailto:info@ccmotocrafts.in">info@ccmotocrafts.in</a><br>
+    <strong>CC Motocrafts AI Engine Labs</strong> • 4,000 sq ft Master Head Office &amp; AI Engine Lab, Alkapur Township, Hyderabad - 500089 + Verified 2W &amp; 4W Partner Garages Across Hyderabad with Doorstep Pickup &amp; Drop • MSME: UDYAM-TS-02-0387659 • WhatsApp/Call: <a href="tel:+918333084261">+91 8333084261</a> • B2B/Official Support Email: <a href="mailto:info@ccmotocrafts.in">info@ccmotocrafts.in</a>
     <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;">
       <a href="privacy.html">Privacy Policy</a>
       <a href="terms.html">Terms &amp; Conditions</a>
@@ -645,6 +718,31 @@ body.kb-open .mobile-dock { display: none !important; }
     document.getElementById('vehCat').value = mode;
     selectedBrand = '';
     renderBrands(mode);
+    var svcSel = document.getElementById('serviceCatSel');
+    if (svcSel) {
+      var prevVal = svcSel.value;
+      var opts2w = [
+        ['General Service', '2W Periodic Service & Oil Change (From ₹499)'],
+        ['Engine Overhaul', '2W Engine Overhaul (1-Yr Engine Warranty)'],
+        ['Diagnostics', '2W OBD-II / ECU & Wiring Diagnostics'],
+        ['Brake/Clutch/Suspension', '2W Brake, Clutch, CVT & Suspension Repair'],
+        ['Superbike Tuning', '2W Superbike Precision Tuning (300cc–2500cc)'],
+        ['Breakdown/Towing', '2W Road Breakdown / Flatbed Pickup'],
+        ['Doorstep Inspection', '2W Doorstep Pickup & Full Inspection']
+      ];
+      var opts4w = [
+        ['General Service', '4W Car Periodic Service (From ₹1,499)'],
+        ['Engine Overhaul', '4W Car Engine Overhaul (1-Yr Engine Warranty)'],
+        ['Diagnostics', '4W Car OBD-II / ECU Fault Diagnostics'],
+        ['AC Service', '4W Car AC Gas Refill & Cooling Repair (₹1,299)'],
+        ['Brake/Clutch/Suspension', '4W Brake, Clutch, Suspension & Denting/Painting'],
+        ['Breakdown/Towing', '4W Car Breakdown / Flatbed Towing'],
+        ['Doorstep Inspection', '4W Doorstep Car Pickup & Full Inspection']
+      ];
+      var list = mode === '4w' ? opts4w : opts2w;
+      svcSel.innerHTML = list.map(function(o){ return '<option value="' + o[0] + '">' + o[1] + '</option>'; }).join('');
+      if (list.some(function(o){ return o[0] === prevVal; })) svcSel.value = prevVal;
+    }
     updateFeeBadge();
     var qwa = document.getElementById('heroQuickWaBtn');
     if (qwa) qwa.href = 'https://api.whatsapp.com/send?phone=' + WA_NUMBER + '&text=' + encodeURIComponent(mode==='4w' ? 'Hi CC Motocrafts Head Office, I want to enquire about 4W Petrol Car Service in Hyderabad.' : 'Hi CC Motocrafts, I want to book 2W Doorstep Bike Service in Hyderabad.');
@@ -695,15 +793,17 @@ body.kb-open .mobile-dock { display: none !important; }
 
     if (!currentIdempotencyKey) currentIdempotencyKey = newIdemKey();
     var attr = window.CC_ADS_CONFIG ? window.CC_ADS_CONFIG.getAttr() : {};
-    if (window.CC_ADS_CONFIG) window.CC_ADS_CONFIG.trackStage('form_submit', { service_mode: m.toUpperCase() });
+    
 
     var payload = {
       idempotency_key: currentIdempotencyKey,
       vehicle_mode: m === '4w' ? '4W' : '2W',
       customer_name: name,
       customer_phone: phone,
+      customer_email: (document.getElementById('custEmail') ? document.getElementById('custEmail').value.trim() : ''),
+      website_hp: (document.getElementById('hpWebsite') ? document.getElementById('hpWebsite').value.trim() : ''),
       vehicle_model: modelStr,
-      fuel_type: 'Petrol',
+      fuel_type: m === '4w' ? 'Petrol/Diesel/CNG/Hybrid' : 'Petrol',
       pickup_area: pinInfo.area,
       pincode: pin,
       service_selected: svcCat,
@@ -738,10 +838,10 @@ body.kb-open .mobile-dock { display: none !important; }
       }
 
       // Server-authoritative Booking ID ONLY (zero frontend ID/OTP generation)
-      var bid = String(res.booking_number);
+      var bid = String(res.booking_id || res.booking_number);
       currentIdempotencyKey = '';
-      if (window.CC_ADS_CONFIG) {
-        window.CC_ADS_CONFIG.trackStage('verified_enquiry', { transaction_id: bid, service_mode: m.toUpperCase() });
+      if (!res.duplicate && window.CC_ADS_CONFIG && typeof window.CC_ADS_CONFIG.fireSupabaseConfirmedConversion === 'function') {
+        window.CC_ADS_CONFIG.fireSupabaseConfirmedConversion(bid, m, phone, payload.customer_email);
       }
 
       // Customer-facing WhatsApp message (STRICTLY NO internal partner-proof link!)

@@ -1,6 +1,23 @@
+User-agent: Googlebot
+Allow: /
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
 User-agent: *
 Allow: /
 Disallow: /partner-proof.html
-Disallow: /supervisor.html
 Disallow: /manager.html
 Sitemap: https://www.ccmotocrafts.in/sitemap.xml

@@ -34,10 +34,10 @@
   "telephone": "+91-8333084261",
   "email": "info@ccmotocrafts.in",
   "priceRange": "₹499 - ₹4499",
-  "description": "4,000 sq ft Master Head Office & AI Engine Lab in Alkapur Township, Hyderabad + 12 Verified Two-Wheeler Partner Hubs with Doorstep Pickup & Drop. Multi-brand 2W (100cc-2500cc Petrol) & 4W Petrol service (No EVs). 4-photo pickup proof, WhatsApp estimate approval, 4-digit Delivery OTP, 30-Day Workmanship Guarantee & 1-Year Engine Warranty.",
+  "description": "Master Head Office & AI Engine Lab in Alkapur Township, Hyderabad + 12 Verified Two-Wheeler Partner Hubs with Doorstep Pickup & Drop. Multi-brand 2W (100cc-2500cc Petrol) & 4W Petrol service (No EVs). 4-photo pickup proof, WhatsApp estimate approval, 4-digit Delivery OTP, 30-Day Workmanship Guarantee & 1-Year Engine Warranty.",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "4,000 sq ft Master Head Office & AI Engine Lab, Alkapur Township",
+    "streetAddress": "Master Head Office & AI Engine Lab, Alkapur Township",
     "addressLocality": "Hyderabad",
     "addressRegion": "Telangana",
     "postalCode": "500089",
@@ -130,7 +130,33 @@ html[data-mode="4w"] .only-2w { display: none !important; }
 @media (max-width: 820px) { .flow-grid { grid-template-columns: 1fr; } }
 
 
-input, select, textarea { min-width: 0; max-width: 100%; -webkit-appearance: none; }
+input:not([type="checkbox"]):not([type="radio"]), select, textarea { min-width: 0; max-width: 100%; -webkit-appearance: none; appearance: none; }
+input[type="checkbox"] {
+  -webkit-appearance: checkbox !important;
+  appearance: auto !important;
+  accent-color: #00E5FF;
+  width: 22px !important;
+  height: 22px !important;
+  min-width: 22px !important;
+  cursor: pointer;
+  border: 2px solid #00E5FF;
+  border-radius: 5px;
+  background: #0F172A;
+}
+.consent-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  min-height: 48px;
+  border-radius: 10px;
+  background: #0F172A;
+  border: 1.5px solid rgba(0,229,255,0.55);
+  font-size: 12.5px;
+  color: #F3F6FB;
+  cursor: pointer;
+  user-select: none;
+}
 input[type="date"] { min-height: 40px; }
 .ios-pwa-bar { display: none; background: linear-gradient(135deg, rgba(0,229,255,0.16), rgba(255,179,0,0.14)); border-bottom: 1px solid rgba(0,229,255,0.4); padding: 8px 14px; font-size: 12px; color: #E2E8F0; align-items: center; justify-content: space-between; gap: 8px; }
 .ios-pwa-bar.show { display: flex; }
@@ -336,7 +362,7 @@ input[type="date"] { min-height: 40px; }
           <img src="https://www.ccmotocrafts.in/ws-12.webp" alt="4W Doorstep Pickup, Inspection & Key Handover" width="420" height="315" loading="lazy">
           <div class="ws-body">
             <h3>4W Doorstep Pickup, Inspection & Key Handover</h3>
-            <p>4,000 sq ft Master Head Office in Alkapur Township overseeing 4W doorstep pickup/towing, 4-photo proof, and OTP key handover.</p>
+            <p>Master Head Office in Alkapur Township overseeing 4W doorstep pickup/towing, 4-photo proof, and OTP key handover.</p>
             <div class="ws-actions">
               <button type="button" class="btn btn-cyan book-svc-btn" data-mode="4w" data-svc="Doorstep Inspection" data-title="4W Doorstep Pickup, Inspection & Key Handover">Book This Service</button>
               <a href="https://api.whatsapp.com/send?phone=918333084261&text=Hi%20CC%20Motocrafts%20%28%2B91%208333084261%29%2C%20I%20want%20to%20book%20%274W%20Doorstep%20Pickup%2C%20Inspection%20%26%20Key%20Handover%27%20%284W%20Service%29%20with%20Doorstep%20Pickup%20%26%20Drop%20in%20Hyderabad." target="_blank" rel="noopener" class="btn btn-green">Book on WhatsApp</a>
@@ -349,7 +375,7 @@ input[type="date"] { min-height: 40px; }
 </main>
 <footer>
   <div class="container">
-    <strong>CC Motocrafts AI Engine Labs</strong> • 4,000 sq ft Master Head Office &amp; AI Engine Lab, Alkapur Township, Hyderabad - 500089 + Verified 2W &amp; 4W Partner Garages Across Hyderabad with Doorstep Pickup &amp; Drop • MSME: UDYAM-TS-02-0387659 • WhatsApp/Call: <a href="tel:+918333084261">+91 8333084261</a> • B2B/Official Support Email: <a href="mailto:info@ccmotocrafts.in">info@ccmotocrafts.in</a>
+    <strong>CC Motocrafts AI Engine Labs</strong> • Master Head Office &amp; AI Engine Lab, Alkapur Township &amp; Puppalguda, Hyderabad - 500089 + Verified 2W &amp; 4W Partner Garages Across Hyderabad with Doorstep Pickup &amp; Drop • MSME: UDYAM-TS-02-0387659 • WhatsApp/Call: <a href="tel:+918333084261">+91 8333084261</a> • B2B/Official Support Email: <a href="mailto:info@ccmotocrafts.in">info@ccmotocrafts.in</a>
     <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;">
       <a href="privacy.html">Privacy Policy</a>
       <a href="terms.html">Terms &amp; Conditions</a>

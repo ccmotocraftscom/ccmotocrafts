@@ -38,7 +38,7 @@
   "description": "Govt-registered (MSME UDYAM-TS-02-0387659) Hyderabad multi-brand doorstep Bike Service (100cc-2500cc Petrol) & Car Service (800cc-6500cc Petrol/Diesel/CNG/Hybrid; EVs excluded) with 4-photo pickup proof, WhatsApp estimate approval, final QC inspection, 4-digit Delivery OTP, 30-Day Workmanship Guarantee, and 1-Year Engine Overhaul Warranty.",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "4,000 sq ft Master Head Office &amp; AI Engine Lab, Alkapur Township, Hyderabad - 500089",
+    "streetAddress": "Master Head Office &amp; AI Engine Lab, Alkapur Township &amp; Puppalguda, Hyderabad - 500089",
     "addressLocality": "Hyderabad",
     "addressRegion": "Telangana",
     "postalCode": "500028",
@@ -149,13 +149,48 @@ html[data-mode="4w"] .only-2w { display: none !important; }
 @media (max-width: 480px) { .hero-urgent-cta { grid-template-columns: 1fr; } }
 
 
-input, select, textarea { min-width: 0; max-width: 100%; -webkit-appearance: none; }
+input:not([type="checkbox"]):not([type="radio"]), select, textarea { min-width: 0; max-width: 100%; -webkit-appearance: none; appearance: none; }
+input[type="checkbox"] {
+  -webkit-appearance: checkbox !important;
+  appearance: auto !important;
+  accent-color: #00E5FF;
+  width: 22px !important;
+  height: 22px !important;
+  min-width: 22px !important;
+  cursor: pointer;
+  border: 2px solid #00E5FF;
+  border-radius: 5px;
+  background: #0F172A;
+}
+.consent-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  min-height: 48px;
+  border-radius: 10px;
+  background: #0F172A;
+  border: 1.5px solid rgba(0,229,255,0.55);
+  font-size: 12.5px;
+  color: #F3F6FB;
+  cursor: pointer;
+  user-select: none;
+}
 input[type="date"] { min-height: 40px; }
 .ios-pwa-bar { display: none; background: linear-gradient(135deg, rgba(0,229,255,0.16), rgba(255,179,0,0.14)); border-bottom: 1px solid rgba(0,229,255,0.4); padding: 8px 14px; font-size: 12px; color: #E2E8F0; align-items: center; justify-content: space-between; gap: 8px; }
 .ios-pwa-bar.show { display: flex; }
 
 </style>
 <link rel="canonical" href="https://www.ccmotocrafts.in/orders.html">
+
+<style>
+.stage-timeline { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 12px 0; }
+.st-item { background: #0A101D; border: 1px solid rgba(255,255,255,0.10); border-radius: 9px; padding: 8px 10px; font-size: 12px; color: #9AA8BE; display: flex; align-items: center; gap: 7px; font-weight: 700; }
+.st-item.done { border-color: rgba(34,197,94,0.6); background: rgba(34,197,94,0.12); color: #86EFAC; }
+.st-item.current { border-color: #00E5FF; background: rgba(0,229,255,0.15); color: #00E5FF; }
+@media (max-width: 600px) { .stage-timeline { grid-template-columns: 1fr; } }
+</style>
+
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-57JRWFN3" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -198,35 +233,124 @@ input[type="date"] { min-height: 40px; }
   <section style="border-top:0;">
     <div class="container">
       <div class="sec-head">
-        <h1>Track Your Service Status &amp; Orders</h1>
-        <p>Even if you clear Chrome data or reinstall the app, enter your 10-digit Mobile Number, Booking ID, or Vehicle Number to recover your Booking ID, 4-Digit Delivery OTP, Live Status &amp; 8 Photos.</p>
+        <h1>Track Your Service Status &amp; Live 11-Stage Progress</h1>
+        <p>Live status powered directly by CC Motocrafts Supabase records. Enter your Booking ID and registered 10-digit Mobile Number (or open your personal tracking link) to view your authorized booking only.</p>
       </div>
       <div class="card" style="margin-bottom:14px;">
-        <form id="orderSearchForm" style="display:flex;gap:8px;flex-wrap:wrap;" novalidate>
-          <input id="qInput" type="text" required placeholder="Enter 10-digit Mobile Number, Booking ID, or Vehicle Number" style="flex:1;min-width:220px;">
-          <button type="submit" class="btn btn-gold" style="padding:10px 18px;">Recover Orders &amp; Referral Status</button>
+        <form id="trackForm" class="grid-2" style="gap:8px;" novalidate>
+          <div><label for="tBid">Booking ID *</label><input id="tBid" type="text" required placeholder="e.g. CCM-2W-4821"></div>
+          <div><label for="tPhone">Registered 10-Digit Mobile (or Tracking Token)</label><input id="tPhone" type="text" placeholder="10-digit mobile number"></div>
+          <div style="grid-column:1/-1;"><button type="submit" class="btn btn-gold" style="width:100%;">Load Live Service Status</button></div>
         </form>
-        <div id="searchMsg" class="status-msg"></div>
+        <div id="trackMsg" class="status-msg"></div>
       </div>
-
-      <div id="referralBox" class="card" style="margin-bottom:14px;display:none;">
-        <h2 style="font-size:16px;color:var(--gold);margin-bottom:6px;">🎁 Your Referral ID &amp; Tiered Bill Discounts</h2>
-        <p style="font-size:13px;margin-bottom:10px;">Share your Registered Mobile Number or Code <strong id="myRefCode" style="color:var(--cyan);"></strong> with friends. Discounts auto-unlock when their service &amp; delivery is completed:</p>
-        <div class="grid-3" style="margin-bottom:10px;">
-          <div class="tier-card" id="tier3"><strong style="color:var(--gold);font-size:16px;">5% OFF</strong><div style="font-size:12px;color:var(--muted);">3 Verified Referrals</div></div>
-          <div class="tier-card" id="tier10"><strong style="color:var(--cyan);font-size:16px;">10% OFF</strong><div style="font-size:12px;color:var(--muted);">10 Verified Referrals</div></div>
-          <div class="tier-card" id="tier100"><strong style="color:var(--green);font-size:16px;">35% OFF</strong><div style="font-size:12px;color:var(--muted);">100 Verified Referrals</div></div>
-        </div>
-        <div id="refSummary" style="font-size:13px;font-weight:800;color:#86EFAC;"></div>
-      </div>
-
-      <div id="ordersList" style="display:flex;flex-direction:column;gap:12px;"></div>
+      <div id="trackResult"></div>
     </div>
   </section>
 </main>
+<script>
+(function(){
+  'use strict';
+  var SB_URL = 'https://xrrlbqxbgxmetrwgiwvk.supabase.co';
+  var SB_KEY = 'sb_publishable_4s_UdA1rJTrF5aeCh__wCg_XZCyh1_I';
+  var STAGES = [
+    'Booking Received',
+    'Booking Confirmed',
+    'Pickup Scheduled',
+    'Vehicle Picked Up',
+    'Inspection & Diagnosis (10-Min Check)',
+    'Estimate Shared',
+    'Customer Approval',
+    'Service In Progress',
+    'Quality Inspection',
+    'Ready for Delivery',
+    'Delivered Successfully'
+  ];
+
+  function esc(s){ return String(s||'').replace(/[&<>"']/g,function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+  function stageIndex(statusStr) {
+    var s = String(statusStr || '').toLowerCase();
+    if (s.indexOf('delivered') !== -1) return 10;
+    if (s.indexOf('ready') !== -1) return 9;
+    if (s.indexOf('quality') !== -1 || s.indexOf('qc') !== -1) return 8;
+    if (s.indexOf('progress') !== -1 || s.indexOf('repair') !== -1) return 7;
+    if (s.indexOf('approval') !== -1 || s.indexOf('approved') !== -1) return 6;
+    if (s.indexOf('estimate') !== -1) return 5;
+    if (s.indexOf('inspection') !== -1 || s.indexOf('diagnosis') !== -1) return 4;
+    if (s.indexOf('picked') !== -1 || s.indexOf('received') !== -1 && s.indexOf('vehicle') !== -1) return 3;
+    if (s.indexOf('scheduled') !== -1 || s.indexOf('assigned') !== -1) return 2;
+    if (s.indexOf('confirmed') !== -1) return 1;
+    return 0;
+  }
+
+  async function loadTrack(bid, authVal, tokenVal) {
+    var msg = document.getElementById('trackMsg');
+    var out = document.getElementById('trackResult');
+    msg.style.color = '#00E5FF'; msg.textContent = 'Fetching live backend status...';
+    out.innerHTML = '';
+    try {
+      var r = await fetch(SB_URL + '/rest/v1/rpc/get_authorized_booking_tracking', {
+        method: 'POST',
+        headers: { 'apikey': SB_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_booking_number: bid, p_phone: authVal || '', p_track_token: tokenVal || '' })
+      });
+      var d = r.ok ? await r.json() : null;
+      if (!d || d.ok !== true || !d.booking) {
+        msg.style.color = '#FCA5A5';
+        msg.textContent = (d && d.error) || 'Booking not found or unauthorized. Verify Booking ID and registered Mobile Number.';
+        return;
+      }
+      var b = d.booking;
+      var curIdx = stageIndex(b.status);
+      msg.style.color = '#86EFAC'; msg.textContent = '✓ Live status loaded from Supabase (' + b.status + ').';
+
+      var timelineHtml = STAGES.map(function(label, idx){
+        var cls = idx < curIdx ? 'done' : (idx === curIdx ? 'current' : '');
+        var ico = idx < curIdx ? '✅' : (idx === curIdx ? '🔵' : '⚪');
+        return '<div class="st-item ' + cls + '"><span>' + ico + '</span><span>' + (idx + 1) + '. ' + esc(label) + '</span></div>';
+      }).join('');
+
+      var pPhotos = Array.isArray(b.pickup_photos) ? b.pickup_photos : [];
+      var dPhotos = Array.isArray(b.delivery_photos) ? b.delivery_photos : [];
+      var renderPhotos = function(arr){
+        var h = '';
+        for (var i = 0; i < 4; i++) {
+          h += arr[i] ? ('<div class="photo-slot"><a href="' + esc(arr[i]) + '" target="_blank" rel="noopener"><img src="' + esc(arr[i]) + '" alt="Photo ' + (i+1) + '" loading="lazy"></a></div>') : '<div class="photo-slot">Awaiting Upload</div>';
+        }
+        return h;
+      };
+
+      out.innerHTML = '<div class="card">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">' +
+        '<strong style="font-size:16px;color:#fff;">' + esc(b.booking_number) + ' — ' + esc(b.vehicle_model) + ' (' + esc(b.vehicle_mode) + ')</strong>' +
+        '<span class="pill" style="color:var(--cyan);border-color:var(--cyan);">' + esc(b.status) + '</span></div>' +
+        '<p style="font-size:12.5px;color:#CBD5E1;margin-bottom:8px;"><strong>Area/PIN:</strong> ' + esc(b.pickup_area || '') + ' (' + esc(b.pincode || '') + ') • <strong>Service:</strong> ' + esc(b.service_selected || '') + (b.total_amount ? (' • <strong>Final Bill:</strong> ₹' + esc(b.total_amount)) : '') + '</p>' +
+        '<div class="stage-timeline">' + timelineHtml + '</div>' +
+        '<div style="font-size:12px;color:var(--cyan);font-weight:800;margin-top:10px;">4 Pickup Condition Photos</div><div class="photo-grid">' + renderPhotos(pPhotos) + '</div>' +
+        '<div style="font-size:12px;color:var(--green);font-weight:800;margin-top:10px;">4 Final Delivery Photos</div><div class="photo-grid">' + renderPhotos(dPhotos) + '</div></div>';
+    } catch (err) {
+      msg.style.color = '#FCA5A5'; msg.textContent = 'Connection error while loading live status.';
+    }
+  }
+
+  var params = new URLSearchParams(location.search);
+  var qId = (params.get('id') || '').trim().toUpperCase();
+  var qTok = (params.get('t') || '').trim();
+  if (qId) document.getElementById('tBid').value = qId;
+  if (qId && qTok) loadTrack(qId, '', qTok);
+
+  document.getElementById('trackForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var bid = document.getElementById('tBid').value.trim().toUpperCase();
+    var ph = document.getElementById('tPhone').value.replace(/[^0-9]/g, '').slice(-10);
+    if (!bid || (!ph && !qTok)) { document.getElementById('trackMsg').style.color='#FCA5A5'; document.getElementById('trackMsg').textContent='Enter Booking ID and registered 10-digit Mobile Number.'; return; }
+    loadTrack(bid, ph, qTok);
+  });
+})();
+</script>
 <footer>
   <div class="container">
-    <strong>CC Motocrafts AI Engine Labs</strong> • 4,000 sq ft Master Head Office &amp; AI Engine Lab, Alkapur Township, Hyderabad - 500089 + Verified 2W &amp; 4W Partner Garages Across Hyderabad with Doorstep Pickup &amp; Drop • MSME: UDYAM-TS-02-0387659 • WhatsApp/Call: <a href="tel:+918333084261">+91 8333084261</a> • B2B/Official Support Email: <a href="mailto:info@ccmotocrafts.in">info@ccmotocrafts.in</a>
+    <strong>CC Motocrafts AI Engine Labs</strong> • Master Head Office &amp; AI Engine Lab, Alkapur Township &amp; Puppalguda, Hyderabad - 500089 + Verified 2W &amp; 4W Partner Garages Across Hyderabad with Doorstep Pickup &amp; Drop • MSME: UDYAM-TS-02-0387659 • WhatsApp/Call: <a href="tel:+918333084261">+91 8333084261</a> • B2B/Official Support Email: <a href="mailto:info@ccmotocrafts.in">info@ccmotocrafts.in</a>
     <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;">
       <a href="privacy.html">Privacy Policy</a>
       <a href="terms.html">Terms &amp; Conditions</a>

@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google-site-verification" content="fqg55oXRF4JNcYVki8yqgNxX9xdIFHi8QCKWlx36je8" />
-<title>CC Motocrafts AI Engine Labs | Multi-Brand Bike &amp; Petrol Car Service in Hyderabad</title>
-<meta name="description" content="Master Head Office &amp; AI Engine Lab in Alkapur Township, Hyderabad + Verified 2W &amp; 4W Partner Garages Across Hyderabad with Doorstep Pickup &amp; Drop. 4-Photo Proof, 4-Digit Delivery OTP &amp; 1-Yr Engine Warranty. Call +91 8333084261.">
+<title>CC Motocrafts | Verified 2W &amp; 4W Service Network in Hyderabad | Fixed Itemized INR Invoice</title>
+<meta name="description" content="Verified 2W &amp; 4W Service Network in Hyderabad | Fixed Itemized INR Invoice | 4-Photo &amp; OTP Pickup/Drop | 30-Day Guarantee &amp; 1-Year Engine Warranty. Strictly No EVs. Call +91 8333084261.">
 <link rel="canonical" href="https://www.ccmotocrafts.in/">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png" type="image/png">
@@ -30,7 +30,7 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-18345537681');</script>
 <script src="pincodes-config.js" defer></script>
 <script src="ads-config.js" defer></script>
-<script type="application/ld+json">
+<script id="primaryBusinessLd" type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": ["LocalBusiness", "MotorcycleRepair", "AutoRepair"],
@@ -230,7 +230,7 @@ input[type="date"] { min-height: 40px; }
   <a href="car-service.html">4. Four-Wheeler (4W) Car Service &amp; Rates</a>
   <a href="portfolio.html">5. Real Workshop Gallery</a>
   <a href="reviews.html">6. Verified Reviews &amp; Feedback</a>
-  <a href="policy.html">7. Legal Terms, Warranty &amp; ₹1 Guarantee</a>
+  <a href="policy.html">7. Legal Terms, Warranty &amp; Zero-Overcharge Policy</a>
   <a href="genuine-parts.html">8. Genuine Spare Parts Policy</a>
 </nav>
 
@@ -899,14 +899,41 @@ input[type="date"] { min-height: 40px; }
 
     try {
       var apiUrl = (window.CC_ADS_CONFIG && window.CC_ADS_CONFIG.BOOKING_API_URL) ? window.CC_ADS_CONFIG.BOOKING_API_URL : '';
-      var resp;
+      var resp = null;
+      var usedDirectSupabase = false;
       if (apiUrl) {
-        resp = await fetch(apiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-      } else {
+        try {
+          resp = await fetch(apiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        } catch (netErr) {
+          resp = null;
+        }
+      }
+      // Automatic real-database failover if Worker returns HTTP 5xx (e.g. 502) or is unreachable
+      if (!resp || resp.status >= 500) {
+        usedDirectSupabase = true;
         resp = await sbFetch('/rest/v1/rpc/create_verified_booking', { method: 'POST', body: JSON.stringify({ p_payload: payload }) });
       }
-      if (!resp.ok) throw new Error('Booking server returned HTTP ' + resp.status);
-      var res = await resp.json();
+      var res = null;
+      try { res = await resp.json(); } catch (jErr) { res = null; }
+      if (!resp.ok) throw new Error((res && res.error) ? res.error : ('Booking server returned HTTP ' + resp.status));
+      if (usedDirectSupabase && res && res.ok === true && res.booking_number) {
+        // Mirror verified booking to 13-column Google Sheet in background
+        try {
+          fetch('https://script.google.com/macros/s/AKfycbxgAfYGWD87cajWi3MtA0L20Tb5PPnz-aDN1v9iWSceuCAsgIqFHu1nYe63w4xE2Gtmm8w/exec', {
+            method: 'POST',
+            mode: 'no-cors',
+            keepalive: true,
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(Object.assign({ action: 'booking' }, payload, {
+              booking_number: res.booking_number,
+              pickup_otp: res.pickup_otp || res.handover_otp || '',
+              delivery_otp: res.delivery_otp || res.handover_otp || '',
+              dispatch_token: res.dispatch_token || '',
+              status: res.status || 'Booking Confirmed'
+            }))
+          }).catch(function(){});
+        } catch (sheetErr) {}
+      }
       if (!res || res.ok !== true || !res.booking_number) {
         throw new Error((res && res.error) || 'Could not verify booking save.');
       }
@@ -980,15 +1007,54 @@ input[type="date"] { min-height: 40px; }
 
   (async function loadApprovedReviews() {
     var box = document.getElementById('homeReviewsList');
+    if (!box) return;
     try {
-      var r = await sbFetch('/rest/v1/customer_reviews?select=customer_name,vehicle_model,vehicle_mode,rating,review_text&is_approved=eq.true&order=created_at.desc&limit=3', { method: 'GET' });
-      var rows = r.ok ? await r.json() : [];
-      if (!Array.isArray(rows) || !rows.length) {
-        box.innerHTML = '<div style="grid-column:1/-1;color:var(--muted);font-size:13px;">Verified post-delivery reviews appear here once approved by CC Motocrafts Head Office. <a href="reviews.html">Submit a verified review →</a></div>';
+      var r = await sbFetch('/rest/v1/rpc/get_live_review_stats', { method: 'POST', body: '{}' });
+      var data = r.ok ? await r.json() : null;
+      var count = (data && data.review_count) ? Number(data.review_count) : 0;
+      var avg = (data && data.average_rating) ? Number(data.average_rating) : 0;
+      var rows = (data && Array.isArray(data.reviews)) ? data.reviews.slice(0, 6) : [];
+      var partnerMap = {};
+      if (data && Array.isArray(data.partner_ratings)) {
+        data.partner_ratings.forEach(function(p){ partnerMap[p.partner_code] = p; });
+      }
+      if (count >= 1) {
+        try {
+          var ldEl = document.getElementById('primaryBusinessLd');
+          if (ldEl) {
+            var ld = JSON.parse(ldEl.textContent);
+            ld.aggregateRating = {
+              '@type': 'AggregateRating',
+              'ratingValue': String(avg.toFixed(1)),
+              'reviewCount': String(count),
+              'bestRating': '5',
+              'worstRating': '1'
+            };
+            ldEl.textContent = JSON.stringify(ld);
+          }
+        } catch (ldErr) {}
+      }
+      if (!rows.length) {
+        box.innerHTML = '<div style="grid-column:1/-1;color:var(--muted);font-size:13px;">100% Authentic Verified Reviews appear here automatically after delivered bookings are rated. <a href="reviews.html">Submit a verified post-delivery review →</a></div>';
         return;
       }
-      box.innerHTML = rows.map(function(rv){
-        return '<div style="background:#0A101D;border:1px solid var(--border);border-radius:10px;padding:10px;font-size:12.5px;"><div style="color:#FFD54F;font-weight:800;">' + '★'.repeat(rv.rating || 5) + ' • ' + esc(rv.vehicle_mode) + '</div><strong>' + esc(rv.customer_name) + ' (' + esc(rv.vehicle_model) + ')</strong><p style="color:var(--muted);margin-top:4px;">' + esc(rv.review_text) + '</p></div>';
+      var summaryBanner = '<div style="grid-column:1/-1;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.32);border-radius:10px;padding:8px 12px;font-size:12.5px;color:#FDE68A;font-weight:800;">★ ' + avg.toFixed(1) + ' / 5.0 Verified Customer Rating • Based on ' + count + ' Completed Booking' + (count === 1 ? '' : 's') + '</div>';
+      box.innerHTML = summaryBanner + rows.map(function(rv){
+        var pCode = rv.partner_code || 'MASTER-LAB';
+        var pStat = partnerMap[pCode];
+        var hubLabel = pCode === 'MASTER-LAB' ? 'Master Lab' : ('Partner Hub #' + pCode);
+        if (pStat && pStat.avg_rating) hubLabel += ' • ' + Number(pStat.avg_rating).toFixed(1) + '★';
+        var pList = Array.isArray(rv.service_photos) ? rv.service_photos.filter(Boolean) : [];if (rv.service_photo_url && pList.indexOf(rv.service_photo_url) === -1) pList.push(rv.service_photo_url);pList = pList.slice(0, 8);var imgTag = pList.length ? ('<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:6px;">' + pList.map(function(u){ var full = /^https?:\/\//i.test(u) ? u : ('https://xrrlbqxbgxmetrwgiwvk.supabase.co/storage/v1/object/public/service-proofs/' + String(u).replace(/^\/+/, '')); return '<img src="' + esc(full) + '" alt="Service proof" loading="lazy" style="width:100%;height:52px;object-fit:cover;border-radius:6px;">'; }).join('') + '</div>') : '';
+        return '<div style="background:#0A101D;border:1px solid var(--border);border-radius:10px;padding:10px;font-size:12.5px;">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">' +
+            '<span style="color:#FFD54F;font-weight:800;">' + '★'.repeat(rv.rating || 5) + '</span>' +
+            '<span style="background:rgba(34,197,94,.16);color:#86EFAC;padding:2px 7px;border-radius:99px;font-size:10.5px;font-weight:800;">✓ Verified Booking</span>' +
+          '</div>' +
+          '<strong>' + esc(rv.vehicle_model) + '</strong> <span style="color:var(--muted);font-size:11.5px;">(' + esc(rv.vehicle_mode) + (rv.area_pincode ? ' • ' + esc(rv.area_pincode) : '') + ')</span>' +
+          '<div style="font-size:11px;color:var(--cyan);margin-top:2px;">' + esc(hubLabel) + '</div>' +
+          '<p style="color:var(--muted);margin-top:5px;">' + esc(rv.review_text) + '</p>' +
+          imgTag +
+        '</div>';
       }).join('');
     } catch(e) {}
   })();

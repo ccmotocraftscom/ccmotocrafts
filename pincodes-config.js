@@ -1,15 +1,23 @@
 // CC Motocrafts AI Engine Labs — Centralised Hyderabad Serviceable PIN Config (v65)
 window.CC_PIN_CONFIG = {
   VIP_FREE: {
-    '500089': 'Alkapur Township / Manikonda',
-    '500075': 'Kokapet / Narsingi',
-    '500032': 'Gachibowli',
-    '500081': 'Madhapur / HITEC City',
+    '500089': 'Manikonda / Alkapur Township / Puppalguda',
+    '500086': 'Kali Mandir / Bandlaguda Jagir / Kismatpur',
+    '500091': 'Langar Houz / Golconda',
+    '500048': 'Attapur / Upperpally / Rajendranagar',
+    '500075': 'Kokapet / Narsingi / Gandipet',
+    '500032': 'Gachibowli / Nanakramguda',
+    '500081': 'HITEC City / Madhapur',
     '500084': 'Kondapur',
+    '500019': 'Tellapur / Nallagandla',
     '500033': 'Jubilee Hills',
     '500034': 'Banjara Hills',
+    '500008': 'Shaikpet / Tolichowki',
+    '500096': 'Film Nagar',
     '500028': 'Mehdipatnam / Asif Nagar',
-    '500008': 'Shaikpet / Tolichowki'
+    '500072': 'Kukatpally / KPHB',
+    '500049': 'Miyapur',
+    '500050': 'Chandanagar'
   },
   ZONE_5_10KM: {
     '500048': 'Attapur',

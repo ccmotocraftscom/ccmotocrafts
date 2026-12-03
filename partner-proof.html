@@ -2,343 +2,317 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
 <title>Partner Dispatch &amp; Strict 2-Stage OTP Proof | CC Motocrafts</title>
-<link rel="icon" href="icon-192.png" type="image/png">
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body { background: #090D16; color: #F3F6FB; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; padding: 14px 12px 44px; line-height: 1.45; }
-.wrap { max-width: 660px; margin: 0 auto; }
-.card { background: #111827; border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 15px; margin-bottom: 12px; }
-h1 { font-size: 18px; font-weight: 900; color: #00E5FF; margin-bottom: 3px; }
-h2 { font-size: 15px; font-weight: 800; color: #FFB300; margin-bottom: 9px; }
-.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
-.info-cell { background: #0A101D; border: 1px solid rgba(255,255,255,0.09); border-radius: 9px; padding: 9px 11px; }
-.info-cell small { display: block; font-size: 10.5px; color: #9AA8BE; text-transform: uppercase; }
-.info-cell strong { font-size: 13.5px; color: #fff; word-break: break-word; }
-.row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
-label { font-size: 12px; font-weight: 700; color: #CBD5E1; display: block; margin-bottom: 4px; }
-input { width: 100%; background: #0A101D; color: #fff; border: 1px solid rgba(255,255,255,0.18); border-radius: 9px; padding: 10px; font-size: 14px; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%; border: 0; border-radius: 10px; padding: 11px; font-size: 14px; font-weight: 800; cursor: pointer; text-decoration: none; }
-.btn-cyan { background: #00E5FF; color: #04101B; }
-.btn-gold { background: #FFB300; color: #161002; }
-.btn-green { background: #22C55E; color: #052E16; }
-.btn-outline { background: transparent; border: 1px solid rgba(255,255,255,0.2); color: #fff; }
-.btn:disabled { opacity: 0.45; cursor: not-allowed; }
-.cam-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 10px; }
-.cam-slot { background: #0A101D; border: 1px dashed rgba(0,229,255,0.4); border-radius: 10px; padding: 9px; text-align: center; }
-.cam-slot img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 7px; margin-bottom: 6px; display: none; }
-.cam-slot input[type="file"] { display: none; }
-.slot-btns { display: flex; flex-direction: column; gap: 5px; }
-.cam-label { display: inline-block; background: #1E293B; color: #E2E8F0; padding: 6px 8px; border-radius: 7px; font-size: 11.5px; font-weight: 700; cursor: pointer; width: 100%; }
-.cam-label.gal { background: #0F172A; border: 1px solid rgba(0,229,255,0.35); color: #00E5FF; }
-.status { font-size: 12.5px; font-weight: 700; margin-top: 8px; color: #00E5FF; min-height: 18px; }
-.lock-note { background: rgba(255,179,0,0.12); border: 1px solid rgba(255,179,0,0.4); color: #FFD54F; border-radius: 9px; padding: 9px 11px; font-size: 12px; font-weight: 700; margin-bottom: 10px; }
-.hidden { display: none !important; }
-@media (max-width: 500px) { .info-grid, .row, .cam-grid { grid-template-columns: 1fr; } }
+  :root { --bg:#080B12; --card:#101624; --border:rgba(255,255,255,.12); --text:#F1F5F9; --muted:#9AA8BE; --cyan:#00E5FF; --gold:#F59E0B; --green:#22C55E; --red:#EF4444; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; padding:16px; }
+  .wrap { max-width:720px; margin:0 auto; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:18px; margin-bottom:14px; }
+  h1 { font-size:20px; color:var(--cyan); margin-bottom:6px; }
+  h2 { font-size:16px; margin-bottom:10px; }
+  .badge { display:inline-block; padding:4px 10px; border-radius:99px; font-size:11px; font-weight:800; background:rgba(0,229,255,.14); color:var(--cyan); margin-bottom:10px; }
+  .privacy-note { background:rgba(34,197,94,.1); border:1px solid rgba(34,197,94,.3); color:#BBF7D0; padding:9px 12px; border-radius:10px; font-size:12px; margin-bottom:12px; }
+  .info-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; margin:10px 0 12px; }
+  .info-cell { background:rgba(255,255,255,.04); border:1px solid var(--border); border-radius:10px; padding:10px; }
+  .info-cell small { display:block; color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.04em; }
+  .info-cell strong { font-size:13.5px; color:#fff; word-break:break-word; }
+  .row { display:flex; gap:9px; flex-wrap:wrap; margin-top:10px; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:11px 14px; border-radius:10px; font-weight:800; font-size:13px; border:none; cursor:pointer; text-decoration:none; min-height:44px; }
+  .btn-cyan { background:var(--cyan); color:#04111D; }
+  .btn-gold { background:var(--gold); color:#111827; }
+  .btn-green { background:#16A34A; color:#fff; }
+  .btn-outline { background:rgba(255,255,255,.06); color:#fff; border:1px solid var(--border); }
+  .btn:disabled { opacity:.45; cursor:not-allowed; }
+  input[type="text"], input[type="tel"], input[type="number"] { width:100%; background:#0B111E; color:#fff; border:1px solid var(--border); border-radius:10px; padding:11px 12px; font-size:14px; }
+  .slot-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:12px 0; }
+  .slot { background:rgba(255,255,255,.03); border:1px dashed rgba(255,255,255,.22); border-radius:12px; padding:10px; text-align:center; }
+  .slot label { display:block; font-size:12px; font-weight:700; margin-bottom:6px; color:#E2E8F0; }
+  .slot input[type="file"] { width:100%; font-size:11.5px; color:var(--muted); }
+  .slot img { width:100%; height:96px; object-fit:cover; border-radius:8px; margin-top:8px; display:none; }
+  .lock-note { background:rgba(245,158,11,.12); border:1px solid rgba(245,158,11,.35); color:#FDE68A; padding:10px 12px; border-radius:10px; font-size:12.5px; margin-bottom:10px; }
+  .msg { margin-top:10px; font-size:13px; font-weight:700; min-height:20px; }
+  .hidden { display:none !important; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="card">
+    <span class="badge">CC MOTOCRAFTS • PARTNER DISPATCH DESK</span>
     <h1>CC Motocrafts — Partner Dispatch &amp; 2-Stage OTP Proof</h1>
-    <p style="font-size:12px;color:#9AA8BE;">Stage 1 Pickup: Upload 4 Pickup Photos (NO OTP required). Stage 2 Delivery: LOCKED until customer's 4-Digit Delivery OTP is verified after payment clearance.</p>
+    <p style="font-size:12px;color:#9AA8BE;">Stage 1 Pickup: Upload 4 Pickup Photos (NO OTP required). Stage 2 Delivery: LOCKED until the 4-Digit Delivery OTP is verified after test drive &amp; bill clearance.</p>
   </div>
 
-  <div class="card">
-    <h2>1. Customer &amp; Vehicle Dispatch Card</h2>
-    <div style="display:flex;gap:8px;margin-bottom:10px;">
-      <input id="pId" type="text" placeholder="Enter Booking ID (CCM-2W-XXXX / CCS-4W-XXXX)" style="flex:1;">
-      <button type="button" id="loadBtn" class="btn btn-gold" style="width:auto;padding:10px 16px;">Load Job</button>
+  <div class="card" id="lookupCard">
+    <h2>1. Vehicle &amp; Nearby Area Dispatch Card</h2>
+    <div class="privacy-note">🔒 <strong>Privacy Protected Dispatch:</strong> Customer phone number is kept confidential at CC Motocrafts Head Office. Only Vehicle, Problem, and Nearby Area/PIN are shown here. For pickup coordination, call CC Motocrafts Control (+91 8333084261).</div>
+    <div id="manualLookup" class="row" style="margin-bottom:10px;">
+      <input id="bidInput" type="text" placeholder="Booking ID (e.g. CCM-2W-1234)" style="flex:1;">
+      <input id="tokInput" type="text" placeholder="Dispatch Token" style="flex:1;">
+      <button type="button" id="loadBtn" class="btn btn-cyan">Load Job</button>
     </div>
-    <div class="info-grid">
-      <div class="info-cell"><small>Booking ID</small><strong id="dBid">—</strong></div>
-      <div class="info-cell"><small>Customer Name</small><strong id="dName">—</strong></div>
-      <div class="info-cell"><small>Mobile Number</small><strong id="dPhone">—</strong></div>
-      <div class="info-cell"><small>Vehicle Model</small><strong id="dModel">—</strong></div>
-      <div class="info-cell"><small>Problem / Service</small><strong id="dService">—</strong></div>
-      <div class="info-cell"><small>Area / PIN &amp; Locked Fee</small><strong id="dArea">—</strong></div>
+    <div id="loadMsg" class="msg"></div>
+    <div id="dispatchDetails" class="hidden">
+      <div class="info-grid">
+        <div class="info-cell"><small>Booking ID</small><strong id="dId">—</strong></div>
+        <div class="info-cell"><small>Status</small><strong id="dStatus">—</strong></div>
+        <div class="info-cell"><small>Vehicle Model</small><strong id="dModel">—</strong></div>
+        <div class="info-cell"><small>Problem / Service</small><strong id="dService">—</strong></div>
+        <div class="info-cell"><small>Nearby Area / PIN</small><strong id="dArea">—</strong></div>
+      </div>
+      <div class="row">
+        <a href="tel:+918333084261" class="btn btn-outline">📞 Call CC Motocrafts Control (+91 8333084261)</a>
+        <a id="waCtrlBtn" href="#" target="_blank" rel="noopener" class="btn btn-green">📲 Coordinate Pickup with Control Desk</a>
+      </div>
     </div>
-    <div id="contactActions" class="row hidden">
-      <a id="callCustBtn" href="#" class="btn btn-outline">📞 Call Customer</a>
-      <a id="waAskLocBtn" href="#" target="_blank" rel="noopener" class="btn btn-green">📍 Ask Location on WA</a>
-    </div>
-    <div id="previewStatus" class="status"></div>
   </div>
 
-  <div id="proofSections" class="hidden">
-    <!-- STAGE 1: PICKUP (NO OTP NEEDED) -->
-    <div class="card">
-      <h2>Stage 1 — 4 Mandatory Pickup Photos (NO OTP at Pickup)</h2>
-      <div class="cam-grid" id="pickupCamGrid"></div>
+  <div class="card hidden" id="stage1Card">
+    <h2>2. Stage 1 — Mandatory 4 Pickup Photos (No OTP Required)</h2>
+    <div class="slot-grid">
+      <div class="slot"><label>Front + Number Plate</label><input type="file" accept="image/*" capture="environment" class="pu-file" data-idx="0"><img id="puPrev0" alt=""></div>
+      <div class="slot"><label>Back / Rear Side</label><input type="file" accept="image/*" capture="environment" class="pu-file" data-idx="1"><img id="puPrev1" alt=""></div>
+      <div class="slot"><label>Left Side</label><input type="file" accept="image/*" capture="environment" class="pu-file" data-idx="2"><img id="puPrev2" alt=""></div>
+      <div class="slot"><label>Right Side / Odometer</label><input type="file" accept="image/*" capture="environment" class="pu-file" data-idx="3"><img id="puPrev3" alt=""></div>
+    </div>
+    <div class="row">
       <button type="button" id="savePickupBtn" class="btn btn-gold" disabled>Mark "Vehicle Received" (4 Pickup Photos)</button>
-      <div id="pickupStatus" class="status"></div>
-      <div id="pickupWaBox" class="row hidden" style="margin-top:9px;">
-        <a id="waPickupCust" href="#" target="_blank" rel="noopener" class="btn btn-green">📲 Send 4 Pickup Photos to Customer</a>
-        <a id="waPickupCo" href="#" target="_blank" rel="noopener" class="btn btn-outline">📲 Send 4 Photos to Company</a>
-      </div>
     </div>
+    <div id="pickupMsg" class="msg"></div>
+    <div id="pickupShareRow" class="row hidden">
+      <a id="waPickupCo" href="#" target="_blank" rel="noopener" class="btn btn-green">📲 Send 4 Pickup Photos to CC Motocrafts Control</a>
+    </div>
+  </div>
 
-    <!-- STAGE 2: STRICT DELIVERY OTP LOCK -->
-    <div class="card">
-      <h2>Stage 2 — Final Delivery (Locked Until 4-Digit OTP Verified)</h2>
-      <div id="deliveryLockGate">
-        <div class="lock-note">🔒 4 Delivery Photos &amp; "Complete Delivery" are LOCKED. After test drive &amp; bill payment, ask the customer for their confidential 4-Digit Delivery OTP to unlock.</div>
-        <div style="display:flex;gap:8px;">
-          <input id="deliveryOtpInput" type="tel" inputmode="numeric" maxlength="4" placeholder="Enter Customer's 4-Digit OTP" style="flex:1;">
-          <button type="button" id="verifyDelOtpBtn" class="btn btn-gold" style="width:auto;padding:10px 16px;">🔓 Verify OTP</button>
-        </div>
-        <div id="otpGateMsg" class="status"></div>
+  <div class="card hidden" id="stage2Card">
+    <h2>3. Stage 2 — 4-Digit Delivery OTP &amp; 4 Delivery Photos</h2>
+    <div id="otpGate">
+      <div class="lock-note">🔒 4 Delivery Photos &amp; "Complete Delivery" are LOCKED. After test drive &amp; bill clearance, enter the 4-Digit Delivery OTP to unlock delivery confirmation.</div>
+      <div class="row">
+        <input id="deliveryOtpInput" type="tel" inputmode="numeric" maxlength="4" placeholder="Enter 4-Digit Delivery OTP" style="flex:1;">
+        <button type="button" id="verifyOtpBtn" class="btn btn-cyan">Unlock Delivery</button>
       </div>
-
-      <div id="deliveryUnlockedWrap" class="hidden">
-        <div style="background:rgba(34,197,94,0.14);border:1px solid #22C55E;color:#86EFAC;border-radius:9px;padding:8px 10px;font-size:12px;font-weight:800;margin-bottom:10px;">✅ Delivery OTP Verified! Upload 4 Final Delivery Photos &amp; Final Approved Bill below.</div>
-        <div style="margin-bottom:10px;">
-          <label for="deliveryAmount">Final Approved Total Bill Amount (₹) *</label>
-          <input id="deliveryAmount" type="tel" inputmode="numeric" placeholder="e.g. 2499">
-        </div>
-        <div class="cam-grid" id="deliveryCamGrid"></div>
-        <button type="button" id="saveDeliveryBtn" class="btn btn-cyan" disabled>Confirm Delivery (Sync Supabase, Sheet &amp; Customer)</button>
-        <div id="deliveryStatus" class="status"></div>
-        <a id="waDeliveryNotify" href="#" target="_blank" rel="noopener" class="btn btn-green hidden" style="margin-top:9px;">📲 Send All 8 Photos + 5-Star Review Prompt to Customer</a>
+      <div id="otpMsg" class="msg"></div>
+    </div>
+    <div id="deliveryUnlocked" class="hidden">
+      <div class="slot-grid">
+        <div class="slot"><label>Delivery Front View</label><input type="file" accept="image/*" capture="environment" class="dl-file" data-idx="0"><img id="dlPrev0" alt=""></div>
+        <div class="slot"><label>Delivery Back View</label><input type="file" accept="image/*" capture="environment" class="dl-file" data-idx="1"><img id="dlPrev1" alt=""></div>
+        <div class="slot"><label>Delivery Left Side</label><input type="file" accept="image/*" capture="environment" class="dl-file" data-idx="2"><img id="dlPrev2" alt=""></div>
+        <div class="slot"><label>Delivery Right / Clean Check</label><input type="file" accept="image/*" capture="environment" class="dl-file" data-idx="3"><img id="dlPrev3" alt=""></div>
       </div>
+      <div class="row" style="margin-bottom:8px;">
+        <input id="billAmtInput" type="number" min="0" placeholder="Final Bill Amount (INR, optional)" style="flex:1;">
+      </div>
+      <div class="row">
+        <button type="button" id="saveDeliveryBtn" class="btn btn-cyan" disabled>Confirm Delivery (Sync Supabase &amp; Sheet)</button>
+      </div>
+      <div id="deliveryMsg" class="msg"></div>
+      <a id="waDeliveryNotify" href="#" target="_blank" rel="noopener" class="btn btn-green hidden" style="margin-top:9px;">📲 Send Delivery Confirmation to CC Motocrafts Control</a>
     </div>
   </div>
 </div>
 
 <script>
-(function () {
-  'use strict';
-  var SB_PROJECTS = [
-    { url: 'https://xrrlbqxbgxmetrwgiwvk.supabase.co', key: 'sb_publishable_4s_UdA1rJTrF5aeCh__wCg_XZCyh1_I' }
-  ];
-  var ACTIVE_PROJ = SB_PROJECTS[0];
-    var GBP_REVIEW_LINK = 'https://www.google.com/search?q=CC+Motocrafts+Hyderabad+Reviews';
+(function(){
+  var SB_URL = 'https://xrrlbqxbgxmetrwgiwvk.supabase.co';
+  var SB_KEY = 'sb_publishable_4s_UdA1rJTrF5aeCh__wCg_XZCyh1_I';
+  var WORKER_URL = 'https://ccmotocrafts.aisupport-on.workers.dev';
   var activeBooking = null;
-  var activeToken = (new URLSearchParams(location.search).get('token') || '').trim();
-  var verifiedDeliveryOtp = '';
-  var pickupBlobs = [null, null, null, null];
-  var deliveryBlobs = [null, null, null, null];
-  var savedPickupUrls = [];
-  var LABELS = ['1. Front', '2. Back', '3. Left', '4. Right / Odometer'];
+  var activeToken = '';
+  var verifiedOtp = '';
+  var puFiles = [null, null, null, null];
+  var dlFiles = [null, null, null, null];
 
-  
-
-  function sbHdrs(key, extra) {
-    var h = { 'apikey': key };
-    if (String(key).indexOf('eyJ') === 0) h['Authorization'] = 'Bearer ' + key;
-    return Object.assign(h, extra || {});
+  function sbHeaders() {
+    return { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' };
   }
 
   function compressImage(file) {
-    return new Promise(function (resolve, reject) {
-      var img = new Image();
-      var url = URL.createObjectURL(file);
-      img.onload = function () {
-        URL.revokeObjectURL(url);
-        var maxW = 1000, w = img.width, h = img.height;
-        if (w > maxW) { h = Math.round(h * (maxW / w)); w = maxW; }
-        var c = document.createElement('canvas'); c.width = w; c.height = h;
-        c.getContext('2d').drawImage(img, 0, 0, w, h);
-        c.toBlob(function (b) { b ? resolve(b) : reject(new Error('Compress failed')); }, 'image/jpeg', 0.78);
+    return new Promise(function(resolve, reject){
+      var fr = new FileReader();
+      fr.onerror = reject;
+      fr.onload = function(){
+        var img = new Image();
+        img.onerror = reject;
+        img.onload = function(){
+          var maxW = 1100;
+          var scale = Math.min(1, maxW / img.width);
+          var c = document.createElement('canvas');
+          c.width = Math.round(img.width * scale);
+          c.height = Math.round(img.height * scale);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          c.toBlob(function(blob){ resolve(blob); }, 'image/jpeg', 0.78);
+        };
+        img.src = fr.result;
       };
-      img.onerror = reject;
-      img.src = url;
+      fr.readAsDataURL(file);
     });
   }
 
-  function buildGrid(containerId, blobsArr, btnId, prefix) {
-    var grid = document.getElementById(containerId);
-    grid.innerHTML = '';
-    LABELS.forEach(function (lbl, idx) {
-      var slot = document.createElement('div'); slot.className = 'cam-slot';
-      var img = document.createElement('img');
-      var camIn = document.createElement('input'); camIn.type = 'file'; camIn.accept = 'image/*'; camIn.setAttribute('capture', 'environment'); camIn.id = prefix + '_c_' + idx;
-      var galIn = document.createElement('input'); galIn.type = 'file'; galIn.accept = 'image/*'; galIn.id = prefix + '_g_' + idx;
-      var handleFile = async function () {
-        if (!this.files || !this.files[0]) return;
-        try {
-          blobsArr[idx] = await compressImage(this.files[0]);
-          img.src = URL.createObjectURL(blobsArr[idx]);
-          img.style.display = 'block';
-          document.getElementById(btnId).disabled = blobsArr.some(function (x) { return !x; });
-        } catch (e) {}
-      };
-      camIn.addEventListener('change', handleFile);
-      galIn.addEventListener('change', handleFile);
-      var title = document.createElement('div'); title.style.cssText = 'font-size:11.5px;font-weight:800;color:#CBD5E1;margin-bottom:6px;'; title.textContent = lbl;
-      var bWrap = document.createElement('div'); bWrap.className = 'slot-btns';
-      var l1 = document.createElement('label'); l1.className = 'cam-label'; l1.htmlFor = camIn.id; l1.textContent = '📷 Take Live Photo';
-      var l2 = document.createElement('label'); l2.className = 'cam-label gal'; l2.htmlFor = galIn.id; l2.textContent = '🖼️ Choose Gallery';
-      bWrap.appendChild(l1); bWrap.appendChild(l2);
-      slot.appendChild(title); slot.appendChild(img); slot.appendChild(camIn); slot.appendChild(galIn); slot.appendChild(bWrap);
-      grid.appendChild(slot);
+  async function uploadPhoto(bid, stage, idx, file) {
+    var blob = await compressImage(file);
+    var path = bid + '/' + stage + '_' + (idx + 1) + '_' + Date.now() + '.jpg';
+    var up = await fetch(SB_URL + '/storage/v1/object/service-proofs/' + path, {
+      method: 'POST',
+      headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'image/jpeg', 'x-upsert': 'true' },
+      body: blob
     });
+    if (!up.ok) throw new Error('Photo upload failed (' + up.status + ')');
+    return path;
   }
 
-  async function uploadPhoto(bid, stage, idx, blob) {
-    var path = bid + '/' + stage + '-' + (idx + 1) + '-' + Date.now() + '.jpg';
-    var up = await fetch(ACTIVE_PROJ.url + '/storage/v1/object/booking-proofs/' + path, {
-      method: 'POST', headers: sbHdrs(ACTIVE_PROJ.key, { 'Content-Type': 'image/jpeg', 'x-upsert': 'true' }), body: blob
-    });
-    if (!up.ok) throw new Error('Photo upload failed');
-    return ACTIVE_PROJ.url + '/storage/v1/object/public/booking-proofs/' + path;
-  }
-
-  async function loadJob(bid) {
-    var st = document.getElementById('previewStatus');
+  async function loadDispatch(bid, tok) {
+    var msg = document.getElementById('loadMsg');
     bid = String(bid || '').trim().toUpperCase();
-    if (!bid) { st.style.color = '#FCA5A5'; st.textContent = 'Enter Booking ID.'; return; }
-    st.style.color = '#00E5FF'; st.textContent = 'Loading job details...';
-    for (var i = 0; i < SB_PROJECTS.length; i++) {
-      try {
-        var r = await fetch(SB_PROJECTS[i].url + '/rest/v1/rpc/get_dispatch_preview', {
-          method: 'POST', headers: sbHdrs(SB_PROJECTS[i].key, { 'Content-Type': 'application/json' }),
-          body: JSON.stringify({ p_booking_number: bid, p_dispatch_token: activeToken })
-        });
-        if (r.ok) {
-          var arr = await r.json();
-          var rec = Array.isArray(arr) ? arr[0] : arr;
-          if (rec && rec.booking_number) {
-            ACTIVE_PROJ = SB_PROJECTS[i];
-            activeBooking = rec;
-            if (Array.isArray(rec.pickup_photos)) savedPickupUrls = rec.pickup_photos;
-            document.getElementById('pId').value = rec.booking_number;
-            document.getElementById('dBid').textContent = rec.booking_number;
-            document.getElementById('dName').textContent = rec.customer_name || 'Customer';
-            document.getElementById('dPhone').textContent = rec.customer_phone || '—';
-            document.getElementById('dModel').textContent = rec.vehicle_model || '—';
-            document.getElementById('dService').textContent = rec.service_selected || '—';
-            document.getElementById('dArea').textContent = [rec.pickup_area || '', rec.pincode || '', rec.pickup_charge_summary || ''].filter(Boolean).join(' • ');
-            var digits = String(rec.customer_phone || '').replace(/[^0-9]/g, '').slice(-10);
-            if (digits.length === 10) {
-              document.getElementById('callCustBtn').href = 'tel:+91' + digits;
-              document.getElementById('waAskLocBtn').href = 'https://api.whatsapp.com/send?phone=91' + digits + '&text=' + encodeURIComponent('Hello ' + (rec.customer_name || '') + ', CC Motocrafts pickup team calling for your ' + (rec.vehicle_model || 'vehicle') + ' (' + (rec.service_selected || 'Service') + '), Booking ' + rec.booking_number + '. Please share your WhatsApp live location for pickup.');
-              document.getElementById('contactActions').classList.remove('hidden');
-            }
-            document.getElementById('proofSections').classList.remove('hidden');
-            buildGrid('pickupCamGrid', pickupBlobs, 'savePickupBtn', 'pu');
-            buildGrid('deliveryCamGrid', deliveryBlobs, 'saveDeliveryBtn', 'dl');
-            st.style.color = '#86EFAC'; st.textContent = '✓ Job loaded (' + (rec.status || 'Confirmed') + '). Stage 1 Pickup unlocked; Stage 2 Delivery locked behind 4-Digit OTP.';
-            return;
-          }
-        }
-      } catch (e) {}
+    tok = String(tok || '').trim();
+    if (!bid || !tok) { msg.style.color = '#FCA5A5'; msg.textContent = 'Enter both Booking ID and Dispatch Token.'; return; }
+    msg.style.color = '#00E5FF'; msg.textContent = 'Loading verified dispatch job...';
+    try {
+      var r = await fetch(SB_URL + '/rest/v1/rpc/get_dispatch_preview', {
+        method: 'POST',
+        headers: sbHeaders(),
+        body: JSON.stringify({ p_booking_number: bid, p_dispatch_token: tok })
+      });
+      var rec = await r.json();
+      if (!r.ok || !rec || rec.ok === false || !rec.booking_number) {
+        throw new Error((rec && rec.error) || 'Invalid or unauthorized dispatch link.');
+      }
+      activeBooking = rec;
+      activeToken = tok;
+      document.getElementById('dId').textContent = rec.booking_number;
+      document.getElementById('dStatus').textContent = rec.status || 'Booking Confirmed';
+      document.getElementById('dModel').textContent = rec.vehicle_model || '—';
+      document.getElementById('dService').textContent = [rec.service_selected || '', rec.problem_notes || ''].filter(Boolean).join(' • ') || '—';
+      document.getElementById('dArea').textContent = [rec.pickup_area || '', rec.pincode || '', rec.pickup_charge_summary || ''].filter(Boolean).join(' • ') || '—';
+      var ctrlTxt = [
+        'CC Motocrafts Partner Dispatch Update',
+        'Booking ID: ' + rec.booking_number,
+        'Vehicle: ' + (rec.vehicle_model || '—'),
+        'Problem: ' + (rec.service_selected || '—'),
+        'Nearby Area/PIN: ' + [rec.pickup_area || '', rec.pincode || ''].filter(Boolean).join(' - '),
+        'Please coordinate pickup confirmation with Head Office.'
+      ].join('\n');
+      document.getElementById('waCtrlBtn').href = 'https://api.whatsapp.com/send?phone=918333084261&text=' + encodeURIComponent(ctrlTxt);
+      document.getElementById('dispatchDetails').classList.remove('hidden');
+      document.getElementById('stage1Card').classList.remove('hidden');
+      document.getElementById('stage2Card').classList.remove('hidden');
+      msg.style.color = '#22C55E'; msg.textContent = 'Dispatch job verified and loaded.';
+    } catch (e) {
+      msg.style.color = '#FCA5A5'; msg.textContent = e.message || 'Unable to load dispatch job.';
     }
-    st.style.color = '#FCA5A5'; st.textContent = 'Booking ID not found.';
   }
 
-  document.getElementById('loadBtn').addEventListener('click', function () { loadJob(document.getElementById('pId').value); });
-
-  // STAGE 1: PICKUP (NO OTP)
-  document.getElementById('savePickupBtn').addEventListener('click', async function () {
-    if (!activeBooking) return;
-    var btn = this, st = document.getElementById('pickupStatus');
-    btn.disabled = true; st.style.color = '#00E5FF'; st.textContent = 'Uploading 4 Pickup Photos...';
-    try {
-      var urls = [];
-      for (var i = 0; i < 4; i++) urls.push(await uploadPhoto(activeBooking.booking_number, 'pickup', i, pickupBlobs[i]));
-      savedPickupUrls = urls;
-      var r = await fetch(ACTIVE_PROJ.url + '/rest/v1/rpc/update_partner_proof', {
-        method: 'POST', headers: sbHdrs(ACTIVE_PROJ.key, { 'Content-Type': 'application/json' }),
-        body: JSON.stringify({ p_booking_number: activeBooking.booking_number, p_otp: 'PICKUP_NO_OTP', p_stage: 'pickup', p_photos: urls, p_status: 'Vehicle Received', p_total_amount: null, p_next_service_days: 60 })
-      });
-      var d = r.ok ? await r.json() : null;
-      if (!d || !d.ok) throw new Error((d && d.error) || 'Failed to save pickup proof');
-      
-      
-      var nl = String.fromCharCode(10);
-      var custMsg = [
-        'Hello ' + (activeBooking.customer_name || 'Customer') + ',',
-        'Your ' + (activeBooking.vehicle_model || 'vehicle') + ' has been PICKED UP in recorded condition by our CC Motocrafts team (Booking ' + activeBooking.booking_number + ').',
-        '4 Pickup Condition Photos:',
-        urls.join(nl),
-        'Your confidential 4-Digit Delivery OTP has been generated securely by CC Motocrafts Head Office (share ONLY at final delivery handover).',
-        'After garage inspection, our team will update you with photo/video estimate on WhatsApp before replacing any part.'
-      ].join(nl);
-      var digits = String(activeBooking.customer_phone || '').replace(/[^0-9]/g, '').slice(-10);
-      document.getElementById('waPickupCust').href = 'https://api.whatsapp.com/send?phone=91' + digits + '&text=' + encodeURIComponent(custMsg);
-      document.getElementById('waPickupCo').href = 'https://api.whatsapp.com/send?phone=918333084261&text=' + encodeURIComponent('PICKED UP (4 PHOTOS): ' + activeBooking.booking_number + nl + urls.join(nl));
-      document.getElementById('pickupWaBox').classList.remove('hidden');
-      st.style.color = '#86EFAC'; st.textContent = '✓ 4 Pickup Photos saved! Status: "Picked Up (4 Photos)".';
-    } catch (e) { st.style.color = '#FCA5A5'; st.textContent = e.message; btn.disabled = false; }
+  document.querySelectorAll('.pu-file').forEach(function(inp){
+    inp.addEventListener('change', function(){
+      var idx = Number(inp.dataset.idx);
+      puFiles[idx] = inp.files[0] || null;
+      var img = document.getElementById('puPrev' + idx);
+      if (puFiles[idx]) { img.src = URL.createObjectURL(puFiles[idx]); img.style.display = 'block'; }
+      document.getElementById('savePickupBtn').disabled = !puFiles.every(Boolean);
+    });
   });
 
-  // STAGE 2 OTP GATE: VERIFY BEFORE UNLOCKING DELIVERY PHOTOS
-  document.getElementById('verifyDelOtpBtn').addEventListener('click', async function () {
+  document.querySelectorAll('.dl-file').forEach(function(inp){
+    inp.addEventListener('change', function(){
+      var idx = Number(inp.dataset.idx);
+      dlFiles[idx] = inp.files[0] || null;
+      var img = document.getElementById('dlPrev' + idx);
+      if (dlFiles[idx]) { img.src = URL.createObjectURL(dlFiles[idx]); img.style.display = 'block'; }
+      document.getElementById('saveDeliveryBtn').disabled = !dlFiles.every(Boolean);
+    });
+  });
+
+  document.getElementById('savePickupBtn').addEventListener('click', async function(){
     if (!activeBooking) return;
-    var otp = document.getElementById('deliveryOtpInput').value.replace(/[^0-9]/g, '').slice(0, 4);
-    var msg = document.getElementById('otpGateMsg');
-    if (otp.length !== 4) { msg.style.color = '#FCA5A5'; msg.textContent = 'Enter exact 4-Digit Delivery OTP from customer.'; return; }
-    msg.style.color = '#00E5FF'; msg.textContent = 'Verifying Delivery OTP with Supabase...';
+    var btn = this, msg = document.getElementById('pickupMsg');
+    btn.disabled = true; msg.style.color = '#00E5FF'; msg.textContent = 'Uploading 4 pickup photos...';
     try {
-      var r = await fetch(ACTIVE_PROJ.url + '/rest/v1/rpc/verify_delivery_otp', {
-        method: 'POST', headers: sbHdrs(ACTIVE_PROJ.key, { 'Content-Type': 'application/json' }),
+      var paths = [];
+      for (var i = 0; i < 4; i++) paths.push(await uploadPhoto(activeBooking.booking_number, 'pickup', i, puFiles[i]));
+      var r = await fetch(SB_URL + '/rest/v1/rpc/update_partner_proof', {
+        method: 'POST',
+        headers: sbHeaders(),
+        body: JSON.stringify({ p_booking_number: activeBooking.booking_number, p_otp: 'PICKUP_NO_OTP', p_stage: 'pickup', p_photos: paths, p_status: 'Vehicle Received', p_total_amount: null })
+      });
+      var out = await r.json();
+      if (!r.ok || !out || out.ok === false) throw new Error((out && out.error) || 'Could not update pickup proof.');
+      fetch(WORKER_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'pickup_proof', booking_number: activeBooking.booking_number }) }).catch(function(){});
+      document.getElementById('dStatus').textContent = 'Vehicle Received';
+      msg.style.color = '#22C55E'; msg.textContent = '4 Pickup Photos saved! Status updated to Vehicle Received.';
+      document.getElementById('waPickupCo').href = 'https://api.whatsapp.com/send?phone=918333084261&text=' + encodeURIComponent(
+        'VEHICLE PICKED UP (4 PHOTOS VERIFIED)\nBooking ID: ' + activeBooking.booking_number + '\nVehicle: ' + (activeBooking.vehicle_model || '') + '\nArea: ' + [activeBooking.pickup_area || '', activeBooking.pincode || ''].filter(Boolean).join(' - ') + '\n\nCustomer Update: Your vehicle has been picked up by the CC Motocrafts team and taken to the workshop. After inspection, you will receive a WhatsApp estimate — work and any part replacement happen strictly after your OK approval.'
+      );
+      document.getElementById('pickupShareRow').classList.remove('hidden');
+    } catch (e) {
+      btn.disabled = false; msg.style.color = '#FCA5A5'; msg.textContent = e.message || 'Pickup proof upload failed.';
+    }
+  });
+
+  document.getElementById('verifyOtpBtn').addEventListener('click', async function(){
+    if (!activeBooking) return;
+    var otp = document.getElementById('deliveryOtpInput').value.replace(/[^0-9]/g, '');
+    var msg = document.getElementById('otpMsg');
+    if (otp.length !== 4) { msg.style.color = '#FCA5A5'; msg.textContent = 'Enter exact 4-Digit Delivery OTP.'; return; }
+    msg.style.color = '#00E5FF'; msg.textContent = 'Verifying Delivery OTP...';
+    try {
+      var r = await fetch(SB_URL + '/rest/v1/rpc/verify_delivery_otp', {
+        method: 'POST',
+        headers: sbHeaders(),
         body: JSON.stringify({ p_booking_number: activeBooking.booking_number, p_otp: otp })
       });
-      var d = r.ok ? await r.json() : null;
-      if (!d || !d.ok) {
-        msg.style.color = '#FCA5A5'; msg.textContent = '❌ Invalid 4-Digit Delivery OTP. Delivery upload remains LOCKED.';
-        return;
-      }
-      verifiedDeliveryOtp = otp;
-      if (Array.isArray(d.pickup_photos) && d.pickup_photos.length) savedPickupUrls = d.pickup_photos;
-      document.getElementById('deliveryLockGate').classList.add('hidden');
-      document.getElementById('deliveryUnlockedWrap').classList.remove('hidden');
+      var out = await r.json();
+      if (!r.ok || !out || out.ok !== true) throw new Error((out && out.error) || 'Invalid 4-Digit Delivery OTP.');
+      verifiedOtp = otp;
+      document.getElementById('otpGate').classList.add('hidden');
+      document.getElementById('deliveryUnlocked').classList.remove('hidden');
     } catch (e) {
-      msg.style.color = '#FCA5A5'; msg.textContent = 'Verification failed. Retry.';
+      msg.style.color = '#FCA5A5'; msg.textContent = e.message || 'Invalid Delivery OTP.';
     }
   });
 
-  // STAGE 2 COMPLETE DELIVERY (ONLY AFTER OTP UNLOCK)
-  document.getElementById('saveDeliveryBtn').addEventListener('click', async function () {
-    if (!activeBooking || !verifiedDeliveryOtp) return;
-    var amt = Number(document.getElementById('deliveryAmount').value.replace(/[^0-9.]/g, ''));
-    var st = document.getElementById('deliveryStatus'), btn = this;
-    if (!amt || amt <= 0) { st.style.color = '#FCA5A5'; st.textContent = 'Enter Final Approved Total Amount (₹).'; return; }
-    btn.disabled = true; st.style.color = '#00E5FF'; st.textContent = 'Uploading 4 Delivery Photos & finalizing...';
+  document.getElementById('saveDeliveryBtn').addEventListener('click', async function(){
+    if (!activeBooking || !verifiedOtp) return;
+    var btn = this, msg = document.getElementById('deliveryMsg');
+    var amt = document.getElementById('billAmtInput').value.trim();
+    btn.disabled = true; msg.style.color = '#00E5FF'; msg.textContent = 'Uploading 4 delivery photos...';
     try {
-      var urls = [];
-      for (var i = 0; i < 4; i++) urls.push(await uploadPhoto(activeBooking.booking_number, 'delivery', i, deliveryBlobs[i]));
-      var r = await fetch(ACTIVE_PROJ.url + '/rest/v1/rpc/update_partner_proof', {
-        method: 'POST', headers: sbHdrs(ACTIVE_PROJ.key, { 'Content-Type': 'application/json' }),
-        body: JSON.stringify({ p_booking_number: activeBooking.booking_number, p_otp: verifiedDeliveryOtp, p_stage: 'delivery', p_photos: urls, p_status: 'Delivered', p_total_amount: amt, p_next_service_days: 60 })
+      var paths = [];
+      for (var i = 0; i < 4; i++) paths.push(await uploadPhoto(activeBooking.booking_number, 'delivery', i, dlFiles[i]));
+      var r = await fetch(SB_URL + '/rest/v1/rpc/update_partner_proof', {
+        method: 'POST',
+        headers: sbHeaders(),
+        body: JSON.stringify({ p_booking_number: activeBooking.booking_number, p_otp: verifiedOtp, p_stage: 'delivery', p_photos: paths, p_status: 'Delivered Successfully', p_total_amount: amt ? Number(amt) : null })
       });
-      var d = r.ok ? await r.json() : null;
-      if (!d || !d.ok) throw new Error((d && d.error) || 'Failed to finalize delivery');
-      var all8 = savedPickupUrls.concat(urls);
-      fetch('https://ccmotocrafts.aisupport-on.workers.dev', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'delivery_proof', booking_number: activeBooking.booking_number, total_amount: amt, status: 'Delivered', photos: all8 }) }).catch(function(){});
-      
-      var is4w = String(activeBooking.booking_number || '').indexOf('4W') !== -1;
-      var revLink = 'https://www.ccmotocrafts.in/reviews.html?id=' + encodeURIComponent(activeBooking.booking_number) + '&mode=' + (is4w ? '4w' : '2w') + '&name=' + encodeURIComponent(activeBooking.customer_name || '') + '&model=' + encodeURIComponent(activeBooking.vehicle_model || '');
-      var nl = String.fromCharCode(10);
-      var msg = [
-        'Hello ' + (activeBooking.customer_name || 'Customer') + ',',
-        'Your ' + (activeBooking.vehicle_model || 'vehicle') + ' is DELIVERED (8 Photos Verified) for Booking ' + activeBooking.booking_number + '!',
-        'Final Approved Bill: ₹' + amt + ' • 30-Day Workmanship Guarantee Active.',
-        '',
-        '--- 4 PICKUP PHOTOS (BEFORE) ---',
-        (savedPickupUrls.length ? savedPickupUrls.join(nl) : 'View in My Orders'),
-        '',
-        '--- 4 DELIVERY PHOTOS (AFTER) ---',
-        urls.join(nl),
-        '',
-        'Your vehicle has been completely delivered! Thank you for trusting CC Motocrafts. Please share your genuine feedback and 5-star rating on our website using your verified email.',
-        'Website Verified Review: ' + revLink,
-        'Google Reviews (Head Office): ' + GBP_REVIEW_LINK
-      ].join(nl);
-      var digits = String(activeBooking.customer_phone || '').replace(/[^0-9]/g, '').slice(-10);
+      var out = await r.json();
+      if (!r.ok || !out || out.ok === false) throw new Error((out && out.error) || 'Delivery confirmation failed.');
+      fetch(WORKER_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'delivery_proof', booking_number: activeBooking.booking_number, total_amount: amt || '' }) }).catch(function(){});
+      document.getElementById('dStatus').textContent = 'Delivered';
+      msg.style.color = '#22C55E'; msg.textContent = 'Delivery confirmed (8 Photos + OTP Verified)!';
       var waBtn = document.getElementById('waDeliveryNotify');
-      waBtn.href = 'https://api.whatsapp.com/send?phone=91' + digits + '&text=' + encodeURIComponent(msg);
+      var revUrl = 'https://www.ccmotocrafts.in/reviews.html?bid=' + encodeURIComponent(activeBooking.booking_number) + '&area=' + encodeURIComponent(activeBooking.pickup_area || '') + '&pin=' + encodeURIComponent(activeBooking.pincode || '') + '&model=' + encodeURIComponent(activeBooking.vehicle_model || '') + '&mode=' + encodeURIComponent(activeBooking.vehicle_mode || '2W');
+      var gbpUrl = 'https://www.google.com/search?q=CC+Motocrafts+AI+Engine+Labs+Alkapur+Township+Hyderabad+reviews';
+      waBtn.href = 'https://api.whatsapp.com/send?phone=918333084261&text=' + encodeURIComponent(
+        'DELIVERED SUCCESSFULLY (8 PHOTOS + OTP VERIFIED)\nBooking ID: ' + activeBooking.booking_number + '\nVehicle: ' + (activeBooking.vehicle_model || '') + (amt ? ('\nTotal Bill Amount: INR ' + amt) : '') + '\n\nVerified Website Review Link: ' + revUrl + '\nGoogle Review Link: ' + gbpUrl
+      );
       waBtn.classList.remove('hidden');
-      st.style.color = '#86EFAC'; st.textContent = '✓ Delivered (8 Photos Verified)! Bill ₹' + amt + ' & anti-bot review link ready.';
-    } catch (e) { st.style.color = '#FCA5A5'; st.textContent = e.message; btn.disabled = false; }
+    } catch (e) {
+      btn.disabled = false; msg.style.color = '#FCA5A5'; msg.textContent = e.message || 'Delivery confirmation failed.';
+    }
   });
 
-  var q = new URLSearchParams(location.search);
+  document.getElementById('loadBtn').addEventListener('click', function(){
+    loadDispatch(document.getElementById('bidInput').value, document.getElementById('tokInput').value);
+  });
+
+  var q = new URLSearchParams(window.location.search);
   var initId = (q.get('id') || q.get('dispatch') || '').trim().toUpperCase();
-  if (initId) loadJob(initId);
+  var initTok = (q.get('token') || '').trim();
+  if (initId) document.getElementById('bidInput').value = initId;
+  if (initTok) document.getElementById('tokInput').value = initTok;
+  if (initId && initTok) loadDispatch(initId, initTok);
 })();
 </script>
 </body>

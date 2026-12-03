@@ -25,6 +25,7 @@ window.CC_ADS_CONFIG = {
   GA4_ID: '', // Optional: paste G-XXXXXXXXXX once created
   CONVERSION_LABEL: '5Aa6CO-tyr8dEJHh6qtE',
   BOOKING_API_URL: 'https://ccmotocrafts.aisupport-on.workers.dev',
+  GBP_REVIEW_URL: 'https://www.google.com/search?q=CC+Motocrafts+AI+Engine+Labs+Alkapur+Township+Hyderabad+reviews',
   INTERNAL_TEST_PHONES: ['8333084261', '8096539982'], // Owner & internal test numbers never fire paid conversions
 
   isStaffBypass: function (phone) {

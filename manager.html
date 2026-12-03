@@ -105,7 +105,7 @@ input, select { width:100%; background:#0A101D; color:#fff; border:1px solid rgb
         return '<option value="' + esc(p.partner_code) + '"' + (b.assigned_partner_code === p.partner_code ? ' selected' : '') + '>' + esc(p.garage_name) + ' (' + esc(p.target_share_pct) + '% quota — ' + esc(p.assigned_count) + ' jobs)</option>';
       }).join('');
       var pLink = 'https://www.ccmotocrafts.in/partner-proof.html?id=' + encodeURIComponent(b.booking_number) + '&token=' + encodeURIComponent(b.dispatch_token || '');
-      var shareTxt = 'CC Motocrafts Internal Dispatch (' + bDiv + ')\nBooking ID: ' + b.booking_number + '\nCustomer: ' + b.customer_name + ' (+91 ' + digits + ')\nVehicle: ' + b.vehicle_model + '\nArea: ' + (b.pickup_area || '') + ' (' + (b.pincode || '') + ')\nPartner Proof Link: ' + pLink;
+      var shareTxt = 'CC Motocrafts Partner Dispatch (' + bDiv + ')\nBooking ID: ' + b.booking_number + '\nVehicle: ' + (b.vehicle_model || '—') + '\nProblem / Service: ' + [b.service_selected || '', b.problem_notes || ''].filter(Boolean).join(' - ') + '\nNearby Area / PIN: ' + [b.pickup_area || '', b.pincode || ''].filter(Boolean).join(' - ') + '\nDispatch Proof Link: ' + pLink;
       return '<div class="card">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">' +
         '<strong>' + esc(b.booking_number) + ' • ' + esc(bDiv) + ' • ' + esc(b.vehicle_model) + '</strong>' +

@@ -1,5 +1,5 @@
-// CC Motocrafts AI Engine Labs — Fast <1s Shell Cache Service Worker (v74)
-const CACHE_NAME = 'cc-motocrafts-v74';
+// CC Motocrafts AI Engine Labs — Fast <1s Shell Cache Service Worker (v76)
+const CACHE_NAME = 'cc-motocrafts-v76';
 const SHELL_ASSETS = [
   '/',
   '/index.html',

@@ -2,7 +2,7 @@
 window.CC_PIN_CONFIG = {
   VIP_FREE: {
     '500089': 'Manikonda / Alkapur Township / Puppalguda',
-    '500086': 'Kali Mandir / Bandlaguda Jagir / Kismatpur',
+    '500086': 'Kali Mandir / Bandlaguda Jagir / Kismatpur / Hydershakote',
     '500091': 'Langar Houz / Golconda',
     '500048': 'Attapur / Upperpally / Rajendranagar',
     '500075': 'Kokapet / Narsingi / Gandipet',

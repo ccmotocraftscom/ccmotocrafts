@@ -1,35 +1,48 @@
-const CACHE_NAME = 'cc-motocrafts-unified-v54';
-const CORE = [
-  './',
-  './index.html',
-  './thank-you.html',
-  './ads-config.js',
-  './logo-2w.webp',
-  './logo-4w.webp',
-  './manifest.json'
+// CC Motocrafts AI Engine Labs — Fast <1s Shell Cache Service Worker (v74)
+const CACHE_NAME = 'cc-motocrafts-v74';
+const SHELL_ASSETS = [
+  '/',
+  '/index.html',
+  '/ads-config.js',
+  '/pincodes-config.js',
+  '/reviews.html',
+  '/orders.html',
+  '/partner-proof.html',
+  '/manifest.json',
+  '/icon-192.png'
 ];
-self.addEventListener('install', e => {
-  self.skipWaiting();
-  e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(CORE).catch(() => {})));
-});
-self.addEventListener('activate', e => {
-  e.waitUntil(
-    caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))))
-      .then(() => self.clients.claim())
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL_ASSETS).catch(() => {}))
   );
+  self.skipWaiting();
 });
-self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET') return;
-  const url = new URL(e.request.url);
-  if (url.origin !== location.origin) return;
-  if (url.pathname.endsWith('partner-proof.html')) return;
-  e.respondWith(
-    fetch(e.request).then(res => {
-      if (res && res.status === 200) {
-        const clone = res.clone();
-        caches.open(CACHE_NAME).then(c => c.put(e.request, clone)).catch(() => {});
-      }
-      return res;
-    }).catch(() => caches.match(e.request))
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) => Promise.all(
+      keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
+    ))
+  );
+  self.clients.claim();
+});
+
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+  event.respondWith(
+    caches.match(req).then((cached) => {
+      const net = fetch(req).then((resp) => {
+        if (resp && resp.ok && resp.type === 'basic') {
+          const clone = resp.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(req, clone)).catch(() => {});
+        }
+        return resp;
+      }).catch(() => cached);
+      return cached || net;
+    })
   );
 });

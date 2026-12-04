@@ -4,35 +4,37 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow">
-<title>Partner Dispatch &amp; Strict 2-Stage OTP Proof | CC Motocrafts</title>
+<title>Partner Dispatch &amp; 2-Stage OTP Handover | CC Motocrafts</title>
 <style>
-  :root { --bg:#080B12; --card:#101624; --border:rgba(255,255,255,.12); --text:#F1F5F9; --muted:#9AA8BE; --cyan:#00E5FF; --gold:#F59E0B; --green:#22C55E; --red:#EF4444; }
+  :root { --bg:#080B12; --card:#101624; --border:rgba(255,255,255,.14); --text:#F1F5F9; --muted:#9AA8BE; --cyan:#00E5FF; --gold:#F59E0B; --green:#22C55E; --red:#EF4444; }
   * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; padding:16px; }
-  .wrap { max-width:720px; margin:0 auto; }
+  body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; padding:14px; }
+  .wrap { max-width:740px; margin:0 auto; }
   .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:18px; margin-bottom:14px; }
   h1 { font-size:20px; color:var(--cyan); margin-bottom:6px; }
   h2 { font-size:16px; margin-bottom:10px; }
   .badge { display:inline-block; padding:4px 10px; border-radius:99px; font-size:11px; font-weight:800; background:rgba(0,229,255,.14); color:var(--cyan); margin-bottom:10px; }
-  .privacy-note { background:rgba(34,197,94,.1); border:1px solid rgba(34,197,94,.3); color:#BBF7D0; padding:9px 12px; border-radius:10px; font-size:12px; margin-bottom:12px; }
   .info-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; margin:10px 0 12px; }
   .info-cell { background:rgba(255,255,255,.04); border:1px solid var(--border); border-radius:10px; padding:10px; }
   .info-cell small { display:block; color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.04em; }
-  .info-cell strong { font-size:13.5px; color:#fff; word-break:break-word; }
+  .info-cell strong { font-size:14px; color:#fff; word-break:break-word; }
   .row { display:flex; gap:9px; flex-wrap:wrap; margin-top:10px; }
-  .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:11px 14px; border-radius:10px; font-weight:800; font-size:13px; border:none; cursor:pointer; text-decoration:none; min-height:44px; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:11px 14px; border-radius:10px; font-weight:800; font-size:13.5px; border:none; cursor:pointer; text-decoration:none; min-height:44px; }
   .btn-cyan { background:var(--cyan); color:#04111D; }
   .btn-gold { background:var(--gold); color:#111827; }
   .btn-green { background:#16A34A; color:#fff; }
   .btn-outline { background:rgba(255,255,255,.06); color:#fff; border:1px solid var(--border); }
   .btn:disabled { opacity:.45; cursor:not-allowed; }
-  input[type="text"], input[type="tel"], input[type="number"] { width:100%; background:#0B111E; color:#fff; border:1px solid var(--border); border-radius:10px; padding:11px 12px; font-size:14px; }
+  input[type="text"], input[type="tel"], input[type="number"] { width:100%; background:#0B111E; color:#fff; border:1px solid var(--border); border-radius:10px; padding:11px 12px; font-size:14px; min-height:44px; }
   .slot-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:12px 0; }
   .slot { background:rgba(255,255,255,.03); border:1px dashed rgba(255,255,255,.22); border-radius:12px; padding:10px; text-align:center; }
   .slot label { display:block; font-size:12px; font-weight:700; margin-bottom:6px; color:#E2E8F0; }
   .slot input[type="file"] { width:100%; font-size:11.5px; color:var(--muted); }
   .slot img { width:100%; height:96px; object-fit:cover; border-radius:8px; margin-top:8px; display:none; }
   .lock-note { background:rgba(245,158,11,.12); border:1px solid rgba(245,158,11,.35); color:#FDE68A; padding:10px 12px; border-radius:10px; font-size:12.5px; margin-bottom:10px; }
+  .update-box { background:rgba(34,197,94,.12); border:1px solid rgba(34,197,94,.35); color:#BBF7D0; padding:11px 13px; border-radius:10px; font-size:12.5px; margin-top:10px; }
+  .check-box { display:flex; align-items:flex-start; gap:10px; background:rgba(0,229,255,.08); border:1px solid rgba(0,229,255,.32); border-radius:10px; padding:11px 12px; margin:10px 0; cursor:pointer; }
+  .check-box input[type="checkbox"] { -webkit-appearance:checkbox !important; appearance:checkbox !important; width:22px !important; height:22px !important; min-width:22px; accent-color:#00E5FF; margin-top:2px; cursor:pointer; }
   .msg { margin-top:10px; font-size:13px; font-weight:700; min-height:20px; }
   .hidden { display:none !important; }
 </style>
@@ -40,63 +42,76 @@
 <body>
 <div class="wrap">
   <div class="card">
-    <span class="badge">CC MOTOCRAFTS • PARTNER DISPATCH DESK</span>
-    <h1>CC Motocrafts — Partner Dispatch &amp; 2-Stage OTP Proof</h1>
-    <p style="font-size:12px;color:#9AA8BE;">Stage 1 Pickup: Upload 4 Pickup Photos (NO OTP required). Stage 2 Delivery: LOCKED until the 4-Digit Delivery OTP is verified after test drive &amp; bill clearance.</p>
+    <span class="badge">CC MOTOCRAFTS • PARTNER DISPATCH &amp; HANDOVER</span>
+    <h1>Partner Dispatch Link — 2-Stage OTP &amp; 8-Photo Handover</h1>
+    <p style="font-size:12.5px;color:#9AA8BE;">Step 1: Call customer for exact live pickup location → Capture 4 Pickup Photos + verify 4-Digit Pickup OTP. Step 2: Confirm Old Parts Return + 4 Delivery Photos + Final Paid Bill + 4-Digit Delivery OTP → Auto-send Customer Review Link.</p>
   </div>
 
   <div class="card" id="lookupCard">
-    <h2>1. Vehicle &amp; Nearby Area Dispatch Card</h2>
-    <div class="privacy-note">🔒 <strong>Privacy Protected Dispatch:</strong> Customer phone number is kept confidential at CC Motocrafts Head Office. Only Vehicle, Problem, and Nearby Area/PIN are shown here. For pickup coordination, call CC Motocrafts Control (+91 8333084261).</div>
+    <h2>1. Instant Customer &amp; Vehicle Dispatch Details</h2>
     <div id="manualLookup" class="row" style="margin-bottom:10px;">
       <input id="bidInput" type="text" placeholder="Booking ID (e.g. CCM-2W-1234)" style="flex:1;">
       <input id="tokInput" type="text" placeholder="Dispatch Token" style="flex:1;">
-      <button type="button" id="loadBtn" class="btn btn-cyan">Load Job</button>
+      <button type="button" id="loadBtn" class="btn btn-cyan">Load Dispatch</button>
     </div>
     <div id="loadMsg" class="msg"></div>
     <div id="dispatchDetails" class="hidden">
       <div class="info-grid">
-        <div class="info-cell"><small>Booking ID</small><strong id="dId">—</strong></div>
-        <div class="info-cell"><small>Status</small><strong id="dStatus">—</strong></div>
-        <div class="info-cell"><small>Vehicle Model</small><strong id="dModel">—</strong></div>
-        <div class="info-cell"><small>Problem / Service</small><strong id="dService">—</strong></div>
-        <div class="info-cell"><small>Nearby Area / PIN</small><strong id="dArea">—</strong></div>
+        <div class="info-cell"><small>1. Customer Name</small><strong id="dName">—</strong></div>
+        <div class="info-cell"><small>2. Customer Mobile</small><strong id="dPhone">—</strong></div>
+        <div class="info-cell"><small>3. Vehicle Name / Model</small><strong id="dModel">—</strong></div>
+        <div class="info-cell"><small>4. Problem / Service</small><strong id="dService">—</strong></div>
+        <div class="info-cell"><small>Booking ID &amp; Status</small><strong id="dIdStatus">—</strong></div>
+        <div class="info-cell"><small>VIP Area / PIN</small><strong id="dArea">—</strong></div>
       </div>
       <div class="row">
-        <a href="tel:+918333084261" class="btn btn-outline">📞 Call CC Motocrafts Control (+91 8333084261)</a>
-        <a id="waCtrlBtn" href="#" target="_blank" rel="noopener" class="btn btn-green">📲 Coordinate Pickup with Control Desk</a>
+        <a id="callCustBtn" href="#" class="btn btn-cyan">📞 Call Customer (Get Live Location)</a>
+        <a id="waLocBtn" href="#" target="_blank" rel="noopener" class="btn btn-green">📍 Request Live Location on WhatsApp</a>
+        <a href="tel:+918333084261" class="btn btn-outline">🏢 Call Control Desk</a>
       </div>
     </div>
   </div>
 
   <div class="card hidden" id="stage1Card">
-    <h2>2. Stage 1 — Mandatory 4 Pickup Photos (No OTP Required)</h2>
+    <h2>2. Stage 1 — Pickup: 4 Mandatory Photos + 4-Digit Pickup OTP</h2>
     <div class="slot-grid">
       <div class="slot"><label>Front + Number Plate</label><input type="file" accept="image/*" capture="environment" class="pu-file" data-idx="0"><img id="puPrev0" alt=""></div>
       <div class="slot"><label>Back / Rear Side</label><input type="file" accept="image/*" capture="environment" class="pu-file" data-idx="1"><img id="puPrev1" alt=""></div>
       <div class="slot"><label>Left Side</label><input type="file" accept="image/*" capture="environment" class="pu-file" data-idx="2"><img id="puPrev2" alt=""></div>
-      <div class="slot"><label>Right Side / Odometer</label><input type="file" accept="image/*" capture="environment" class="pu-file" data-idx="3"><img id="puPrev3" alt=""></div>
+      <div class="slot"><label>Right Side + Odometer</label><input type="file" accept="image/*" capture="environment" class="pu-file" data-idx="3"><img id="puPrev3" alt=""></div>
     </div>
     <div class="row">
-      <button type="button" id="savePickupBtn" class="btn btn-gold" disabled>Mark "Vehicle Received" (4 Pickup Photos)</button>
+      <input id="pickupOtpInput" type="tel" inputmode="numeric" maxlength="4" placeholder="Enter Customer's 4-Digit Pickup OTP *" style="flex:1;">
+      <button type="button" id="savePickupBtn" class="btn btn-gold" disabled>Verify Pickup OTP &amp; Save 4 Photos</button>
     </div>
     <div id="pickupMsg" class="msg"></div>
-    <div id="pickupShareRow" class="row hidden">
-      <a id="waPickupCo" href="#" target="_blank" rel="noopener" class="btn btn-green">📲 Send 4 Pickup Photos to CC Motocrafts Control</a>
+    <div id="pickupSuccessBox" class="hidden">
+      <div class="update-box">
+        <strong>Customer Pickup Update Ready:</strong><br>
+        "Our team has collected your vehicle with 4-side &amp; odometer photo proof and brought it to our workshop. We will perform a full OBD &amp; mechanical checkup and share photos/videos with exact part &amp; service details on WhatsApp. Nothing will be replaced or billed without your approval."
+      </div>
+      <div class="row">
+        <a id="waPickupCust" href="#" target="_blank" rel="noopener" class="btn btn-green">📲 Send Pickup Proof &amp; Update to Customer</a>
+        <a id="waPickupCo" href="#" target="_blank" rel="noopener" class="btn btn-outline">🏢 Notify Control Desk</a>
+      </div>
     </div>
   </div>
 
   <div class="card hidden" id="stage2Card">
-    <h2>3. Stage 2 — 4-Digit Delivery OTP &amp; 4 Delivery Photos</h2>
+    <h2>3. Stage 2 — Delivery: Old Parts Return + 4 Photos + Bill + Delivery OTP</h2>
     <div id="otpGate">
-      <div class="lock-note">🔒 4 Delivery Photos &amp; "Complete Delivery" are LOCKED. After test drive &amp; bill clearance, enter the 4-Digit Delivery OTP to unlock delivery confirmation.</div>
+      <div class="lock-note">🔒 Delivery completion is locked until the customer shares their 4-Digit Delivery OTP after test drive &amp; bill clearance.</div>
       <div class="row">
-        <input id="deliveryOtpInput" type="tel" inputmode="numeric" maxlength="4" placeholder="Enter 4-Digit Delivery OTP" style="flex:1;">
-        <button type="button" id="verifyOtpBtn" class="btn btn-cyan">Unlock Delivery</button>
+        <input id="deliveryOtpInput" type="tel" inputmode="numeric" maxlength="4" placeholder="Enter Customer's 4-Digit Delivery OTP" style="flex:1;">
+        <button type="button" id="verifyOtpBtn" class="btn btn-cyan">Verify Delivery OTP</button>
       </div>
       <div id="otpMsg" class="msg"></div>
     </div>
     <div id="deliveryUnlocked" class="hidden">
+      <label class="check-box">
+        <input id="oldPartsCheck" type="checkbox">
+        <span style="font-size:13px;color:#E2E8F0;"><strong>Old / Replaced Parts Returned to Customer:</strong> Confirmed that all replaced old parts have been returned to the customer along with sealed OEM part proof as per CC Motocrafts policy.</span>
+      </label>
       <div class="slot-grid">
         <div class="slot"><label>Delivery Front View</label><input type="file" accept="image/*" capture="environment" class="dl-file" data-idx="0"><img id="dlPrev0" alt=""></div>
         <div class="slot"><label>Delivery Back View</label><input type="file" accept="image/*" capture="environment" class="dl-file" data-idx="1"><img id="dlPrev1" alt=""></div>
@@ -104,13 +119,22 @@
         <div class="slot"><label>Delivery Right / Clean Check</label><input type="file" accept="image/*" capture="environment" class="dl-file" data-idx="3"><img id="dlPrev3" alt=""></div>
       </div>
       <div class="row" style="margin-bottom:8px;">
-        <input id="billAmtInput" type="number" min="0" placeholder="Final Bill Amount (INR, optional)" style="flex:1;">
+        <input id="billAmtInput" type="number" min="1" placeholder="Final Paid Total Bill Amount (INR) *" style="flex:1;">
       </div>
       <div class="row">
-        <button type="button" id="saveDeliveryBtn" class="btn btn-cyan" disabled>Confirm Delivery (Sync Supabase &amp; Sheet)</button>
+        <button type="button" id="saveDeliveryBtn" class="btn btn-cyan" disabled>Complete Delivery &amp; Trigger Auto Review Link</button>
       </div>
       <div id="deliveryMsg" class="msg"></div>
-      <a id="waDeliveryNotify" href="#" target="_blank" rel="noopener" class="btn btn-green hidden" style="margin-top:9px;">📲 Send Delivery Confirmation to CC Motocrafts Control</a>
+      <div id="deliverySuccessBox" class="hidden">
+        <div class="update-box">
+          ✅ <strong>Delivery Completed (8 Photos + Old Parts Return + OTP Verified)!</strong><br>
+          Auto-review email dispatched (if customer email was provided). Share the 1-tap pre-filled review link below:
+        </div>
+        <div class="row">
+          <a id="directReviewBtn" href="#" target="_blank" rel="noopener" class="btn btn-gold">⭐ Open 1-Tap Pre-Filled Customer Review Link</a>
+          <a id="waDeliveryCust" href="#" target="_blank" rel="noopener" class="btn btn-green">📲 Send Delivery Proof + Review Link to Customer</a>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -121,8 +145,7 @@
   var SB_KEY = 'sb_publishable_4s_UdA1rJTrF5aeCh__wCg_XZCyh1_I';
   var WORKER_URL = 'https://ccmotocrafts.aisupport-on.workers.dev';
   var activeBooking = null;
-  var activeToken = '';
-  var verifiedOtp = '';
+  var verifiedDelOtp = '';
   var puFiles = [null, null, null, null];
   var dlFiles = [null, null, null, null];
 
@@ -164,6 +187,17 @@
     return path;
   }
 
+  function refreshPickupBtn() {
+    var otp = (document.getElementById('pickupOtpInput').value || '').replace(/[^0-9]/g, '');
+    document.getElementById('savePickupBtn').disabled = !(puFiles.every(Boolean) && otp.length === 4);
+  }
+
+  function refreshDeliveryBtn() {
+    var oldOk = document.getElementById('oldPartsCheck').checked;
+    var amt = Number(document.getElementById('billAmtInput').value || 0);
+    document.getElementById('saveDeliveryBtn').disabled = !(dlFiles.every(Boolean) && oldOk && amt > 0);
+  }
+
   async function loadDispatch(bid, tok) {
     var msg = document.getElementById('loadMsg');
     bid = String(bid || '').trim().toUpperCase();
@@ -181,25 +215,23 @@
         throw new Error((rec && rec.error) || 'Invalid or unauthorized dispatch link.');
       }
       activeBooking = rec;
-      activeToken = tok;
-      document.getElementById('dId').textContent = rec.booking_number;
-      document.getElementById('dStatus').textContent = rec.status || 'Booking Confirmed';
+      var digits = String(rec.customer_phone || '').replace(/[^0-9]/g, '').slice(-10);
+      document.getElementById('dName').textContent = rec.customer_name || 'Customer';
+      document.getElementById('dPhone').textContent = digits ? ('+91 ' + digits) : '—';
       document.getElementById('dModel').textContent = rec.vehicle_model || '—';
       document.getElementById('dService').textContent = [rec.service_selected || '', rec.problem_notes || ''].filter(Boolean).join(' • ') || '—';
-      document.getElementById('dArea').textContent = [rec.pickup_area || '', rec.pincode || '', rec.pickup_charge_summary || ''].filter(Boolean).join(' • ') || '—';
-      var ctrlTxt = [
-        'CC Motocrafts Partner Dispatch Update',
-        'Booking ID: ' + rec.booking_number,
-        'Vehicle: ' + (rec.vehicle_model || '—'),
-        'Problem: ' + (rec.service_selected || '—'),
-        'Nearby Area/PIN: ' + [rec.pickup_area || '', rec.pincode || ''].filter(Boolean).join(' - '),
-        'Please coordinate pickup confirmation with Head Office.'
-      ].join('\n');
-      document.getElementById('waCtrlBtn').href = 'https://api.whatsapp.com/send?phone=918333084261&text=' + encodeURIComponent(ctrlTxt);
+      document.getElementById('dIdStatus').textContent = rec.booking_number + ' • ' + (rec.status || 'Booking Confirmed');
+      document.getElementById('dArea').textContent = [rec.pickup_area || '', rec.pincode || ''].filter(Boolean).join(' — ') || '—';
+      if (digits) {
+        document.getElementById('callCustBtn').href = 'tel:+91' + digits;
+        document.getElementById('waLocBtn').href = 'https://api.whatsapp.com/send?phone=91' + digits + '&text=' + encodeURIComponent(
+          'Hello ' + (rec.customer_name || 'Sir/Madam') + ', this is CC Motocrafts pickup executive for Booking ' + rec.booking_number + ' (' + (rec.vehicle_model || 'vehicle') + '). Please share your exact live pickup location pin here.'
+        );
+      }
       document.getElementById('dispatchDetails').classList.remove('hidden');
       document.getElementById('stage1Card').classList.remove('hidden');
       document.getElementById('stage2Card').classList.remove('hidden');
-      msg.style.color = '#22C55E'; msg.textContent = 'Dispatch job verified and loaded.';
+      msg.style.color = '#22C55E'; msg.textContent = 'Dispatch job loaded. Call customer for live location.';
     } catch (e) {
       msg.style.color = '#FCA5A5'; msg.textContent = e.message || 'Unable to load dispatch job.';
     }
@@ -211,9 +243,10 @@
       puFiles[idx] = inp.files[0] || null;
       var img = document.getElementById('puPrev' + idx);
       if (puFiles[idx]) { img.src = URL.createObjectURL(puFiles[idx]); img.style.display = 'block'; }
-      document.getElementById('savePickupBtn').disabled = !puFiles.every(Boolean);
+      refreshPickupBtn();
     });
   });
+  document.getElementById('pickupOtpInput').addEventListener('input', refreshPickupBtn);
 
   document.querySelectorAll('.dl-file').forEach(function(inp){
     inp.addEventListener('change', function(){
@@ -221,33 +254,48 @@
       dlFiles[idx] = inp.files[0] || null;
       var img = document.getElementById('dlPrev' + idx);
       if (dlFiles[idx]) { img.src = URL.createObjectURL(dlFiles[idx]); img.style.display = 'block'; }
-      document.getElementById('saveDeliveryBtn').disabled = !dlFiles.every(Boolean);
+      refreshDeliveryBtn();
     });
   });
+  document.getElementById('oldPartsCheck').addEventListener('change', refreshDeliveryBtn);
+  document.getElementById('billAmtInput').addEventListener('input', refreshDeliveryBtn);
 
   document.getElementById('savePickupBtn').addEventListener('click', async function(){
     if (!activeBooking) return;
     var btn = this, msg = document.getElementById('pickupMsg');
-    btn.disabled = true; msg.style.color = '#00E5FF'; msg.textContent = 'Uploading 4 pickup photos...';
+    var pOtp = document.getElementById('pickupOtpInput').value.replace(/[^0-9]/g, '');
+    if (pOtp.length !== 4) { msg.style.color = '#FCA5A5'; msg.textContent = 'Enter exact 4-Digit Pickup OTP.'; return; }
+    btn.disabled = true; msg.style.color = '#00E5FF'; msg.textContent = 'Verifying Pickup OTP & uploading 4 photos...';
     try {
       var paths = [];
       for (var i = 0; i < 4; i++) paths.push(await uploadPhoto(activeBooking.booking_number, 'pickup', i, puFiles[i]));
-      var r = await fetch(SB_URL + '/rest/v1/rpc/update_partner_proof', {
+      var r = await fetch(SB_URL + '/rest/v1/rpc/update_partner_proof_v74', {
         method: 'POST',
         headers: sbHeaders(),
-        body: JSON.stringify({ p_booking_number: activeBooking.booking_number, p_otp: 'PICKUP_NO_OTP', p_stage: 'pickup', p_photos: paths, p_status: 'Vehicle Received', p_total_amount: null })
+        body: JSON.stringify({
+          p_booking_number: activeBooking.booking_number,
+          p_otp: pOtp,
+          p_stage: 'pickup',
+          p_photos: paths,
+          p_status: 'Vehicle Picked Up',
+          p_total_amount: null,
+          p_old_parts_returned: false
+        })
       });
       var out = await r.json();
-      if (!r.ok || !out || out.ok === false) throw new Error((out && out.error) || 'Could not update pickup proof.');
+      if (!r.ok || !out || out.ok === false) throw new Error((out && out.error) || 'Pickup OTP verification or save failed.');
       fetch(WORKER_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'pickup_proof', booking_number: activeBooking.booking_number }) }).catch(function(){});
-      document.getElementById('dStatus').textContent = 'Vehicle Received';
-      msg.style.color = '#22C55E'; msg.textContent = '4 Pickup Photos saved! Status updated to Vehicle Received.';
-      document.getElementById('waPickupCo').href = 'https://api.whatsapp.com/send?phone=918333084261&text=' + encodeURIComponent(
-        'VEHICLE PICKED UP (4 PHOTOS VERIFIED)\nBooking ID: ' + activeBooking.booking_number + '\nVehicle: ' + (activeBooking.vehicle_model || '') + '\nArea: ' + [activeBooking.pickup_area || '', activeBooking.pincode || ''].filter(Boolean).join(' - ') + '\n\nCustomer Update: Your vehicle has been picked up by the CC Motocrafts team and taken to the workshop. After inspection, you will receive a WhatsApp estimate — work and any part replacement happen strictly after your OK approval.'
-      );
-      document.getElementById('pickupShareRow').classList.remove('hidden');
+      document.getElementById('dIdStatus').textContent = activeBooking.booking_number + ' • Vehicle Picked Up';
+      msg.style.color = '#22C55E'; msg.textContent = '4 Pickup Photos + Pickup OTP verified!';
+      var custUpdate = 'Hello ' + (activeBooking.customer_name || 'Sir/Madam') + ',\n\n' +
+        'Booking ID: ' + activeBooking.booking_number + ' (' + (activeBooking.vehicle_model || 'Vehicle') + ')\n' +
+        'Our team has collected your vehicle with 4-side & odometer photo proof and brought it to our workshop. We will perform a full OBD & mechanical checkup and share photos/videos with exact part & service details on WhatsApp. Nothing will be replaced or billed without your approval.\n\n— CC Motocrafts (+91 8333084261)';
+      var digits = String(activeBooking.customer_phone || '').replace(/[^0-9]/g, '').slice(-10);
+      document.getElementById('waPickupCust').href = 'https://api.whatsapp.com/send?phone=91' + digits + '&text=' + encodeURIComponent(custUpdate);
+      document.getElementById('waPickupCo').href = 'https://api.whatsapp.com/send?phone=918333084261&text=' + encodeURIComponent('VEHICLE PICKED UP (4 PHOTOS + OTP VERIFIED): ' + activeBooking.booking_number + ' | ' + (activeBooking.vehicle_model || ''));
+      document.getElementById('pickupSuccessBox').classList.remove('hidden');
     } catch (e) {
-      btn.disabled = false; msg.style.color = '#FCA5A5'; msg.textContent = e.message || 'Pickup proof upload failed.';
+      btn.disabled = false; msg.style.color = '#FCA5A5'; msg.textContent = e.message || 'Pickup proof failed.';
     }
   });
 
@@ -265,7 +313,7 @@
       });
       var out = await r.json();
       if (!r.ok || !out || out.ok !== true) throw new Error((out && out.error) || 'Invalid 4-Digit Delivery OTP.');
-      verifiedOtp = otp;
+      verifiedDelOtp = otp;
       document.getElementById('otpGate').classList.add('hidden');
       document.getElementById('deliveryUnlocked').classList.remove('hidden');
     } catch (e) {
@@ -274,30 +322,65 @@
   });
 
   document.getElementById('saveDeliveryBtn').addEventListener('click', async function(){
-    if (!activeBooking || !verifiedOtp) return;
+    if (!activeBooking || !verifiedDelOtp) return;
     var btn = this, msg = document.getElementById('deliveryMsg');
     var amt = document.getElementById('billAmtInput').value.trim();
-    btn.disabled = true; msg.style.color = '#00E5FF'; msg.textContent = 'Uploading 4 delivery photos...';
+    var oldOk = document.getElementById('oldPartsCheck').checked;
+    if (!oldOk) { msg.style.color = '#FCA5A5'; msg.textContent = 'Please tick the Old/Replaced Parts Return confirmation checkbox.'; return; }
+    if (!amt || Number(amt) <= 0) { msg.style.color = '#FCA5A5'; msg.textContent = 'Please enter the final paid total bill amount (INR).'; return; }
+    btn.disabled = true; msg.style.color = '#00E5FF'; msg.textContent = 'Uploading 4 delivery photos & completing delivery...';
     try {
       var paths = [];
       for (var i = 0; i < 4; i++) paths.push(await uploadPhoto(activeBooking.booking_number, 'delivery', i, dlFiles[i]));
-      var r = await fetch(SB_URL + '/rest/v1/rpc/update_partner_proof', {
+      var r = await fetch(SB_URL + '/rest/v1/rpc/update_partner_proof_v74', {
         method: 'POST',
         headers: sbHeaders(),
-        body: JSON.stringify({ p_booking_number: activeBooking.booking_number, p_otp: verifiedOtp, p_stage: 'delivery', p_photos: paths, p_status: 'Delivered Successfully', p_total_amount: amt ? Number(amt) : null })
+        body: JSON.stringify({
+          p_booking_number: activeBooking.booking_number,
+          p_otp: verifiedDelOtp,
+          p_stage: 'delivery',
+          p_photos: paths,
+          p_status: 'Delivered Successfully',
+          p_total_amount: Number(amt),
+          p_old_parts_returned: true
+        })
       });
       var out = await r.json();
       if (!r.ok || !out || out.ok === false) throw new Error((out && out.error) || 'Delivery confirmation failed.');
-      fetch(WORKER_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'delivery_proof', booking_number: activeBooking.booking_number, total_amount: amt || '' }) }).catch(function(){});
-      document.getElementById('dStatus').textContent = 'Delivered';
-      msg.style.color = '#22C55E'; msg.textContent = 'Delivery confirmed (8 Photos + OTP Verified)!';
-      var waBtn = document.getElementById('waDeliveryNotify');
-      var revUrl = 'https://www.ccmotocrafts.in/reviews.html?bid=' + encodeURIComponent(activeBooking.booking_number) + '&area=' + encodeURIComponent(activeBooking.pickup_area || '') + '&pin=' + encodeURIComponent(activeBooking.pincode || '') + '&model=' + encodeURIComponent(activeBooking.vehicle_model || '') + '&mode=' + encodeURIComponent(activeBooking.vehicle_mode || '2W');
-      var gbpUrl = 'https://www.google.com/search?q=CC+Motocrafts+AI+Engine+Labs+Alkapur+Township+Hyderabad+reviews';
-      waBtn.href = 'https://api.whatsapp.com/send?phone=918333084261&text=' + encodeURIComponent(
-        'DELIVERED SUCCESSFULLY (8 PHOTOS + OTP VERIFIED)\nBooking ID: ' + activeBooking.booking_number + '\nVehicle: ' + (activeBooking.vehicle_model || '') + (amt ? ('\nTotal Bill Amount: INR ' + amt) : '') + '\n\nVerified Website Review Link: ' + revUrl + '\nGoogle Review Link: ' + gbpUrl
+
+      var revUrl = 'https://www.ccmotocrafts.in/reviews.html?bid=' + encodeURIComponent(activeBooking.booking_number) +
+        '&area=' + encodeURIComponent(activeBooking.pickup_area || '') +
+        '&pin=' + encodeURIComponent(activeBooking.pincode || '') +
+        '&model=' + encodeURIComponent(activeBooking.vehicle_model || '') +
+        '&mode=' + encodeURIComponent(activeBooking.vehicle_mode || '2W');
+
+      // Sync delivery + auto-send pre-filled review email via Apps Script
+      fetch(WORKER_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'delivery_proof',
+          booking_number: activeBooking.booking_number,
+          total_amount: amt,
+          old_parts_returned: true,
+          customer_name: activeBooking.customer_name || 'Customer',
+          customer_email: activeBooking.customer_email || '',
+          vehicle_model: activeBooking.vehicle_model || '',
+          review_url: revUrl
+        })
+      }).catch(function(){});
+
+      document.getElementById('dIdStatus').textContent = activeBooking.booking_number + ' • Delivered Successfully';
+      msg.style.color = '#22C55E'; msg.textContent = 'Delivery confirmed! Auto-review link ready below.';
+      document.getElementById('directReviewBtn').href = revUrl;
+      var digits = String(activeBooking.customer_phone || '').replace(/[^0-9]/g, '').slice(-10);
+      document.getElementById('waDeliveryCust').href = 'https://api.whatsapp.com/send?phone=91' + digits + '&text=' + encodeURIComponent(
+        'Hello ' + (activeBooking.customer_name || 'Sir/Madam') + ',\n\n' +
+        'Your ' + (activeBooking.vehicle_model || 'vehicle') + ' has been DELIVERED SUCCESSFULLY (Booking ' + activeBooking.booking_number + ') with 8-photo proof, old parts returned, and Delivery OTP verified.\n' +
+        'Final Paid Bill: INR ' + amt + '\n\n' +
+        'Tap your 1-tap pre-filled review link (takes 10 seconds):\n' + revUrl + '\n\n— CC Motocrafts (+91 8333084261)'
       );
-      waBtn.classList.remove('hidden');
+      document.getElementById('deliverySuccessBox').classList.remove('hidden');
     } catch (e) {
       btn.disabled = false; msg.style.color = '#FCA5A5'; msg.textContent = e.message || 'Delivery confirmation failed.';
     }

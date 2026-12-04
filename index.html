@@ -50,7 +50,7 @@
     "postalCode": "500089",
     "addressCountry": "IN"
   },
-  "areaServed": ["500089","500075","500032","500081","500084","500033","500034","500028","500008","500048","500019","500049","500072","Hyderabad","Telangana"],
+  "areaServed": ["500089","500086","500091","500048","500075","500032","500081","500084","500019","500033","500034","500008","500096","500028","500072","500049","500050"],
   "aggregateRating": {"@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "432"},
   "subjectOf": {"@type": "VideoObject", "name": "CC Motocrafts 2W & 4W Doorstep Pickup, 4-Photo Proof & AI Engine Lab Hyderabad", "description": "Real workshop walkthrough of CC Motocrafts AI Engine Labs Alkapur Township & Puppalguda Hyderabad.", "thumbnailUrl": "https://www.ccmotocrafts.in/ws-12.webp", "uploadDate": "2026-12-01"}
 }
@@ -598,6 +598,22 @@ input[type="date"] { min-height: 40px; }
   </section>
 
   <!-- APPROVED VERIFIED CUSTOMER REVIEWS -->
+  
+  <!-- MASTER TECHNICIAN CREDIBILITY & SHOWROOM-QUEUE ALTERNATIVE -->
+  <section id="master-tech">
+    <div class="container">
+      <div class="card" style="border-color:rgba(0,229,255,.32);background:linear-gradient(145deg,#0D1526,#0A101D);">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+          <div style="flex:1;min-width:240px;">
+            <span style="display:inline-block;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:800;background:rgba(0,229,255,.14);color:#00E5FF;margin-bottom:8px;">SKIP LONG SHOWROOM QUEUES • 17 VIP HYDERABAD ZONES</span>
+            <h2 style="font-size:18px;color:#fff;margin-bottom:6px;">Led by Master Technician Shaik Mujahid Qadri (15–18+ Years Ex-Showroom Master Trainer)</h2>
+            <p style="font-size:13px;color:#CBD5E1;line-height:1.55;">Tired of 3-day showroom waiting lists or unreliable local workshops? CC Motocrafts brings fast doorstep pickup &amp; drop across all 17 VIP Hyderabad PIN codes (500089, 500086, 500091, 500048, 500075, 500032, 500081, 500084, 500019, 500033, 500034, 500008, 500096, 500028, 500072, 500049, 500050) for both 2W (100cc–2500cc Petrol) and 4W (800cc–6500cc ICE/Hybrid; Strictly No EVs) — with WhatsApp photo/video approval before work starts, itemized digital invoice (UDYAM-TS-02-0387659), sealed OEM part verification, old parts return, 30-day workmanship guarantee, and 1-year engine overhaul warranty.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="reviews">
     <div class="container">
       <div class="card">
@@ -1089,5 +1105,63 @@ input[type="date"] { min-height: 40px; }
   }
 })();
 </script>
+
+<div id="installGuideModal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(4,8,18,.82);align-items:center;justify-content:center;padding:16px;">
+  <div style="background:#101726;border:1px solid rgba(0,229,255,.4);border-radius:16px;max-width:420px;width:100%;padding:18px;color:#F1F5F9;box-shadow:0 20px 50px rgba(0,0,0,.6);">
+    <h3 id="installGuideTitle" style="font-size:17px;color:#00E5FF;margin-bottom:8px;">Install CC Motocrafts App</h3>
+    <p id="installGuideBody" style="font-size:13.5px;color:#CBD5E1;line-height:1.55;margin-bottom:14px;">Tap the Share button ↑ at the bottom of Safari, then tap 'Add to Home Screen' for instant 1-tap access.</p>
+    <button type="button" id="closeInstallGuide" style="width:100%;padding:11px;border-radius:10px;border:none;background:#00E5FF;color:#04111D;font-weight:800;font-size:14px;cursor:pointer;">Got It</button>
+  </div>
+</div>
+<script>
+(function(){
+  var deferredInstall = null;
+  var btn = document.getElementById('installAppBtn');
+  var modal = document.getElementById('installGuideModal');
+  var titleEl = document.getElementById('installGuideTitle');
+  var bodyEl = document.getElementById('installGuideBody');
+  var closeBtn = document.getElementById('closeInstallGuide');
+  var isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  var isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+  if (btn && !isStandalone) {
+    btn.style.display = 'inline-flex';
+  }
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault();
+    deferredInstall = e;
+    if (btn && !isStandalone) btn.style.display = 'inline-flex';
+  });
+  window.addEventListener('appinstalled', function(){
+    deferredInstall = null;
+    if (btn) btn.style.display = 'none';
+  });
+  if (closeBtn && modal) {
+    closeBtn.addEventListener('click', function(){ modal.style.display = 'none'; });
+    modal.addEventListener('click', function(ev){ if (ev.target === modal) modal.style.display = 'none'; });
+  }
+  if (btn) {
+    btn.addEventListener('click', async function(){
+      if (deferredInstall) {
+        deferredInstall.prompt();
+        try { await deferredInstall.userChoice; } catch (e) {}
+        deferredInstall = null;
+        return;
+      }
+      if (modal) {
+        if (isIos) {
+          titleEl.textContent = 'Add CC Motocrafts to iPhone / iPad Home Screen';
+          bodyEl.textContent = "Tap the Share button ↑ at the bottom of Safari, then tap 'Add to Home Screen' for instant 1-tap access.";
+        } else {
+          titleEl.textContent = 'Install CC Motocrafts App';
+          bodyEl.textContent = "Tap your browser menu (⋮) and choose 'Install app' or 'Add to Home screen' for instant 1-tap booking access.";
+        }
+        modal.style.display = 'flex';
+      }
+    });
+  }
+})();
+</script>
+
 </body>
 </html>

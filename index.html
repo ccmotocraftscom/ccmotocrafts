@@ -771,7 +771,7 @@ input[type="date"] { min-height: 40px; }
 (function () {
   'use strict';
   var SB_URL = 'https://xrrlbqxbgxmetrwgiwvk.supabase.co';
-  var SB_KEY = 'sb_publishable_4s_UdA1rJTrF5aeCh__wCg_XZCyh1_I';
+  var SB_KEY = 'sb_publishable__tSqrIUKNrSttvdG0PLk3g_4CnXeKw0';
   var WA_NUMBER = '918333084261';
 
   var BRANDS_2W = {
@@ -1009,7 +1009,7 @@ input[type="date"] { min-height: 40px; }
       if (usedDirectSupabase && res && res.ok === true && res.booking_number) {
         // Mirror verified booking to 13-column Google Sheet in background
         try {
-          fetch('https://script.google.com/macros/s/AKfycbxgAfYGWD87cajWi3MtA0L20Tb5PPnz-aDN1v9iWSceuCAsgIqFHu1nYe63w4xE2Gtmm8w/exec', {
+          fetch('https://script.google.com/macros/s/AKfycbwwS3YNcwwxPkNzUKwK1JPZoALaU3YdRtFrSPIgsjrni3SSeLKYqxH74OLgAq2OFIQdlg/exec', {
             method: 'POST',
             mode: 'no-cors',
             keepalive: true,
@@ -1058,7 +1058,7 @@ input[type="date"] { min-height: 40px; }
       var delOtp = String(res.delivery_otp || res.handover_otp || '----');
       document.getElementById('mConfirmBody').textContent = 'Your booking is confirmed! Thank you for choosing CC Motocrafts 2W & 4W Service Centre. Standard pickup dispatch takes 35–45 minutes (with extra buffer depending on live Hyderabad traffic and active booking queue). Our dispatch team and assigned partner will call you shortly — please receive the call and share your live location on WhatsApp so our technician can reach you directly. Please verify your Booking ID with our company technician at pickup. At our workshop, our experts will inspect your reported issue and send you clear WhatsApp photos/videos and an itemized quote for your approval before replacing any part or doing any extra work — zero unauthorized work. Security & Quality Policy: Your Booking ID and Delivery OTP are strictly confidential — do NOT share your Delivery OTP with anyone until final vehicle delivery, inspection, and bill settlement (documented for company quality assurance).';
       document.getElementById('mBookingId').textContent = bid;
-      if (document.getElementById('mBookingOtp')) document.getElementById('mBookingOtp').textContent = delOtp;
+      if (document.getElementById('mBookingOtp')) document.getElementById('mBookingOtp').textContent = (res.delivery_otp || res.pickup_otp || res.handover_otp || 'Sent via SMS/WA');
       document.getElementById('mWaBtn').href = waHref;
       document.getElementById('mCopyBtn').onclick = function(){ navigator.clipboard && navigator.clipboard.writeText(bid); this.textContent = '✓ Copied!'; };
       var trackUrl = 'https://www.ccmotocrafts.in/orders.html?id=' + encodeURIComponent(bid) + (res.track_token ? ('&t=' + encodeURIComponent(res.track_token)) : '');

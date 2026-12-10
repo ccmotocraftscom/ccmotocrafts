@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://www.ccmotocrafts.in/sitemap.xml
+# AI / LLM Specification: https://www.ccmotocrafts.in/llms.txt

@@ -1,8 +1,9 @@
 {
+  "id": "/?v=4",
   "name": "CC Motocrafts",
   "short_name": "CC Motocrafts",
-  "description": "On-Demand Multi-Service Aggregator \u2014 Two-Wheeler & Four-Wheeler Doorstep Service in Hyderabad",
-  "start_url": "/",
+  "description": "Certified Multi-Brand 2W (100cc\u20132500cc) & 4W (800cc\u20136500cc) Service Network in Hyderabad \u2014 Govt. of India MSME Registered (UDYAM-TS-02-0046261)",
+  "start_url": "/?source=pwa&v=4",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
@@ -10,13 +11,13 @@
   "theme_color": "#0A192F",
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "cc-hex-192-v4.png?v=4",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
-      "src": "icon-512.png",
+      "src": "cc-hex-512-v4.png?v=4",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
